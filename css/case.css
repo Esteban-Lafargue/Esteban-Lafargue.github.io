@@ -270,6 +270,9 @@
 .entry__learned-title { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--pc, var(--ac)); margin: 0 0 6px; }
 .entry__learned ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--text-strong); }
 .entry__media, .entry__fig img { width: 100%; border-radius: 8px; border: 1px solid var(--line-soft); }
+.entry__reel { display: block; border-radius: 8px; overflow: hidden; }
+.entry__reel .entry__media { display: block; }
+.entry__reel .reel__play { cursor: pointer; border-radius: 8px; }
 .entry__fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .entry__fig figcaption { font: 12px var(--mono); color: var(--text-faint); }
 

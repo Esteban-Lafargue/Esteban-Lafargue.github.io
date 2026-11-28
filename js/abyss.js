@@ -8,8 +8,8 @@
   /* **key words** in devlog text become highlights (escaped first, so no HTML can slip in) */
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>');
   const FRL = document.documentElement.lang === 'fr';
-  const T = FRL ? { tasks: 'tâches terminées', plan: 'du plan', all: 'tous les jalons', done: 'Terminé', last: 'dernière mise à jour', isDone: ' (terminée)', learned: "Ce que j'ai appris", fresh: 'Nouveau' }
-                : { tasks: 'tasks done', plan: 'of the plan', all: 'all milestones', done: 'Done', last: 'last update', isDone: ' (done)', learned: 'What I learned', fresh: 'New' };
+  const T = FRL ? { tasks: 'tâches terminées', plan: 'du plan', all: 'tous les jalons', done: 'Terminé', last: 'dernière mise à jour', isDone: ' (terminée)', learned: "Ce que j'ai appris", fresh: 'Nouveau', play: 'Lancer la vidéo' }
+                : { tasks: 'tasks done', plan: 'of the plan', all: 'all milestones', done: 'Done', last: 'last update', isDone: ' (done)', learned: 'What I learned', fresh: 'New', play: 'Play the video' };
   const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString(FRL ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const base = (road || log).dataset.base || (road && road.dataset.base) || '../';
@@ -54,11 +54,17 @@
             ${(e.text || []).map((p) => `<p>${md(p)}</p>`).join('')}
             ${e.link && (!e.link.wip || isWip()) ? `<p class="entry__link"${e.link.wip ? ' data-wip' : ''}><a class="btn btn--ghost" href="${esc(e.link.href)}">${esc(e.link.label)} ▷</a></p>` : ''}
             ${(e.learned || []).length ? `<aside class="entry__learned"><p class="entry__learned-title"><span aria-hidden="true">💡</span> ${T.learned}</p><ul>${e.learned.map((l) => `<li>${md(l)}</li>`).join('')}</ul></aside>` : ''}
-            ${e.video ? `<video class="entry__media" controls preload="none" playsinline ${e.poster ? `poster="${base}${esc(e.poster)}"` : ''}><source src="${base}${esc(e.video)}" type="video/mp4"></video>` : ''}
+            ${e.video ? `<div class="reel__wrap entry__reel"><video class="entry__media" preload="none" playsinline ${e.poster ? `poster="${base}${esc(e.poster)}"` : ''}><source src="${base}${esc(e.video)}" type="video/mp4"></video><button type="button" class="reel__play"><span class="yt__play" aria-hidden="true"></span><span class="reel__label">${T.play}</span></button></div>` : ''}
             ${(e.images || []).map((i) => `<figure class="entry__fig"><img src="${base}${esc(i.src)}" alt="${esc(i.alt || '')}" loading="lazy"><figcaption>${esc(i.caption || '')}</figcaption></figure>`).join('')}
           </div>
         </article>`; }).join('');
     }
+    // devlog videos: a big play button over the poster, like the demo reel (main.js §8); controls come back once it plays
+    if (log) log.querySelectorAll('.entry__reel').forEach((wrap) => {
+      const v = wrap.querySelector('video'), b = wrap.querySelector('.reel__play');
+      b.addEventListener('click', () => { v.controls = true; v.play(); });
+      v.addEventListener('play', () => wrap.classList.add('is-playing'));
+    });
     // juice: when an entry comes on screen, a band of the project colour sweeps across its title once,
     // then pulls back and leaves a thin underline
     if (log && 'IntersectionObserver' in window) {
