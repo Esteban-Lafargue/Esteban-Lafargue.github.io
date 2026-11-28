@@ -1719,3 +1719,17 @@
   requestAnimationFrame(frame);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { prev = performance.now(); requestAnimationFrame(frame); } });
 })();
+
+/* 25. Career durations: ongoing roles (data-since="YYYY-MM") show the time spent so far, never out of date */
+(() => {
+  const fr = document.documentElement.lang === 'fr';
+  const now = new Date();
+  document.querySelectorAll('.career__dur[data-since]').forEach((el) => {
+    const [y, m] = el.dataset.since.split('-').map(Number);
+    const months = Math.max(1, (now.getFullYear() * 12 + now.getMonth() + 1) - (y * 12 + m) + 1);
+    const yrs = Math.floor(months / 12), mos = months % 12;
+    const Y = yrs ? (fr ? `${yrs} an${yrs > 1 ? 's' : ''}` : `${yrs} year${yrs > 1 ? "s" : ""}`) : '';
+    const M = mos ? (fr ? `${mos} mois` : `${mos} month${mos > 1 ? "s" : ""}`) : '';
+    el.textContent = [Y, M].filter(Boolean).join(' ');
+  });
+})();

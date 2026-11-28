@@ -678,3 +678,7 @@ html.fx-leaving main { opacity: .3; transform: translateY(-14px); filter: blur(3
 .skip { position: fixed; left: 12px; top: 12px; z-index: 2147483001; padding: 12px 18px; border-radius: 8px; background: var(--ac); color: var(--bg); font: 600 14px var(--font); transform: translateY(-160%); transition: transform .2s; }
 .skip:focus, .skip:focus-visible { transform: none; outline: 2px solid var(--text-strong); outline-offset: 2px; }
 main:focus { outline: none; }
+
+/* time spent on each career step (home career path, About experience); ongoing ones are recomputed by main.js §25 */
+.career__dur { display: block; font: 400 12px/1.4 var(--mono); color: var(--text-faint); letter-spacing: .02em; }
+.seq__when .career__dur { margin-top: 2px; }
