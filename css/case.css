@@ -61,6 +61,9 @@
 
 /* Videos */
 .demo { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.reel__wrap--demo { display: block; }
+.reel__wrap--demo .demo { display: block; }
+.reel__wrap--demo .reel__play { cursor: pointer; }
 .media video.loop { cursor: pointer; }
 
 /* Team */

@@ -27,7 +27,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=112' --include=*.html . | xargs sed -i 's/v=112/v=113/g'`). Version actuelle : **v=112**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=113' --include=*.html . | xargs sed -i 's/v=113/v=114/g'`). Version actuelle : **v=113**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -50,7 +50,8 @@ Effets validés par Esteban (ne pas en ajouter sans son accord ; « c'est un por
 Procédure gamefeel : un effet = un commit, mis en ligne, puis validé ou annulé (`git revert`) par Esteban. Rappeler Ctrl+F5 page par page (GitHub Pages met les pages en cache 10 min).
 
 Univers du CV : fond très sombre, couleurs par section, « pins » et nodes Blueprint, Poppins + JetBrains Mono.
-Tout élément cliquable doit le montrer (survol + bouton visible au repos, utile sur mobile). Lien d'évitement « Skip to content » (`.skip`, visible au premier Tab) en tête de chaque page, cible `<main id="main">` (`#top` sur l'accueil). Vidéos YouTube : miniature locale via `data-poster` sur `.yt` (sinon `hqdefault`). Revue UI du 26 nov. 2026 : cibles tactiles ≥ 44 px et texte ≥ 12 px sur mobile ; un seul bouton principal par en-tête d'étude de cas, couleur du projet (`--pc`) ; une info non cliquable n'a jamais l'air d'un bouton (`.card__cta--note`). Menu identique partout :
+Tout élément cliquable doit le montrer (survol + bouton visible au repos, utile sur mobile). Lien d'évitement « Skip to content » (`.skip`, visible au premier Tab) en tête de chaque page, cible `<main id="main">` (`#top` sur l'accueil). Vidéos YouTube : miniature locale via `data-poster` sur `.yt` (sinon `hqdefault`). Revue UI du 26 nov. 2026 : cibles tactiles ≥ 44 px et texte ≥ 12 px sur mobile ; un seul bouton principal par en-tête d'étude de cas, couleur du projet (`--pc`) ; une info non cliquable n'a jamais l'air d'un bouton (`.card__cta--note`). Vidéos jouables (règle d'Esteban, 28 nov. 2026) : toute vidéo à regarder (avec son ou commandes) doit avoir le gros bouton lecture centré, comme la Demo Reel : il suffit de lui mettre `controls` (sans `muted`), `js/main.js` §8 ajoute le bouton ; vidéos du devlog Abyss : `js/abyss.js`. Illustration de Kläppen (`assets/img/klappen/card-key-art.jpg`) partout où Kläppen est représenté par une image fixe (carte projet, « Next case study », frise Career path) ; les images de gameplay restent pour les vidéos et les systèmes.
+Menu identique partout :
 Home · Projects · Tutorials · About · Contact · FR · CV.
 
 ## Éléments masqués (gel du portfolio, 23 nov. 2026)

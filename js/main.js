@@ -241,15 +241,20 @@
   });
 })();
 
-/* 8. Demo reel: big play button over the poster, so it reads as clickable */
+/* 8. Every playable video (demo reel, demos with controls): big play button over the poster, so it reads as
+      clickable. Rule for future videos: give them `controls` and they get the button. Devlog videos: js/abyss.js. */
 (() => {
-  document.querySelectorAll('video.reel__video').forEach((v) => {
+  const FR = document.documentElement.lang === 'fr';
+  document.querySelectorAll('video.reel__video, video[controls]:not([muted])').forEach((v) => {
+    if (v.closest('.reel__wrap')) return;
+    const isReel = v.classList.contains('reel__video');
     const wrap = document.createElement('div');
     wrap.className = 'reel__wrap';
     v.replaceWith(wrap); wrap.append(v);
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'reel__play';
-    b.innerHTML = `<span class="yt__play" aria-hidden="true"></span><span class="reel__label">${document.documentElement.lang === 'fr' ? 'Lancer la Demo Reel' : 'Play the demo reel'}</span>`;
+    if (!isReel) wrap.classList.add('reel__wrap--demo');
+    b.innerHTML = `<span class="yt__play" aria-hidden="true"></span><span class="reel__label">${isReel ? (FR ? 'Lancer la Demo Reel' : 'Play the demo reel') : (FR ? 'Lancer la vidéo' : 'Play the video')}</span>`;
     wrap.append(b);
     v.removeAttribute('controls');
     b.addEventListener('click', () => { v.controls = true; v.play(); });
