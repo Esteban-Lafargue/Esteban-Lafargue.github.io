@@ -704,10 +704,16 @@ html.is-wip .facts dd { margin: 0; justify-self: start; padding: 3px 9px; border
 @media (max-width: 760px) { html.is-wip .facts { grid-template-columns: 1fr; } html.is-wip .facts div { border-right: 0 !important; } html.is-wip .facts div:nth-child(2) { border-top: 1px solid var(--line-soft); } }
 html.is-wip .pd__bar { font: 600 14px var(--font); letter-spacing: 0; text-transform: none; cursor: pointer; user-select: none; transition: background .2s; }
 html.is-wip .pd__bar:hover, html.is-wip .pd__bar:focus-visible { background: color-mix(in srgb, var(--c) 12%, transparent); }
-html.is-wip .pd__bar span { display: inline-block; transition: transform .2s; }
+html.is-wip .pd__bar > span:not(.pd__tog) { display: inline-block; transition: transform .2s; }
 html.is-wip .pd__cat.is-shut { padding-bottom: 0; }
 html.is-wip .pd__cat.is-shut > :not(.pd__bar) { display: none; }
-html.is-wip .pd__cat.is-shut .pd__bar span { transform: rotate(-90deg); }
+html.is-wip .pd__cat.is-shut .pd__bar > span:not(.pd__tog) { transform: rotate(-90deg); }
+html.is-wip .pd__bar { min-height: 44px; }
+html.is-wip .pd__bar > span:not(.pd__tog) { font-size: 15px; }
+html.is-wip .pd__tog { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; font: 500 12px var(--font); color: var(--text-strong); background: color-mix(in srgb, var(--c) 10%, transparent); transition: background .2s, border-color .2s; }
+html.is-wip .pd__tog i { font-style: normal; color: var(--c); font-size: 13px; transition: transform .2s; }
+html.is-wip .pd__bar:hover .pd__tog, html.is-wip .pd__bar:focus-visible .pd__tog { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); }
+html.is-wip .pd__cat.is-shut .pd__tog i { transform: rotate(-90deg); }
 /* 3. Skill filter as Gameplay Tags */
 html.is-wip .filters__label { text-transform: none; letter-spacing: 0; }
 html.is-wip .filter .gt { font-family: var(--mono); }

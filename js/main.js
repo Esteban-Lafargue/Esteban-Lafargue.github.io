@@ -29,9 +29,13 @@
       });
       document.querySelectorAll('.pd__bar').forEach((bar) => {
         bar.setAttribute('role', 'button'); bar.tabIndex = 0; bar.setAttribute('aria-expanded', 'true');
+        const fr = document.documentElement.lang === 'fr';
+        const tog = document.createElement('span'); tog.className = 'pd__tog'; tog.setAttribute('aria-hidden', 'true');
+        const say = (shut) => { tog.innerHTML = '<i>▾</i>' + (shut ? (fr ? 'Afficher' : 'Show') : (fr ? 'Masquer' : 'Hide')); };
+        say(false); bar.append(tog);
         const flip = () => {
           const shut = bar.parentElement.classList.toggle('is-shut');
-          bar.setAttribute('aria-expanded', String(!shut));
+          bar.setAttribute('aria-expanded', String(!shut)); say(shut);
           document.dispatchEvent(new CustomEvent('layout:changed'));
         };
         bar.addEventListener('click', flip);
