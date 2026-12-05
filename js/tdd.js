@@ -15,6 +15,9 @@
     const line = top + bar.offsetHeight + 24;
     let cur = 0;
     secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line + 40) cur = i; });
+    // the last section is short: the page ends before its title reaches the line, so light it once it is fully on screen
+    const lastSec = secs[secs.length - 1].getBoundingClientRect();
+    if (lastSec.top < innerHeight && (lastSec.bottom <= innerHeight || scrollY + innerHeight >= root.scrollHeight - 4)) cur = secs.length - 1;
     links.forEach((a, i) => {
       const on = i === cur;
       if (on !== a.classList.contains('is-active')) {
