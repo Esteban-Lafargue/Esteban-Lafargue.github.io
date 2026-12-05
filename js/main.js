@@ -18,6 +18,25 @@
       badge.className = 'wip-badge'; badge.href = '?wip=0';
       badge.textContent = 'WIP mode · hidden items shown · exit';
       document.body.appendChild(badge);
+      /* Distinct style test (Dec 2026, WIP only): no full stop after titles, a compile status bar in the footer,
+         Project details categories that fold like Unreal's Details panel. */
+      document.querySelectorAll('.dot').forEach((d) => { if (d.textContent.trim() === '.') d.hidden = true; });
+      document.querySelectorAll('.footer').forEach((f) => {
+        const c = document.createElement('span');
+        c.className = 'compile';
+        c.innerHTML = '<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>0 errors · 0 warnings</em>';
+        f.prepend(c);
+      });
+      document.querySelectorAll('.pd__bar').forEach((bar) => {
+        bar.setAttribute('role', 'button'); bar.tabIndex = 0; bar.setAttribute('aria-expanded', 'true');
+        const flip = () => {
+          const shut = bar.parentElement.classList.toggle('is-shut');
+          bar.setAttribute('aria-expanded', String(!shut));
+          document.dispatchEvent(new CustomEvent('layout:changed'));
+        };
+        bar.addEventListener('click', flip);
+        bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      });
     }
   }
 

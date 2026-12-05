@@ -36,27 +36,37 @@
     "ai": {
       "label": "AI",
       "label_fr": "IA",
-      "color": "--c-ai"
+      "color": "--c-ai",
+      "tag": "AI",
+      "tag_fr": "IA"
     },
     "tools": {
       "label": "Tools & pipelines",
       "label_fr": "Outils & pipelines",
-      "color": "--c-tools"
+      "color": "--c-tools",
+      "tag": "Tools",
+      "tag_fr": "Outils"
     },
     "gameplay": {
       "label": "Gameplay systems",
       "label_fr": "Systèmes de gameplay",
-      "color": "--c-gameplay"
+      "color": "--c-gameplay",
+      "tag": "Gameplay",
+      "tag_fr": "Gameplay"
     },
     "ui": {
       "label": "UI",
       "label_fr": "UI",
-      "color": "--c-profile"
+      "color": "--c-profile",
+      "tag": "UI",
+      "tag_fr": "UI"
     },
     "teaching": {
       "label": "Teaching",
       "label_fr": "Enseignement",
-      "color": "--c-edu"
+      "color": "--c-edu",
+      "tag": "Teaching",
+      "tag_fr": "Enseignement"
     }
   },
   "projects": [

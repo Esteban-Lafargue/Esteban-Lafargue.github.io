@@ -682,3 +682,39 @@ main:focus { outline: none; }
 /* time spent on each career step (home career path, About experience); ongoing ones are recomputed by main.js §25 */
 .career__dur { display: block; font: 400 12px/1.4 var(--mono); color: var(--text-faint); letter-spacing: .02em; }
 .seq__when .career__dur { margin-top: 2px; }
+
+/* ===== Distinct style test (Dec 2026) — WIP only (html.is-wip, ?wip) =====
+   Replace the generic "portfolio made with Claude" look with Unreal Editor vocabulary. */
+/* 2. Labels: Blueprint node wording, normal case, no spaced mono capitals */
+html.is-wip .eyebrow { font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+html.is-wip .stitle__tag { letter-spacing: 0; text-transform: none; font-size: 17px; }
+/* 6. Footer: compile status bar */
+html.is-wip .footer { align-items: center; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+html.is-wip .compile { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+html.is-wip .compile i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #3ddc9726; color: #3ddc97; font-style: normal; font-size: 11px; }
+html.is-wip .compile b { color: #3ddc97; font-weight: 500; }
+html.is-wip .compile em { font-style: normal; color: var(--text-faint); margin-left: 6px; }
+/* 5. Hero facts as a Details panel (label | value rows) ; Project details categories fold */
+html.is-wip .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--node); }
+html.is-wip .facts div { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line-soft); }
+html.is-wip .facts div:nth-child(-n+2) { border-top: 0; }
+html.is-wip .facts div:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+html.is-wip .facts dt { font: 500 13px var(--font); letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+html.is-wip .facts dd { margin: 0; justify-self: start; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: #00000059; font-size: 14px; }
+@media (max-width: 760px) { html.is-wip .facts { grid-template-columns: 1fr; } html.is-wip .facts div { border-right: 0 !important; } html.is-wip .facts div:nth-child(2) { border-top: 1px solid var(--line-soft); } }
+html.is-wip .pd__bar { font: 600 14px var(--font); letter-spacing: 0; text-transform: none; cursor: pointer; user-select: none; transition: background .2s; }
+html.is-wip .pd__bar:hover, html.is-wip .pd__bar:focus-visible { background: color-mix(in srgb, var(--c) 12%, transparent); }
+html.is-wip .pd__bar span { display: inline-block; transition: transform .2s; }
+html.is-wip .pd__cat.is-shut { padding-bottom: 0; }
+html.is-wip .pd__cat.is-shut > :not(.pd__bar) { display: none; }
+html.is-wip .pd__cat.is-shut .pd__bar span { transform: rotate(-90deg); }
+/* 3. Skill filter as Gameplay Tags */
+html.is-wip .filters__label { text-transform: none; letter-spacing: 0; }
+html.is-wip .filter .gt { font-family: var(--mono); }
+html.is-wip .filter .gt__ns { opacity: .55; }
+/* 4. Cards as Content Browser assets: no node header, thumbnail with the asset colour bar, asset name + type */
+html.is-wip .card--asset > .node__head { display: none; }
+html.is-wip .card--asset .card__media { border-bottom: 3px solid var(--c); }
+html.is-wip .asset { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 18px 0; }
+html.is-wip .asset__name { font: 600 16px var(--mono); color: var(--text-strong); overflow-wrap: anywhere; }
+html.is-wip .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; }
