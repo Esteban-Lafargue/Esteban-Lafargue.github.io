@@ -157,13 +157,17 @@
 .career__item::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(52%, 520px); background: var(--bg) right center / cover no-repeat; opacity: .2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 65%); mask-image: linear-gradient(90deg, transparent, #000 65%); pointer-events: none; transition: opacity .4s, transform .6s cubic-bezier(.2, .8, .2, 1); }
 .career__item:hover::before { opacity: .34; transform: scale(1.03); }
 .career__item.is-reached::before { opacity: .28; }
-.career__item--teach { --bg: url(../assets/img/career/blueprint.svg); }
-.career__item--wolfpeak { --bg: url(../assets/img/career/wolfpeak-peak.jpg); }
-.career__item--ai { --bg: url(../assets/img/career/ai.svg); }
+.career__item--teach { --bg: url(../assets/img/badge-uai-silver.png); }
+.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/wolfpeak/wolfpeak-logo.jpg); }
 .career__item--klappen { --bg: url(../assets/img/career/klappen.jpg); }
-.career__item--fairy { --bg: url(../assets/img/career/fairy-tag.jpg); }
+.career__item--fairy { --bg: url(../assets/img/career/fairy-tag-wide.jpg); }
 .career__item--qa { --bg: url(../assets/img/career/qa.svg); }
-.career__item--teach::before, .career__item--ai::before, .career__item--qa::before { background-size: contain; background-position: right 16px center; }
+/* logos and the Fairy Tag art are shown whole (zoomed out) and a little brighter, so they read at a glance */
+.career__item--teach::before, .career__item--wolfpeak::before, .career__item--ai::before, .career__item--fairy::before, .career__item--qa::before { background-size: contain; background-position: right 20px center; background-origin: content-box; padding: 12px 0; width: min(30%, 300px); }
+.career__item--teach::before, .career__item--wolfpeak::before, .career__item--ai::before, .career__item--fairy::before { opacity: .34; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+.career__item--teach.is-reached::before, .career__item--wolfpeak.is-reached::before, .career__item--ai.is-reached::before, .career__item--fairy.is-reached::before { opacity: .45; }
+.career__item--teach:hover::before, .career__item--wolfpeak:hover::before, .career__item--ai:hover::before, .career__item--fairy:hover::before { opacity: .6; }
+@media (min-width: 721px) { .career__item--teach .career__body, .career__item--wolfpeak .career__body, .career__item--ai .career__body, .career__item--fairy .career__body { padding-right: min(26%, 270px); } }
 @media (max-width: 720px) {
   .career__item { grid-template-columns: 1fr; gap: 8px; padding: 18px 18px; }
   .career__date { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; }
