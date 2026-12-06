@@ -158,7 +158,7 @@
 .career__item:hover::before { opacity: .34; transform: scale(1.03); }
 .career__item.is-reached::before { opacity: .28; }
 .career__item--teach { --bg: url(../assets/img/career/unreal-field.jpg); }
-.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-field.jpg); }
+.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-glacier.jpg); }
 .career__item--klappen { --bg: url(../assets/img/career/brassart.jpg); }
 .career__item--fairy { --bg: url(../assets/img/career/fairy-tag-wide.jpg); }
 .career__item--qa { --bg: url(../assets/img/career/paper-beast.jpg); }
