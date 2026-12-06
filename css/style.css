@@ -694,6 +694,11 @@ html.is-wip .compile { display: inline-flex; align-items: center; gap: 8px; colo
 html.is-wip .compile i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #3ddc9726; color: #3ddc97; font-style: normal; font-size: 11px; }
 html.is-wip .compile b { color: #3ddc97; font-weight: 500; }
 html.is-wip .compile em { font-style: normal; color: var(--text-faint); margin-left: 6px; }
+html.is-wip .compile i, html.is-wip .compile b { transition: color .3s, background .3s; }
+html.is-wip .compile.is-warn i { background: #ffb02e26; color: #ffb02e; font-weight: 700; }
+html.is-wip .compile.is-warn b { color: #ffb02e; }
+html.is-wip .compile.is-done i { animation: compileDone .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes compileDone { 0% { transform: scale(.4); } 60% { transform: scale(1.35); box-shadow: 0 0 0 6px #3ddc9733; } 100% { transform: scale(1); } }
 /* 5. Hero facts as a Details panel (label | value rows) ; Project details categories fold */
 html.is-wip .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--node); }
 html.is-wip .facts div { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line-soft); }

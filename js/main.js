@@ -24,7 +24,7 @@
       document.querySelectorAll('.footer').forEach((f) => {
         const c = document.createElement('span');
         c.className = 'compile';
-        c.innerHTML = '<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>0 errors · 0 warnings</em>';
+        c.innerHTML = '<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>0 errors · 0 warnings</em>'; c.setAttribute('aria-live', 'off');
         f.prepend(c);
       });
       document.querySelectorAll('.pd__bar').forEach((bar) => {
@@ -347,6 +347,30 @@
     return false;
   };
   const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  /* WIP test (Dec 2026): the footer's compile bar follows the bug hunt. Bugs come in "builds" of a few bugs;
+     while some walk, it shows warnings; once the last one is gone (fixed or wandered off), Success, and the grid
+     stays clean for a while before the next build, so Success is always reachable. */
+  const BUILD = (() => {
+    const bar = document.documentElement.classList.contains('is-wip') && document.querySelector('.compile');
+    if (!bar) return null;
+    const FRB = document.documentElement.lang === 'fr';
+    const b = { spawned: 0, fixed: 0, quota: 0, clean: 0, last: -1 };
+    const fresh = (now) => { b.spawned = 0; b.fixed = 0; b.quota = innerWidth < 700 ? 3 : 5; b.clean = 0; b.last = -1; };
+    const paint = (n) => {
+      bar.classList.toggle('is-warn', n > 0);
+      if (n > 0) bar.innerHTML = `<i aria-hidden="true">!</i>Compile: <b>${n} warning${n > 1 ? 's' : ''}</b><em>${FRB ? 'cliquez sur la grille pour les corriger' : 'click the grid to fix them'}</em>`;
+      else bar.innerHTML = `<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>${b.fixed ? (FRB ? `${b.fixed} bug${b.fixed > 1 ? 's' : ''} corrigé${b.fixed > 1 ? 's' : ''}` : `${b.fixed} bug${b.fixed > 1 ? 's' : ''} fixed`) : '0 errors · 0 warnings'}</em>`;
+      if (n === 0 && b.last > 0) { bar.classList.remove('is-done'); void bar.offsetWidth; bar.classList.add('is-done'); }
+    };
+    fresh();
+    b.open = (now) => !b.clean && b.spawned < b.quota;
+    b.tick = (now, n) => {
+      if (b.clean && now > b.clean) fresh(now);
+      if (!b.clean && b.spawned >= b.quota && n === 0) b.clean = now + 30000 + Math.random() * 20000;
+      if (n !== b.last) { paint(n); b.last = n; }
+    };
+    return b;
+  })();
   const spawnBug = () => {
     const sy = scrollY, nh = navH();
     for (let k = 0; k < 14; k++) {
@@ -550,13 +574,17 @@
           debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.45 + Math.random() * 0.25, rgb });
         }
         debris.push({ label: b.crit ? `CRITICAL BUG · ${fixed}` : `BUG_${String(++bugId).padStart(3, '0')} · ${fixed}`, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.1, rgb: b.crit ? '255,209,102' : '61,220,151' });
-        addKill(b.c, b.crit ? 3 : 1);
+        addKill(b.c, b.crit ? 3 : 1); if (BUILD) BUILD.fixed++;
         setTimeout(() => pop(b.x / w), i * 70);
       });
     }
 
     // bugs: walk toward the next crossing, decide there; fade in, fade out at the end of their life
-    if (now > nextSpawn && bugs.length < (w < 700 || calm ? 3 : 5)) { spawnBug(); nextSpawn = now + 1200 + Math.random() * 1800; }
+    if (now > nextSpawn && bugs.length < (w < 700 || calm ? 3 : 5) && (!BUILD || BUILD.open(now))) {
+      const n0 = bugs.length; spawnBug(); if (BUILD && bugs.length > n0) BUILD.spawned++;
+      nextSpawn = now + 1200 + Math.random() * 1800;
+    }
+    if (BUILD) BUILD.tick(now, bugs.length);
     const nb = navH();
     bugs = bugs.filter((b) => {
       b.age += dt;
