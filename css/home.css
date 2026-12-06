@@ -158,7 +158,11 @@
 .career__item:hover::before { opacity: .34; transform: scale(1.03); }
 .career__item.is-reached::before { opacity: .28; }
 .career__item--teach { --bg: url(../assets/img/career/unreal-field.jpg); }
-.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-glacier.jpg); }
+.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-black.jpg); }
+/* WolfPeak keeps its black logo background: brighter so the red logo reads on the dark card */
+.career__item--wolfpeak::before, .career__item--ai::before { opacity: .5; }
+.career__item--wolfpeak.is-reached::before, .career__item--ai.is-reached::before { opacity: .62; }
+.career__item--wolfpeak:hover::before, .career__item--ai:hover::before { opacity: .8; }
 .career__item--klappen { --bg: url(../assets/img/career/brassart.jpg); }
 .career__item--fairy { --bg: url(../assets/img/career/fairy-tag-wide.jpg); }
 .career__item--qa { --bg: url(../assets/img/career/paper-beast.jpg); }
