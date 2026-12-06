@@ -157,8 +157,8 @@
 .career__item::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(52%, 520px); background: var(--bg) right center / cover no-repeat; opacity: .2; -webkit-mask-image: linear-gradient(90deg, transparent, #000 65%); mask-image: linear-gradient(90deg, transparent, #000 65%); pointer-events: none; transition: opacity .4s, transform .6s cubic-bezier(.2, .8, .2, 1); }
 .career__item:hover::before { opacity: .34; transform: scale(1.03); }
 .career__item.is-reached::before { opacity: .28; }
-.career__item--teach { --bg: url(../assets/img/career/unreal-badge.jpg); }
-.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-logo.jpg); }
+.career__item--teach { --bg: url(../assets/img/career/unreal-field.jpg); }
+.career__item--wolfpeak, .career__item--ai { --bg: url(../assets/img/career/wolfpeak-field.jpg); }
 .career__item--klappen { --bg: url(../assets/img/career/brassart.jpg); }
 .career__item--fairy { --bg: url(../assets/img/career/fairy-tag-wide.jpg); }
 .career__item--qa { --bg: url(../assets/img/career/paper-beast.jpg); }

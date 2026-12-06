@@ -230,6 +230,8 @@
   // career path: opening "Details" pushes the next stops down, so the pins follow
   main.addEventListener('toggle', (e) => { if (e.target.closest('.career')) { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); } }, true);
   addEventListener('load', layout);
+  addEventListener('pageshow', (e) => { if (e.persisted) layout(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(layout));
   document.addEventListener('layout:changed', () => requestAnimationFrame(layout));
   document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => requestAnimationFrame(layout)));
   if ('ResizeObserver' in window) new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); }).observe(main);
