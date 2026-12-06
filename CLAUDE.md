@@ -27,7 +27,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=119' --include=*.html . | xargs sed -i 's/v=119/v=120/g'`). Version actuelle : **v=119**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=121' --include=*.html . | xargs sed -i 's/v=121/v=122/g'`). Version actuelle : **v=121**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -51,6 +51,7 @@ Procédure gamefeel : un effet = un commit, mis en ligne, puis validé ou annul�
 
 Univers du CV : fond très sombre, couleurs par section, « pins » et nodes Blueprint, Poppins + JetBrains Mono.
 Tout élément cliquable doit le montrer (survol + bouton visible au repos, utile sur mobile). Lien d'évitement « Skip to content » (`.skip`, visible au premier Tab) en tête de chaque page, cible `<main id="main">` (`#top` sur l'accueil). Vidéos YouTube : miniature locale via `data-poster` sur `.yt` (sinon `hqdefault`). Revue UI du 26 nov. 2026 : cibles tactiles ≥ 44 px et texte ≥ 12 px sur mobile ; un seul bouton principal par en-tête d'étude de cas, couleur du projet (`--pc`) ; une info non cliquable n'a jamais l'air d'un bouton (`.card__cta--note`). Vidéos jouables (règle d'Esteban, 28 nov. 2026) : toute vidéo à regarder (avec son ou commandes) doit avoir le gros bouton lecture centré, comme la Demo Reel : il suffit de lui mettre `controls` (sans `muted`), `js/main.js` §8 ajoute le bouton ; vidéos du devlog Abyss : `js/abyss.js`. Illustration de Kläppen (`assets/img/klappen/card-key-art.jpg`) partout où Kläppen est représenté par une image fixe (carte projet, « Next case study », frise Career path) ; les images de gameplay restent pour les vidéos et les systèmes.
+**Style distinctif** (publié le 6 déc. 2026, validé par Esteban ; but : ne pas ressembler aux autres portfolios faits avec Claude) : pas de point final sur les titres (`.dot` masqué par `js/main.js`), étiquettes en casse normale (pas de majuscules monospace espacées), filtres en Gameplay Tags (`Skill.AI`…, champs `tag`/`tag_fr` des skills de `data/projects.json`), cartes en assets du Content Browser (`DA_Nom`, `.card--asset`), faits et Project details en panneau Details d'Unreal (catégories repliables avec bouton Masquer/Afficher), pied de page « Compile » relié à la chasse aux bugs (bugs par vagues de 5, ou 3 sur mobile ; « N warnings » tant qu'il en reste, « Success » ensuite, 30-50 s sans bugs avant la vague suivante). CSS en fin de `css/style.css`. Logo « EL. » : 6 alternatives proposées (`logo-ideas.png` dans les fichiers du projet), aucune choisie.
 Menu identique partout :
 Home · Projects · Tutorials · About · Contact · FR · CV.
 

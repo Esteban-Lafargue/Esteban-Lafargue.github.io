@@ -32,10 +32,11 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* A field still waiting for info (empty or "[Role]") is never shown */
   const known = (v) => v != null && String(v).trim() !== '' && !/^\[.*\]$/.test(String(v).trim());
-  /* Distinct style test (Dec 2026, WIP only): cards as Content Browser assets, skill filter as Gameplay Tags */
+  /* Distinct style (Dec 2026, published 6 Dec): cards as Content Browser assets, skill filter as Gameplay Tags */
+  const DS = true;
   const WIP = document.documentElement.classList.contains('is-wip');
   const assetName = (p) => 'DA_' + String(p.title || '').split('·')[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join('');
-  const asset = (p, cat) => (WIP ? `<span class="asset"><span class="asset__name">${esc(assetName(p))}</span><span class="asset__type">${esc(CL(cat))}</span></span>` : '');
+  const asset = (p, cat) => (DS ? `<span class="asset"><span class="asset__name">${esc(assetName(p))}</span><span class="asset__type">${esc(CL(cat))}</span></span>` : '');
   const abs = (u, base) => (!u || /^(https?:|#|mailto:)/.test(u) ? u : base + u);
 
   function card(p, cats, base, linkBase) {
@@ -48,7 +49,7 @@
     const media = p.thumb
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${p.status === 'nda' ? (FRL ? 'NDA · sans visuels' : 'NDA · no visuals') : esc(CL(cat))}</span>`;
-    return `<${tag} class="node card${WIP ? ' card--asset' : ''} reveal${linked ? '' : ' card--soon'}" style="--c:var(${p.color || cat.color})"${href}${ext}>
+    return `<${tag} class="node card${DS ? ' card--asset' : ''} reveal${linked ? '' : ' card--soon'}" style="--c:var(${p.color || cat.color})"${href}${ext}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'period'))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
@@ -69,7 +70,7 @@
     const media = p.thumb
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
-    return `<${tag} class="node card${WIP ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}>
+    return `<${tag} class="node card${DS ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
@@ -90,7 +91,7 @@
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
     const proves = L(p, 'proves') || [];
-    return `<${tag} class="node card${WIP ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}>
+    return `<${tag} class="node card${DS ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
@@ -167,9 +168,9 @@
     const sKeys = Object.keys(skills).filter(sCount);
     host.innerHTML = `
       <div class="filters" role="group" aria-label="${FRL ? 'Filtrer par compétence' : 'Filter by skill'}">
-        <span class="filters__label">${WIP ? 'Gameplay Tags' : FRL ? 'Compétence' : 'Skill'}</span>
+        <span class="filters__label">${DS ? 'Gameplay Tags' : FRL ? 'Compétence' : 'Skill'}</span>
         <button type="button" class="filter" aria-pressed="true" data-f="all">${FRL ? 'Tous' : 'All'} <span>${list.length}</span></button>
-        ${sKeys.map((k) => `<button type="button" class="filter" aria-pressed="false" data-f="${k}" style="--c:var(${skills[k].color})"${WIP ? ` title="${esc(CL(skills[k]))}"` : ''}>${WIP ? `<span class="gt"><span class="gt__ns">Skill.</span>${esc((FRL && skills[k].tag_fr) || skills[k].tag || CL(skills[k]))}</span>` : esc(CL(skills[k]))} <span>${sCount(k)}</span></button>`).join('')}
+        ${sKeys.map((k) => `<button type="button" class="filter" aria-pressed="false" data-f="${k}" style="--c:var(${skills[k].color})"${DS ? ` title="${esc(CL(skills[k]))}"` : ''}>${DS ? `<span class="gt"><span class="gt__ns">Skill.</span>${esc((FRL && skills[k].tag_fr) || skills[k].tag || CL(skills[k]))}</span>` : esc(CL(skills[k]))} <span>${sCount(k)}</span></button>`).join('')}
       </div>
       <section class="ptier" aria-labelledby="ptier-spot">
         <h2 id="ptier-spot" class="stitle" style="--c:var(--ac)"><span class="stitle__tag">${T.spot}</span><span class="stitle__rule"></span></h2>

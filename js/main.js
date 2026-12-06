@@ -18,30 +18,33 @@
       badge.className = 'wip-badge'; badge.href = '?wip=0';
       badge.textContent = 'WIP mode · hidden items shown · exit';
       document.body.appendChild(badge);
-      /* Distinct style test (Dec 2026, WIP only): no full stop after titles, a compile status bar in the footer,
-         Project details categories that fold like Unreal's Details panel. */
-      document.querySelectorAll('.dot').forEach((d) => { if (d.textContent.trim() === '.') d.hidden = true; });
-      document.querySelectorAll('.footer').forEach((f) => {
-        const c = document.createElement('span');
-        c.className = 'compile';
-        c.innerHTML = '<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>0 errors · 0 warnings</em>'; c.setAttribute('aria-live', 'off');
-        f.prepend(c);
-      });
-      document.querySelectorAll('.pd__bar').forEach((bar) => {
-        bar.setAttribute('role', 'button'); bar.tabIndex = 0; bar.setAttribute('aria-expanded', 'true');
-        const fr = document.documentElement.lang === 'fr';
-        const tog = document.createElement('span'); tog.className = 'pd__tog'; tog.setAttribute('aria-hidden', 'true');
-        const say = (shut) => { tog.innerHTML = '<i>▾</i>' + (shut ? (fr ? 'Afficher' : 'Show') : (fr ? 'Masquer' : 'Hide')); };
-        say(false); bar.append(tog);
-        const flip = () => {
-          const shut = bar.parentElement.classList.toggle('is-shut');
-          bar.setAttribute('aria-expanded', String(!shut)); say(shut);
-          document.dispatchEvent(new CustomEvent('layout:changed'));
-        };
-        bar.addEventListener('click', flip);
-        bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-      });
     }
+  }
+
+  {
+    /* Distinct style (Dec 2026, published for visitors 6 Dec): no full stop after titles, a compile status bar in the footer,
+       Project details categories that fold like Unreal's Details panel. */
+    document.querySelectorAll('.dot').forEach((d) => { if (d.textContent.trim() === '.') d.hidden = true; });
+    document.querySelectorAll('.footer').forEach((f) => {
+      const c = document.createElement('span');
+      c.className = 'compile';
+      c.innerHTML = '<i aria-hidden="true">✓</i>Compile: <b>Success</b><em>0 errors · 0 warnings</em>'; c.setAttribute('aria-live', 'off');
+      f.prepend(c);
+    });
+    document.querySelectorAll('.pd__bar').forEach((bar) => {
+      bar.setAttribute('role', 'button'); bar.tabIndex = 0; bar.setAttribute('aria-expanded', 'true');
+      const fr = document.documentElement.lang === 'fr';
+      const tog = document.createElement('span'); tog.className = 'pd__tog'; tog.setAttribute('aria-hidden', 'true');
+      const say = (shut) => { tog.innerHTML = '<i>▾</i>' + (shut ? (fr ? 'Afficher' : 'Show') : (fr ? 'Masquer' : 'Hide')); };
+      say(false); bar.append(tog);
+      const flip = () => {
+        const shut = bar.parentElement.classList.toggle('is-shut');
+        bar.setAttribute('aria-expanded', String(!shut)); say(shut);
+        document.dispatchEvent(new CustomEvent('layout:changed'));
+      };
+      bar.addEventListener('click', flip);
+      bar.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
   }
 
   /* 1. Light up nodes, pins and wires as they enter the viewport */
@@ -347,11 +350,11 @@
     return false;
   };
   const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  /* WIP test (Dec 2026): the footer's compile bar follows the bug hunt. Bugs come in "builds" of a few bugs;
+  /* Distinct style (Dec 2026): the footer's compile bar follows the bug hunt. Bugs come in "builds" of a few bugs;
      while some walk, it shows warnings; once the last one is gone (fixed or wandered off), Success, and the grid
      stays clean for a while before the next build, so Success is always reachable. */
   const BUILD = (() => {
-    const bar = document.documentElement.classList.contains('is-wip') && document.querySelector('.compile');
+    const bar = document.querySelector('.compile');
     if (!bar) return null;
     const FRB = document.documentElement.lang === 'fr';
     const b = { spawned: 0, fixed: 0, quota: 0, clean: 0, last: -1 };

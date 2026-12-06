@@ -683,49 +683,50 @@ main:focus { outline: none; }
 .career__dur { display: block; font: 400 12px/1.4 var(--mono); color: var(--text-faint); letter-spacing: .02em; }
 .seq__when .career__dur { margin-top: 2px; }
 
-/* ===== Distinct style test (Dec 2026) — WIP only (html.is-wip, ?wip) =====
+/* ===== Distinct style test (Dec 2026) — WIP only (html:root, ?wip) =====
    Replace the generic "portfolio made with Claude" look with Unreal Editor vocabulary. */
 /* 2. Labels: Blueprint node wording, normal case, no spaced mono capitals */
-html.is-wip .eyebrow { font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
-html.is-wip .stitle__tag { letter-spacing: 0; text-transform: none; font-size: 17px; }
+html:root .eyebrow { font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+html:root .stitle__tag { letter-spacing: 0; text-transform: none; font-size: 17px; }
 /* 6. Footer: compile status bar */
-html.is-wip .footer { align-items: center; border-top: 1px solid var(--line-soft); padding-top: 14px; }
-html.is-wip .compile { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
-html.is-wip .compile i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #3ddc9726; color: #3ddc97; font-style: normal; font-size: 11px; }
-html.is-wip .compile b { color: #3ddc97; font-weight: 500; }
-html.is-wip .compile em { font-style: normal; color: var(--text-faint); margin-left: 6px; }
-html.is-wip .compile i, html.is-wip .compile b { transition: color .3s, background .3s; }
-html.is-wip .compile.is-warn i { background: #ffb02e26; color: #ffb02e; font-weight: 700; }
-html.is-wip .compile.is-warn b { color: #ffb02e; }
-html.is-wip .compile.is-done i { animation: compileDone .5s cubic-bezier(.3,1.6,.5,1); }
+html:root .footer { align-items: center; border-top: 1px solid var(--line-soft); padding-top: 14px; }
+html:root .compile { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); }
+html:root .compile i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #3ddc9726; color: #3ddc97; font-style: normal; font-size: 11px; }
+html:root .compile b { color: #3ddc97; font-weight: 500; }
+html:root .compile em { font-style: normal; color: var(--text-faint); margin-left: 6px; }
+html:root .compile i, html:root .compile b { transition: color .3s, background .3s; }
+html:root .compile.is-warn i { background: #ffb02e26; color: #ffb02e; font-weight: 700; }
+html:root .compile.is-warn b { color: #ffb02e; }
+html:root .compile.is-done i { animation: compileDone .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes compileDone { 0% { transform: scale(.4); } 60% { transform: scale(1.35); box-shadow: 0 0 0 6px #3ddc9733; } 100% { transform: scale(1); } }
 /* 5. Hero facts as a Details panel (label | value rows) ; Project details categories fold */
-html.is-wip .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--node); }
-html.is-wip .facts div { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line-soft); }
-html.is-wip .facts div:nth-child(-n+2) { border-top: 0; }
-html.is-wip .facts div:nth-child(odd) { border-right: 1px solid var(--line-soft); }
-html.is-wip .facts dt { font: 500 13px var(--font); letter-spacing: 0; text-transform: none; color: var(--text-muted); }
-html.is-wip .facts dd { margin: 0; justify-self: start; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: #00000059; font-size: 14px; }
-@media (max-width: 760px) { html.is-wip .facts { grid-template-columns: 1fr; } html.is-wip .facts div { border-right: 0 !important; } html.is-wip .facts div:nth-child(2) { border-top: 1px solid var(--line-soft); } }
-html.is-wip .pd__bar { font: 600 14px var(--font); letter-spacing: 0; text-transform: none; cursor: pointer; user-select: none; transition: background .2s; }
-html.is-wip .pd__bar:hover, html.is-wip .pd__bar:focus-visible { background: color-mix(in srgb, var(--c) 12%, transparent); }
-html.is-wip .pd__bar > span:not(.pd__tog) { display: inline-block; transition: transform .2s; }
-html.is-wip .pd__cat.is-shut { padding-bottom: 0; }
-html.is-wip .pd__cat.is-shut > :not(.pd__bar) { display: none; }
-html.is-wip .pd__cat.is-shut .pd__bar > span:not(.pd__tog) { transform: rotate(-90deg); }
-html.is-wip .pd__bar { min-height: 44px; }
-html.is-wip .pd__bar > span:not(.pd__tog) { font-size: 15px; }
-html.is-wip .pd__tog { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; font: 500 12px var(--font); color: var(--text-strong); background: color-mix(in srgb, var(--c) 10%, transparent); transition: background .2s, border-color .2s; }
-html.is-wip .pd__tog i { font-style: normal; color: var(--c); font-size: 13px; transition: transform .2s; }
-html.is-wip .pd__bar:hover .pd__tog, html.is-wip .pd__bar:focus-visible .pd__tog { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); }
-html.is-wip .pd__cat.is-shut .pd__tog i { transform: rotate(-90deg); }
+html:root .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--node); }
+html:root .facts div { display: grid; grid-template-columns: minmax(96px, 38%) 1fr; align-items: center; gap: 12px; padding: 9px 16px; border-top: 1px solid var(--line-soft); }
+html:root .facts div:nth-child(-n+2) { border-top: 0; }
+html:root .facts div:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+html:root .facts dt { font: 500 13px var(--font); letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+html:root .facts dd { margin: 0; justify-self: start; padding: 3px 9px; border: 1px solid var(--line); border-radius: 4px; background: #00000059; font-size: 14px; }
+@media (max-width: 760px) { html:root .facts { grid-template-columns: 1fr; } html:root .facts div { border-right: 0 !important; } html:root .facts div:nth-child(2) { border-top: 1px solid var(--line-soft); } }
+html:root .pd__bar { font: 600 14px var(--font); letter-spacing: 0; text-transform: none; cursor: pointer; user-select: none; transition: background .2s; }
+html:root .pd__bar:hover, html:root .pd__bar:focus-visible { background: color-mix(in srgb, var(--c) 12%, transparent); }
+html:root .pd__bar > span:not(.pd__tog) { display: inline-block; transition: transform .2s; }
+html:root .pd__cat.is-shut { padding-bottom: 0; }
+html:root .pd__cat.is-shut > :not(.pd__bar) { display: none; }
+html:root .pd__cat.is-shut .pd__bar > span:not(.pd__tog) { transform: rotate(-90deg); }
+html:root .pd__bar { min-height: 44px; }
+html:root .pd__bar > span:not(.pd__tog) { font-size: 15px; }
+html:root .pd__tog { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 999px; font: 500 12px var(--font); color: var(--text-strong); background: color-mix(in srgb, var(--c) 10%, transparent); transition: background .2s, border-color .2s; }
+html:root .pd__tog i { font-style: normal; color: var(--c); font-size: 13px; transition: transform .2s; }
+html:root .pd__bar:hover .pd__tog, html:root .pd__bar:focus-visible .pd__tog { background: color-mix(in srgb, var(--c) 22%, transparent); border-color: var(--c); }
+html:root .pd__cat.is-shut .pd__tog i { transform: rotate(-90deg); }
 /* 3. Skill filter as Gameplay Tags */
-html.is-wip .filters__label { text-transform: none; letter-spacing: 0; }
-html.is-wip .filter .gt { font-family: var(--mono); }
-html.is-wip .filter .gt__ns { opacity: .55; }
+html:root .filters__label { text-transform: none; letter-spacing: 0; }
+html:root .filter .gt { font: 500 13px var(--mono); color: inherit; }
+html:root .filter .gt .gt__ns { font: inherit; color: inherit; }
+html:root .filter .gt__ns { opacity: .55; }
 /* 4. Cards as Content Browser assets: no node header, thumbnail with the asset colour bar, asset name + type */
-html.is-wip .card--asset > .node__head { display: none; }
-html.is-wip .card--asset .card__media { border-bottom: 3px solid var(--c); }
-html.is-wip .asset { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 18px 0; }
-html.is-wip .asset__name { font: 600 16px var(--mono); color: var(--text-strong); overflow-wrap: anywhere; }
-html.is-wip .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; }
+html:root .card--asset > .node__head { display: none; }
+html:root .card--asset .card__media { border-bottom: 3px solid var(--c); }
+html:root .asset { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 12px 18px 0; }
+html:root .asset__name { font: 600 16px var(--mono); color: var(--text-strong); overflow-wrap: anywhere; }
+html:root .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; }
