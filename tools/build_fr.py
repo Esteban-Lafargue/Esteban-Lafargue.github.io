@@ -112,6 +112,9 @@ def build(page):
         elif "Esteban-Lafargue-CV-EN-print.pdf" in a.get("href", ""):
             a["href"] = "../" * (depth + 1) + "Esteban-Lafargue-CV-FR-print.pdf"
             a["download"] = "CV FR (impression) - Technical Designer - Esteban Lafargue.pdf"
+        elif "Esteban-Lafargue-CV-Gameplay-AI-EN.pdf" in a.get("href", ""):
+            a["href"] = "../" * (depth + 1) + "Esteban-Lafargue-CV-Gameplay-AI-FR.pdf"
+            a["download"] = "CV FR - Programmeur Gameplay IA - Esteban Lafargue.pdf"
     # language switch: FR page points back to the English page
     for a in soup.select("a[data-lang-switch]"):
         a["href"] = "../" * (depth + 1) + page
