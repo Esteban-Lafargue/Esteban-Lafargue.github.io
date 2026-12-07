@@ -133,9 +133,9 @@
 <figcaption>Ce que voit un Designer : chaque effet n’expose que ses propres réglages. Illustration, pas une capture du projet.</figcaption>
 </figure>
 <figure aria-label="Exemple C++ simplifié" class="code">
-<div class="code__bar"><span>ActionObject.h</span><span>exemple simplifié</span></div>
+<div class="code__bar"><span>ItemEffect.h</span><span>exemple simplifié</span></div>
 <pre><code><span class="k">UCLASS</span>(Abstract, <span class="h">EditInlineNew</span>, DefaultToInstanced, BlueprintType)
-<span class="k">class</span> UActionObject : <span class="k">public</span> UObject
+<span class="k">class</span> UItemEffect : <span class="k">public</span> UObject
 {
     GENERATED_BODY()
 <span class="k">public</span>:
@@ -145,7 +145,7 @@
 
 <span class="c">// Each effect only declares the values it needs</span>
 <span class="k">UCLASS</span>(DisplayName = <span class="s">"Modify Stat"</span>)
-<span class="k">class</span> UAction_ModifyStat : <span class="k">public</span> UActionObject
+<span class="k">class</span> UEffect_ModifyStat : <span class="k">public</span> UItemEffect
 {
     GENERATED_BODY()
     <span class="k">UPROPERTY</span>(EditAnywhere, meta = (Categories = <span class="s">"Stat"</span>))
@@ -159,7 +159,7 @@
 
 <span class="c">// On the item: an array of effects, edited inline</span>
 <span class="k">UPROPERTY</span>(EditAnywhere, <span class="h">Instanced</span>)
-TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
+TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <figcaption>Écrit pour cette page afin de montrer la technique, pas le code de WolfPeak.</figcaption>
 </figure>
 </div>
@@ -192,7 +192,7 @@ TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
 <li><b>Zones des spawners</b>Montre la zone d’action de chaque spawner et permet aux Designers de remodeler son NavMesh dynamique en temps réel.</li>
 <li><b>Jetons d’attaque</b>Montre quelle IA s’apprête à attaquer : la chorégraphie et l’ordre des actions ennemies deviennent visibles.</li>
 <li><b>Last Known Position</b>Montre où chaque IA a vu sa cible pour la dernière fois, pour comprendre et régler sa recherche.</li>
-<li><b>Plugin LineOfSight</b>Un plugin que j’ai implémenté : il crée dynamiquement une ligne de visée au sol et renvoie tous les acteurs touchés ou sur le point de l’être. Placé dans un <mark class="hl">Anim Notify State</mark>, il permet aux Designers de régler la zone de n’importe quelle attaque dans l’animation et d’en voir le résultat aussitôt en gameplay.</li>
+<li><b>Rayon de vision</b>Dessine le rayon de vision de chaque IA sous forme de sphère autour d’elle dans le niveau, pour que les Designers voient jusqu’où elle détecte le joueur.</li>
 </ul>
 </dd></div>
 <div class="pm__next"><dt>Impact</dt><dd>Ces outils étaient utilisés en permanence par les Designers et les Level Designers. Pendant les revues de sprint, nous réglions l’IA <mark class="hl">en direct</mark> : zones d’action, lisibilité de chaque attaque et comportement, vitesse des animations et rapidité d’exécution des tâches du Behavior Tree, sans demander un programmeur à chaque changement.</dd></div>

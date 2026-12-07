@@ -1,0 +1,17 @@
+{
+ "Simplified C++ example: GetWorld override and template instancing": "Exemple C++ simplifié : override de GetWorld et instanciation depuis un modèle",
+ "ItemEffect.cpp": "ItemEffect.cpp",
+ "Custom sight": "Vision personnalisée",
+ "<b>Problem.</b> By default, AI Perception’s sight traces to the <mark class=\"hl\">centre of the target’s capsule</mark>. Around obstacles, enemies could see or miss the player in ways that didn’t match what the player could see.": "<b>Problème.</b> Par défaut, la vision de l’AI Perception trace vers le <mark class=\"hl\">centre de la capsule de la cible</mark>. Autour des obstacles, les ennemis pouvaient voir ou rater le joueur d’une façon qui ne correspondait pas à ce que le joueur voyait.",
+ "<b>What I did, in C++.</b> I implemented <mark class=\"hl\">IAISightTargetInterface::CanBeSeenFrom</mark> on the base character class shared by players and enemies. The trace aims at a <mark class=\"hl\">skeleton socket set in Blueprint</mark>, the neck by default, so the AI doesn’t see over walls. It runs on a <mark class=\"hl\">dedicated collision channel</mark> for perception, also set as the engine’s default sight channel, and ignores the items the character holds (weapons, shield). Every output the engine expects is filled: seen location, sight strength and number of line-of-sight checks.": "<b>Ce que j’ai fait, en C++.</b> J’ai implémenté <mark class=\"hl\">IAISightTargetInterface::CanBeSeenFrom</mark> sur la classe de personnage de base, partagée par les joueurs et les ennemis. Le trace vise un <mark class=\"hl\">socket du squelette choisi en Blueprint</mark>, le cou par défaut, pour que l’IA ne voie pas par-dessus les murs. Il passe par un <mark class=\"hl\">canal de collision dédié</mark> à la perception, déclaré aussi comme canal de vision par défaut du moteur, et ignore les objets que tient le personnage (armes, bouclier). Toutes les sorties attendues par le moteur sont renseignées : position vue, force de la vision et nombre de checks de ligne de vue.",
+ "<b>Result.</b> Detection the player can read, and Designers tune it without a programmer.": "<b>Résultat.</b> Une détection lisible pour le joueur, que les Designers règlent sans programmeur.",
+ "<b>Sight radius</b>Draws each AI’s sight radius as a sphere around it in the level, so Designers can see how far it detects the player.": "<b>Rayon de vision</b>Dessine le rayon de vision de chaque IA sous forme de sphère autour d’elle dans le niveau, pour que les Designers voient jusqu’où elle détecte le joueur.",
+ "Side view: the default trace to the capsule centre hits a low wall, the trace to the neck socket reaches the player": "Vue de côté : le trace par défaut vers le centre de la capsule touche un muret, le trace vers le socket du cou atteint le joueur",
+ "Two sight traces from an AI to a player behind a low wall": "Deux traces de vision d’une IA vers un joueur derrière un muret",
+ "default: capsule centre": "défaut : centre de la capsule",
+ "blocked by the wall": "bloqué par le muret",
+ "neck socket: seen": "socket du cou : vu",
+ "Side view: the default trace stops on a low wall, the trace to the neck socket reaches the player. Illustration.": "Vue de côté : le trace par défaut s’arrête sur un muret, le trace vers le socket du cou atteint le joueur. Illustration.",
+ "Simplified C++ example: CanBeSeenFrom": "Exemple C++ simplifié : CanBeSeenFrom",
+ "CharacterBase.cpp": "CharacterBase.cpp"
+}

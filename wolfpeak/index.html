@@ -142,9 +142,9 @@
           </figure>
 
           <figure class="code" aria-label="Simplified C++ example">
-            <div class="code__bar"><span>ActionObject.h</span><span>simplified example</span></div>
+            <div class="code__bar"><span>ItemEffect.h</span><span>simplified example</span></div>
 <pre><code><span class="k">UCLASS</span>(Abstract, <span class="h">EditInlineNew</span>, DefaultToInstanced, BlueprintType)
-<span class="k">class</span> UActionObject : <span class="k">public</span> UObject
+<span class="k">class</span> UItemEffect : <span class="k">public</span> UObject
 {
     GENERATED_BODY()
 <span class="k">public</span>:
@@ -154,7 +154,7 @@
 
 <span class="c">// Each effect only declares the values it needs</span>
 <span class="k">UCLASS</span>(DisplayName = <span class="s">"Modify Stat"</span>)
-<span class="k">class</span> UAction_ModifyStat : <span class="k">public</span> UActionObject
+<span class="k">class</span> UEffect_ModifyStat : <span class="k">public</span> UItemEffect
 {
     GENERATED_BODY()
     <span class="k">UPROPERTY</span>(EditAnywhere, meta = (Categories = <span class="s">"Stat"</span>))
@@ -168,7 +168,7 @@
 
 <span class="c">// On the item: an array of effects, edited inline</span>
 <span class="k">UPROPERTY</span>(EditAnywhere, <span class="h">Instanced</span>)
-TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
+TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
             <figcaption>Written for this page to show the technique, not WolfPeak’s code.</figcaption>
           </figure>
         </div>
@@ -202,7 +202,7 @@ TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
               <li><b>Spawner zones</b>Shows each spawner’s area of action and lets Designers reshape its dynamic NavMesh in real time.</li>
               <li><b>Attack tokens</b>Shows which AI is about to attack, so the choreography and order of enemy actions in a fight become visible.</li>
               <li><b>Last Known Position</b>Shows where each AI last saw its target, to understand and tune its search behaviour.</li>
-              <li><b>LineOfSight plugin</b>A plugin I implemented: it builds a line of sight dynamically on the ground and returns every actor hit or about to be hit. Placed in an <mark class="hl">Anim Notify State</mark>, it lets Designers set the area of any attack in the animation and see the result in gameplay right away.</li>
+              <li><b>Sight radius</b>Draws each AI’s sight radius as a sphere around it in the level, so Designers can see how far it detects the player.</li>
             </ul>
           </dd></div>
           <div class="pm__next"><dt>Impact</dt><dd>These tools were used constantly by Designers and Level Designers. During sprint reviews, we tuned AI <mark class="hl">live</mark>: areas of action, how readable each attack and behaviour is, animation play rates and how fast Behavior Tree tasks execute, all without asking a programmer for each change.</dd></div>
