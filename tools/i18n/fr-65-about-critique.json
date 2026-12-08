@@ -1,0 +1,6 @@
+{
+ "First steps": "Premiers pas",
+ "A mod, then a game": "Un mod, puis un jeu",
+ "<img alt=\"Construct 3\" height=\"240\" loading=\"lazy\" src=\"../../assets/img/about/construct3.jpg\" width=\"240\"/>Then my first game: a small platformer in Construct 3, the first thing I created on my own.": "<img alt=\"Construct 3\" height=\"240\" loading=\"lazy\" src=\"../../assets/img/about/construct3.jpg\" width=\"240\"/>Puis mon premier jeu : un petit jeu de plateforme sur Construct 3, la première chose que j’ai créée seul.",
+ "I build tools so Designers tune and test on their own. At <a href=\"../wolfpeak/\">WolfPeak</a>, a Designer adds a new item in under a minute, without a programmer.": "Je crée des outils pour que les Designers règlent et testent seuls. Chez <a href=\"../wolfpeak/\">WolfPeak</a>, un Designer ajoute un nouvel objet en moins d’une minute, sans programmeur."
+}

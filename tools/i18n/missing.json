@@ -1,10 +1,6 @@
 {
- "Construct 3": "about/",
- "Esteban in a graduation cap, holding his diploma at Brassart": "about/",
- "Graduation day at Brassart": "about/",
- "2026 · Epic Games": "about/",
- "Unreal Authorized Instructor": "about/",
- "I spent a few months revising, learning a lot and training on all kinds of systems: how <b>GAS</b> works, <b>Smart Objects</b>, finding performance <b>bottlenecks</b>. I earned the Silver certification with my <a href=\"../tutorials/\">Flying AI tutorial</a>.": "about/",
- "Verify the badge ↗": "about/",
- "WolfPeak": "about/"
+ "First steps": "about/",
+ "A mod, then a game": "about/",
+ "<img alt=\"Construct 3\" height=\"240\" loading=\"lazy\" src=\"../../assets/img/about/construct3.jpg\" width=\"240\"/>Then my first game: a small platformer in Construct 3, the first thing I created on my own.": "about/",
+ "I build tools so Designers tune and test on their own. At <a href=\"../wolfpeak/\">WolfPeak</a>, a Designer adds a new item in under a minute, without a programmer.": "about/"
 }

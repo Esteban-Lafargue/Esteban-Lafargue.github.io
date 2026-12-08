@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=131">
-  <link rel="stylesheet" href="../css/case.css?v=131">
+  <link rel="stylesheet" href="../css/style.css?v=132">
+  <link rel="stylesheet" href="../css/case.css?v=132">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -55,7 +55,7 @@
     <div class="about-hero__side">
       <figure class="about-photo" data-wip hidden><img src="../assets/img/about/esteban-thumbs-up.jpg" alt="Esteban smiling, both thumbs up" width="800" height="1026"></figure>
       <div class="avatar avatar--lg" data-wip-alt><img src="../assets/img/esteban.jpg" alt="Portrait of Esteban Lafargue" width="196" height="196"></div>
-      <a class="badge-link" href="https://credential.unrealengine.com/6269a4dd-d59d-4328-9836-d44b8f31e6c1#acc.znKtwOjR" target="_blank" rel="noopener">
+      <a class="badge-link" data-wip-alt href="https://credential.unrealengine.com/6269a4dd-d59d-4328-9836-d44b8f31e6c1#acc.znKtwOjR" target="_blank" rel="noopener">
         <img src="../assets/img/badge-uai-silver.png" alt="" width="64" height="64">
         <span><b>Unreal Authorized Instructor</b>Silver · 2026 · verify ↗</span>
       </a>
@@ -72,18 +72,14 @@
       </li>
       <li class="story__step reveal">
         <a class="story__visual story__visual--link" href="https://nitrox.rux.gg/download" target="_blank" rel="noopener" aria-label="Nitrox, the Subnautica multiplayer mod (opens in a new tab)"><img src="../assets/img/about/nitrox.jpg" alt="" width="240" height="240" loading="lazy"></a>
-        <div class="story__main"><span class="story__when">First mod</span><h3>Subnautica, with other people</h3><p>A few weeks helping on <b>Nitrox</b>, the mod that brings multiplayer to Subnautica. Zero experience. One wish: share the game I loved with others.</p><a class="story__link" href="https://nitrox.rux.gg/download" target="_blank" rel="noopener">Nitrox mod ↗</a></div>
+        <div class="story__main"><span class="story__when">First steps</span><h3>A mod, then a game</h3><p>A few weeks helping on <b>Nitrox</b>, the mod that brings multiplayer to Subnautica. Zero experience. One wish: share the game I loved with others.</p><p class="story__then"><img src="../assets/img/about/construct3.jpg" alt="Construct 3" width="240" height="240" loading="lazy">Then my first game: a small platformer in Construct 3, the first thing I created on my own.</p><a class="story__link" href="https://nitrox.rux.gg/download" target="_blank" rel="noopener">Nitrox mod ↗</a></div>
       </li>
       <li class="story__step story__step--photo reveal">
         <span class="story__visual"><img src="../assets/img/career/paper-beast.jpg" alt="Paper Beast" width="500" height="281" loading="lazy"></span>
         <div class="story__main"><span class="story__when">2019 · Pixel Reef</span><h3>The week it clicked</h3><p>Middle-school work placement at Pixel Reef, with the great <b>Éric Chahi</b>. QA tester on <em>Paper Beast</em>, I saw every discipline at work on one game. Their team spirit and their love for the game inspired me enormously. My passion started there.</p></div>
         <figure class="story__photo"><img src="../assets/img/about/pixel-reef-team.jpg" alt="Esteban, then in middle school, with the Pixel Reef team in their studio (other faces blurred)" width="1400" height="786" loading="lazy"><figcaption>With the Pixel Reef team, 2019</figcaption></figure>
       </li>
-      <li class="story__step reveal">
-        <span class="story__visual"><img src="../assets/img/about/construct3.jpg" alt="Construct 3" width="240" height="240" loading="lazy"></span>
-        <div class="story__main"><span class="story__when">Next</span><h3>My first game</h3><p>A small platformer in Construct 3. The first thing I created on my own.</p></div>
-      </li>
-      <li class="story__step story__step--photo story__step--school reveal">
+      <li class="story__step story__step--photo story__step--school story__step--edu reveal">
         <span class="story__visual"><img src="../assets/img/about/brassart-sq.jpg" alt="Brassart" width="240" height="240" loading="lazy"></span>
         <div class="story__main"><span class="story__when">2022 – 2025</span><h3>Choosing my school</h3><p>I visited every game design school in Montpellier. <b>Brassart</b> convinced me most. Three years later, I had grown a lot, as a professional and as a person.</p></div>
         <figure class="story__photo story__photo--tall"><img src="../assets/img/about/graduation.jpg" alt="Esteban in a graduation cap, holding his diploma at Brassart" width="800" height="1083" loading="lazy"><figcaption>Graduation day at Brassart</figcaption></figure>
@@ -129,7 +125,7 @@
       <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>In the creator’s shoes</div><div class="node__body">Before I build anything, I analyse what the Designer or artist is trying to make, so I can bring out the best of their work.</div></div>
       <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Credit where it’s due</div><div class="node__body">I like to make the people around me see the value of their work, and say it out loud.</div></div>
       <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>Curious about every job</div><div class="node__body">I learn how each discipline works, so I can talk with anyone on the team, in their language.</div></div>
-      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Nobody waits on me</div><div class="node__body">I build tools so Designers tune and test on their own, without waiting for code.</div></div>
+      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Nobody waits on me</div><div class="node__body">I build tools so Designers tune and test on their own. At <a href="../wolfpeak/">WolfPeak</a>, a Designer adds a new item in under a minute, without a programmer.</div></div>
     </div>
   </section>
 
@@ -222,6 +218,6 @@
   </footer>
 </main>
 
-<script src="../js/main.js?v=131" defer></script>
+<script src="../js/main.js?v=132" defer></script>
 </body>
 </html>
