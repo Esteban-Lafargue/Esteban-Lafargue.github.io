@@ -757,9 +757,9 @@ a.story__logo:hover { color: var(--text-strong); }
 a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color: var(--c-human); }
 .story__step--cert { border-left-color: #4da3ff; background: color-mix(in srgb, #4da3ff 5%, var(--node)); }
 .story__step--cert .story__when { color: #4da3ff; }
-.story__step--photo.story__step--school { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 240px); border-left-color: var(--c-human); background: color-mix(in srgb, var(--c-human) 5%, var(--node)); }
+.story__step--photo.story__step--school { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 220px); border-left-color: var(--c-human); background: color-mix(in srgb, var(--c-human) 5%, var(--node)); }
 .story__step--photo.story__step--school .story__when { color: var(--c-human); }
-.story__photo--tall img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.story__photo--tall img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 4%; }
 .story__step--photo { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); border-left-color: var(--c-edu); background: color-mix(in srgb, var(--c-edu) 5%, var(--node)); }
 .story__step--photo .story__when { color: var(--c-edu); }
 .story__photo { margin: 0; }
@@ -788,7 +788,7 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
   .story__photo { grid-column: 1 / -1; }
   .story__step--today { grid-template-columns: 1fr; }
   .story__logo img { width: 60px; height: 60px; }
-  .story__photo--tall { max-width: 260px; }
+  .story__photo--tall { max-width: none; }
   .why, .outside { grid-template-columns: 1fr; }
   .outside__photo { max-width: 260px; }
   .why__lead { font-size: 21px; }
@@ -812,3 +812,5 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 }
 #with-me .node__head .ico, #outside .node__head .ico { width: 20px; height: 20px; flex: none; margin-right: 8px; fill: none; stroke: var(--c, var(--c-human)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #outside .card__tags { margin: 10px 0; }
+.sw-quote { margin: 10px 0 0; font-style: italic; color: var(--text-strong); }
+.sw-quote::before { content: "“"; } .sw-quote::after { content: "”"; }
