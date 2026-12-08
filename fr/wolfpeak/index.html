@@ -133,9 +133,9 @@
 <figcaption>Ce que voit un Designer : chaque effet n’expose que ses propres réglages. Illustration, pas une capture du projet.</figcaption>
 </figure>
 <figure aria-label="Exemple C++ simplifié" class="code">
-<div class="code__bar"><span>ActionObject.h</span><span>exemple simplifié</span></div>
+<div class="code__bar"><span>ItemEffect.h</span><span>exemple simplifié</span></div>
 <pre><code><span class="k">UCLASS</span>(Abstract, <span class="h">EditInlineNew</span>, DefaultToInstanced, BlueprintType)
-<span class="k">class</span> UActionObject : <span class="k">public</span> UObject
+<span class="k">class</span> UItemEffect : <span class="k">public</span> UObject
 {
     GENERATED_BODY()
 <span class="k">public</span>:
@@ -145,7 +145,7 @@
 
 <span class="c">// Each effect only declares the values it needs</span>
 <span class="k">UCLASS</span>(DisplayName = <span class="s">"Modify Stat"</span>)
-<span class="k">class</span> UAction_ModifyStat : <span class="k">public</span> UActionObject
+<span class="k">class</span> UEffect_ModifyStat : <span class="k">public</span> UItemEffect
 {
     GENERATED_BODY()
     <span class="k">UPROPERTY</span>(EditAnywhere, meta = (Categories = <span class="s">"Stat"</span>))
@@ -159,7 +159,26 @@
 
 <span class="c">// On the item: an array of effects, edited inline</span>
 <span class="k">UPROPERTY</span>(EditAnywhere, <span class="h">Instanced</span>)
-TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
+TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
+<figcaption>Écrit pour cette page afin de montrer la technique, pas le code de WolfPeak.</figcaption>
+</figure>
+<figure aria-label="Exemple C++ simplifié : override de GetWorld et instanciation depuis un modèle" class="code" data-wip="" hidden="">
+<div class="code__bar"><span>ItemEffect.cpp</span><span>exemple simplifié</span></div>
+<pre><code><span class="c">// Unlocks latent nodes (Delay, timers, spawn, traces) in a Blueprint UObject</span>
+UWorld* UItemEffect::<span class="h">GetWorld</span>() <span class="k">const</span>
+{
+    <span class="k">if</span> (HasAnyFlags(RF_ClassDefaultObject)) <span class="k">return</span> <span class="k">nullptr</span>;
+    <span class="k">const</span> AActor* Owner = GetTypedOuter&lt;AActor&gt;();
+    <span class="k">return</span> Owner ? Owner-&gt;GetWorld() : <span class="k">nullptr</span>;
+}
+
+<span class="c">// Function library: a live copy of the Designer’s template,</span>
+<span class="c">// owned by the actor, with every value already set</span>
+UItemEffect* UItemEffectLibrary::CreateEffect(AActor* Owner, UItemEffect* Template)
+{
+    <span class="k">return</span> <span class="h">NewObject</span>&lt;UItemEffect&gt;(Owner, Template-&gt;GetClass(),
+        NAME_None, RF_NoFlags, <span class="h">Template</span>);
+}</code></pre>
 <figcaption>Écrit pour cette page afin de montrer la technique, pas le code de WolfPeak.</figcaption>
 </figure>
 </div>
@@ -184,6 +203,11 @@ TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
 <p><b>Perception.</b> Sens Sight, Hearing et Damage, avec <mark class="hl">affiliation d’équipe</mark> (ami / ennemi).</p>
 <p><b>Apparition &amp; coordination.</b> <mark class="hl">4 types de spawners</mark>, et un système de <mark class="hl">jetons d’attaque</mark> qui limite le nombre d’ennemis attaquant en même temps, pour des combats lisibles.</p>
 </dd></div>
+<div data-wip="" hidden=""><dt>Vision personnalisée</dt><dd>
+<p><b>Problème.</b> Par défaut, la vision de l’AI Perception trace vers le <mark class="hl">centre de la capsule de la cible</mark>. Autour des obstacles, les ennemis pouvaient voir ou rater le joueur d’une façon qui ne correspondait pas à ce que le joueur voyait.</p>
+<p><b>Ce que j’ai fait, en C++.</b> J’ai implémenté <mark class="hl">IAISightTargetInterface::CanBeSeenFrom</mark> sur la classe de personnage de base, partagée par les joueurs et les ennemis. Le trace vise un <mark class="hl">socket du squelette choisi en Blueprint</mark>, le cou par défaut, pour que l’IA ne voie pas par-dessus les murs. Il passe par un <mark class="hl">canal de collision dédié</mark> à la perception, déclaré aussi comme canal de vision par défaut du moteur, et ignore les objets que tient le personnage (armes, bouclier). Toutes les sorties attendues par le moteur sont renseignées : position vue, force de la vision et nombre de checks de ligne de vue.</p>
+<p><b>Résultat.</b> Une détection lisible pour le joueur, que les Designers règlent sans programmeur.</p>
+</dd></div>
 <div><dt>Patrol System</dt><dd>Sélectionnez une IA dans le niveau : une section <mark class="hl">Patrol System</mark> apparaît dans ses Details. Les Level Designers choisissent les points exacts de sa patrouille, le temps d’attente à chaque point et sa variation aléatoire. Deux modes : <mark class="hl">aller-retour</mark> (de A à X, puis retour par chaque point) ou <mark class="hl">boucle</mark> (de A à X, puis retour direct au départ pour fermer le circuit).</dd></div>
 <div><dt>Comportements par défaut</dt><dd>Les Level Designers peuvent aussi placer des <mark class="hl">Target Points</mark> vers lesquels l’IA se déplace. Sans eux, elle se déplace librement ; si elle vient d’un spawner, elle <mark class="hl">patrouille sur le territoire du spawner</mark> pour le protéger. Chaque IA a un comportement cohérent, même sans réglage.</dd></div>
 <div><dt>5 outils de debug</dt><dd>
@@ -192,7 +216,7 @@ TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
 <li><b>Zones des spawners</b>Montre la zone d’action de chaque spawner et permet aux Designers de remodeler son NavMesh dynamique en temps réel.</li>
 <li><b>Jetons d’attaque</b>Montre quelle IA s’apprête à attaquer : la chorégraphie et l’ordre des actions ennemies deviennent visibles.</li>
 <li><b>Last Known Position</b>Montre où chaque IA a vu sa cible pour la dernière fois, pour comprendre et régler sa recherche.</li>
-<li><b>Plugin LineOfSight</b>Un plugin que j’ai implémenté : il crée dynamiquement une ligne de visée au sol et renvoie tous les acteurs touchés ou sur le point de l’être. Placé dans un <mark class="hl">Anim Notify State</mark>, il permet aux Designers de régler la zone de n’importe quelle attaque dans l’animation et d’en voir le résultat aussitôt en gameplay.</li>
+<li><b>Rayon de vision</b>Dessine le rayon de vision de chaque IA sous forme de sphère autour d’elle dans le niveau, pour que les Designers voient jusqu’où elle détecte le joueur.</li>
 </ul>
 </dd></div>
 <div class="pm__next"><dt>Impact</dt><dd>Ces outils étaient utilisés en permanence par les Designers et les Level Designers. Pendant les revues de sprint, nous réglions l’IA <mark class="hl">en direct</mark> : zones d’action, lisibilité de chaque attaque et comportement, vitesse des animations et rapidité d’exécution des tâches du Behavior Tree, sans demander un programmeur à chaque changement.</dd></div>
@@ -224,6 +248,62 @@ TArray&lt;TObjectPtr&lt;UActionObject&gt;&gt; Actions;</code></pre>
 <text fill="#3ddc97" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end" x="306" y="54">joueur sur une corniche</text>
 </svg>
 <figcaption>Vue de côté : dès que le niveau a de la hauteur, l’angle vertical décide si l’IA voit le joueur. Illustration.</figcaption>
+</figure>
+</div>
+<div class="ao" data-wip="" hidden="">
+<figure aria-label="Vue de côté : le trace par défaut vers le centre de la capsule touche un muret, le trace vers le socket du cou atteint le joueur" class="sight">
+<svg aria-label="Deux traces de vision d’une IA vers un joueur derrière un muret" role="img" viewbox="0 0 420 250">
+<line stroke="#2a3140" stroke-width="2" x1="20" x2="400" y1="215" y2="215"></line>
+<rect fill="#1c2230" height="75" stroke="#2a3140" width="34" x="210" y="140"></rect>
+<circle cx="60" cy="88" fill="#ff5f6d" r="12"></circle>
+<rect fill="#ff5f6d55" height="115" rx="8" width="24" x="48" y="100"></rect>
+<rect fill="none" height="119" rx="12" stroke="#3ddc9766" stroke-dasharray="4 4" width="30" x="330" y="96"></rect>
+<circle cx="345" cy="84" fill="#3ddc97" r="11"></circle>
+<rect fill="#3ddc9755" height="117" rx="6" width="16" x="337" y="98"></rect>
+<line stroke="#a3a3a3" stroke-dasharray="5 4" stroke-width="1.5" x1="60" x2="227" y1="88" y2="148"></line>
+<path d="M220 141 l14 14 M234 141 l-14 14" stroke="#ff5f6d" stroke-width="2.5"></path>
+<circle cx="345" cy="156" fill="none" r="4" stroke="#a3a3a3" stroke-width="1.5"></circle>
+<line stroke="#4da3ff" stroke-width="2" x1="60" x2="345" y1="88" y2="99"></line>
+<circle cx="345" cy="99" fill="#4da3ff" r="4"></circle>
+<text fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="11" x="150" y="232">défaut : centre de la capsule</text>
+<text fill="#ff5f6d" font-family="JetBrains Mono, monospace" font-size="11" x="150" y="246">bloqué par le muret</text>
+<text fill="#4da3ff" font-family="JetBrains Mono, monospace" font-size="11" x="120" y="70">socket du cou : vu</text>
+</svg>
+<figcaption>Vue de côté : le trace par défaut s’arrête sur un muret, le trace vers le socket du cou atteint le joueur. Illustration.</figcaption>
+</figure>
+<figure aria-label="Exemple C++ simplifié : CanBeSeenFrom" class="code">
+<div class="code__bar"><span>CharacterBase.cpp</span><span>exemple simplifié</span></div>
+<pre><code><span class="c">// Base character shared by players and enemies</span>
+UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom</span>(
+    <span class="k">const</span> FCanBeSeenFromContext&amp; Context,
+    FVector&amp; OutSeenLocation,
+    int32&amp; OutNumberOfLoSChecksPerformed, ...,
+    <span class="k">float</span>&amp; OutSightStrength, ...) <span class="k">const</span>
+{
+    <span class="c">// Socket picked in Blueprint, neck by default</span>
+    <span class="k">const</span> FVector Target =
+        GetMesh()-&gt;GetSocketLocation(SightSocket);
+
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(AISight),
+        <span class="k">true</span>, Context.IgnoreActor);
+    Params.AddIgnoredActor(<span class="k">this</span>);
+    TArray&lt;AActor*&gt; Held;  GetAttachedActors(Held);
+    Params.AddIgnoredActors(Held);  <span class="c">// weapons, shield</span>
+
+    OutNumberOfLoSChecksPerformed = 1;
+    FHitResult Hit;
+    <span class="c">// Dedicated perception channel</span>
+    <span class="k">if</span> (GetWorld()-&gt;LineTraceSingleByChannel(Hit,
+            Context.ObserverLocation, Target, <span class="h">ECC_AISight</span>, Params))
+    {
+        OutSightStrength = 0.f;
+        <span class="k">return</span> UAISense_Sight::EVisibilityResult::NotVisible;
+    }
+    OutSeenLocation = Target;
+    OutSightStrength = 1.f;
+    <span class="k">return</span> UAISense_Sight::EVisibilityResult::Visible;
+}</code></pre>
+<figcaption>Écrit pour cette page afin de montrer la technique, pas le code de WolfPeak.</figcaption>
 </figure>
 </div>
 </article>
