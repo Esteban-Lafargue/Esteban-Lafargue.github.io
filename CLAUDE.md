@@ -16,6 +16,9 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 - Chiffres validés pour l'accueil : nouvel objet en **< 1 min** sans programmeur · **8 effets** créés sans C++ · **5 outils de debug** IA · **60+ étudiants**. Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
 - Ton : phrases courtes, concrètes ; un recruteur lit en 30 s.
 
+## Exception du 7 déc. 2026 (ponctuelle)
+Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Technical (Game) Designer. Exception au mode économie de temps, limitée à deux changements, publiés le 8 déc. : titre de l'accueil « Gameplay, AI & Technical Design — Unreal Engine 5, Blueprint & C++ » (FR : « Gameplay, IA & Technical Design… ») et deux CV téléchargeables. Le mode économie de temps reprend ensuite.
+
 ## Structure
 - Pages EN : `index.html` (accueil), `projects/`, `klappen/`, `klappen/building/`, `wolfpeak/`, `flying-ai/`, `abyss/`, `abyss/tdd/` (Technical Design Document d'Abyss, publié le 28 nov. 2026, lien depuis l'entrée de devlog du 24 oct. ; contenu tiré uniquement de `Docs/TDD.md` du projet Abyss), `about/`, `tutorials/`, `contact/`.
 - `fr/…` : **généré, ne jamais modifier à la main.**
@@ -23,11 +26,11 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 - `js/main.js` : apparition au scroll, façade YouTube, vidéos au survol, lightbox, **rail d'exécution** (fil à gauche, arrêts sur `.stitle` et `[data-stop]`), formulaire Web3Forms, bouton lecture de la Demo Reel.
 - `js/projects.js` + `data/projects.json` : cartes de projets (`data-projects="featured"` avec `data-layout="bento"`, ou `"all"`). Champs : `title, category, period, team, role, pitch, hook, metric, kind, status, url, thumb, hover, featured, hidden` et bloc `fr` pour la traduction. `data-base` = chemin des données/médias, `data-link-base` = chemin des liens (pour rester dans la bonne langue).
 - `js/abyss.js` + `data/abyss.json` : feuille de route et devlog d'Abyss.
-- Médias : `assets/img/…`, `assets/video/…` (Demo Reel : `assets/video/reel/demo-reel.mp4`), CV EN/FR en PDF **à la racine**, noms courts pour LinkedIn : `Esteban-Lafargue-CV-EN.pdf` et `Esteban-Lafargue-CV-FR.pdf` (https://esteban-lafargue.github.io/Esteban-Lafargue-CV-EN.pdf). Ne pas les renommer ni les déplacer : ces URL sont partagées sur LinkedIn. Pour mettre à jour un CV, remplacer le fichier sous le même nom.
+- Médias : `assets/img/…`, `assets/video/…` (Demo Reel : `assets/video/reel/demo-reel.mp4`), CV EN/FR en PDF **à la racine**, noms courts pour LinkedIn : `Esteban-Lafargue-CV-EN.pdf` et `Esteban-Lafargue-CV-FR.pdf` (https://esteban-lafargue.github.io/Esteban-Lafargue-CV-EN.pdf). Ne pas les renommer ni les déplacer : ces URL sont partagées sur LinkedIn. Pour mettre à jour un CV, remplacer le fichier sous le même nom. **Deux CV** depuis le 8 déc. 2026 : Technical Designer (les fichiers ci-dessus) et Gameplay / AI Programmer (`Esteban-Lafargue-CV-Gameplay-AI-EN.pdf` / `-FR.pdf`), au choix dans le menu du bouton CV (`<details class="cvpick">`, `js/main.js` §14a) et dans les blocs contact. Jamais le CV Unknown Worlds sur le site.
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=127' --include=*.html . | xargs sed -i 's/v=127/v=128/g'`). Version actuelle : **v=127**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=128' --include=*.html . | xargs sed -i 's/v=128/v=129/g'`). Version actuelle : **v=128**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
