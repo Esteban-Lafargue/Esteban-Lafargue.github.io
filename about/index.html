@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=128">
-  <link rel="stylesheet" href="../css/case.css?v=128">
+  <link rel="stylesheet" href="../css/style.css?v=129">
+  <link rel="stylesheet" href="../css/case.css?v=129">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">▸</span><span aria-current="page">About</span></nav>
       <div class="eyebrow" data-stop style="margin-top:18px;--c:var(--ac)"><span class="exec" aria-hidden="true"></span>Construction Script · About</div>
       <h1>About me<span class="dot">.</span></h1>
-      <p class="case-hero__pitch" data-wip hidden>Hi, I’m Esteban. A young French Technical Designer, overflowing with passion for video games and the urge to create them. I’ve always wanted to know how games are made. Today I build the systems behind them.</p>
+      <p class="case-hero__pitch" data-wip hidden>Hi, I’m Esteban. A young French developer in gameplay, AI and technical design, overflowing with passion for video games and the urge to create them. I’ve always wanted to know how games are made. Today I build the systems behind them.</p>
       <p class="case-hero__pitch" data-wip-alt>4+ years of daily Unreal Engine practice, at the crossroads of game design and programming. What I bring to a team: complete mechanics and AI, built so Designers can iterate without waiting.</p>
       <dl class="facts">
         <div><dt>Based in</dt><dd>Montpellier, France</dd></div>
@@ -67,35 +67,36 @@
     <h2 class="stitle" style="--c:var(--c-human)"><span class="stitle__tag" id="story-title">How it started</span><span class="stitle__rule"></span></h2>
     <ol class="story">
       <li class="story__step reveal">
-        <span class="story__when">Childhood</span>
-        <div class="story__main"><h3>The player who asked “how?”</h3><p>I’ve always loved playing video games. And I always wondered what happened behind the screen: how was this made, how does that work?</p></div>
+        <span class="story__visual story__visual--icon"><svg viewBox="0 0 96 96" aria-hidden="true"><text x="48" y="34" text-anchor="middle" font-size="30" font-weight="700" fill="var(--c-human)">?</text><path d="M24 46h48a14 14 0 0 1 13 18l-3 10a8 8 0 0 1-13 3l-7-7H34l-7 7a8 8 0 0 1-13-3l-3-10a14 14 0 0 1 13-18z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 56v12M24 62h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="64" cy="58" r="3.5" fill="var(--c-human)"/><circle cx="71" cy="65" r="3.5" fill="currentColor"/></svg></span>
+        <div class="story__main"><span class="story__when">Childhood</span><h3>Curious from day one</h3><p>I’ve always loved playing video games, and I always wondered what happened behind the screen. How was this made? How does that work?</p></div>
       </li>
       <li class="story__step reveal">
-        <span class="story__when">First mod</span>
-        <div class="story__main"><h3>Subnautica, my first mod</h3><p>My first step into game making: a few weeks helping on <b>Nitrox</b>, the mod that brings multiplayer to Subnautica. I had no experience at all. I just wanted one thing: to share the game I loved with other people.</p></div>
+        <a class="story__visual story__visual--icon story__visual--link" href="https://nitrox.rux.gg/download" target="_blank" rel="noopener" aria-label="Nitrox, the Subnautica multiplayer mod (opens in a new tab)"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="30" cy="38" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="66" cy="38" r="9" fill="none" stroke="var(--c-human)" stroke-width="3.5"/><path d="M39 38h18" stroke="currentColor" stroke-width="3.5" stroke-dasharray="4 4"/><path d="M12 64c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0M12 76c6-5 12-5 18 0s12 5 18 0 12-5 18 0 12 5 18 0" fill="none" stroke="#4fc3f7" stroke-width="3.5" stroke-linecap="round"/></svg></a>
+        <div class="story__main"><span class="story__when">First mod</span><h3>Subnautica, with other people</h3><p>A few weeks helping on <b>Nitrox</b>, the mod that brings multiplayer to Subnautica. Zero experience. One wish: share the game I loved with others.</p><a class="story__link" href="https://nitrox.rux.gg/download" target="_blank" rel="noopener">Nitrox mod ↗</a></div>
       </li>
       <li class="story__step story__step--photo reveal">
-        <span class="story__when">2019</span>
-        <div class="story__main"><h3>The week it clicked</h3><p>For my middle-school work placement, I met the Pixel Reef team, including the great <b>Éric Chahi</b>. I worked as a QA tester on <em>Paper Beast</em> and saw every discipline at work on one game. Their team spirit, and the love they put into their game every day, inspired me enormously. My passion started there.</p></div>
-        <figure class="story__photo"><img src="../assets/img/about/pixel-reef-team.jpg" alt="Esteban, then in middle school, with the Pixel Reef team in their studio" width="1400" height="786" loading="lazy"><figcaption>With the Pixel Reef team, 2019</figcaption></figure>
+        <span class="story__visual"><img src="../assets/img/career/paper-beast.jpg" alt="Paper Beast" width="500" height="281" loading="lazy"></span>
+        <div class="story__main"><span class="story__when">2019 · Pixel Reef</span><h3>The week it clicked</h3><p>Middle-school work placement at Pixel Reef, with the great <b>Éric Chahi</b>. QA tester on <em>Paper Beast</em>, I saw every discipline at work on one game. Their team spirit and their love for the game inspired me enormously. My passion started there.</p></div>
+        <figure class="story__photo"><img src="../assets/img/about/pixel-reef-team.jpg" alt="Esteban, then in middle school, with the Pixel Reef team in their studio (other faces blurred)" width="1400" height="786" loading="lazy"><figcaption>With the Pixel Reef team, 2019</figcaption></figure>
       </li>
       <li class="story__step reveal">
-        <span class="story__when">Next</span>
-        <div class="story__main"><h3>My first game</h3><p>A small platformer made in Construct 3. The first thing I ever created on my own.</p></div>
+        <span class="story__visual story__visual--icon"><svg viewBox="0 0 96 96" aria-hidden="true" shape-rendering="crispEdges"><rect x="8" y="78" width="80" height="10" fill="#6fcf6f"/><rect x="8" y="84" width="80" height="4" fill="#3d8b3d"/><rect x="52" y="52" width="30" height="8" fill="#c98b4f"/><rect x="20" y="58" width="12" height="20" fill="var(--c-human)"/><rect x="26" y="62" width="4" height="4" fill="#050505"/><circle cx="67" cy="40" r="5" fill="#f2c14e"/><rect x="76" y="22" width="3" height="30" fill="currentColor"/><rect x="79" y="22" width="10" height="7" fill="#f2c14e"/></svg></span>
+        <div class="story__main"><span class="story__when">Next</span><h3>My first game</h3><p>A small platformer in Construct 3. The first thing I created on my own.</p></div>
       </li>
       <li class="story__step reveal">
-        <span class="story__when">2022 – 2025</span>
-        <div class="story__main"><h3>Choosing my school</h3><p>I went to the open days of every game design school in Montpellier. <b>Brassart</b> convinced me the most. Three years of bachelor’s later, I had learned a huge amount, as a professional and as a person.</p></div>
+        <span class="story__visual story__visual--logo"><img src="../assets/img/career/brassart.jpg" alt="Brassart" width="1040" height="320" loading="lazy"></span>
+        <div class="story__main"><span class="story__when">2022 – 2025</span><h3>Choosing my school</h3><p>I visited every game design school in Montpellier. <b>Brassart</b> convinced me most. Three years later, I had grown a lot, as a professional and as a person.</p></div>
       </li>
       <li class="story__step reveal">
-        <span class="story__when">Today</span>
-        <div class="story__main"><h3>Making it, and teaching it</h3><p>I teach Unreal Engine at Brassart, I’m a Technical Designer at <a href="../wolfpeak/">WolfPeak Studio</a>, and I build <a href="../abyss/">Project Abyss</a> on the side.</p></div>
+        <span class="story__visual"><img src="../assets/img/badge-uai-silver.png" alt="Unreal Authorized Instructor badge" width="240" height="238" loading="lazy"></span>
+        <div class="story__main"><span class="story__when">Today</span><h3>Making games, and teaching it</h3><p>I teach Unreal Engine at Brassart, I build gameplay and AI systems at WolfPeak Studio, and I make Project Abyss on the side.</p>
+          <div class="story__logos"><a href="../wolfpeak/"><img src="../assets/img/career/wolfpeak-black.jpg" alt="WolfPeak Studio" width="1040" height="320" loading="lazy"></a><a href="../abyss/"><img src="../assets/img/abyss/thumb.jpg" alt="Project Abyss" width="1280" height="720" loading="lazy"></a></div></div>
       </li>
     </ol>
   </section>
 
   <section id="why" data-wip hidden aria-labelledby="why-title" style="margin-top:96px">
-    <h2 class="stitle" style="--c:var(--c-ai)"><span class="stitle__tag" id="why-title">Why Technical Design</span><span class="stitle__rule"></span></h2>
+    <h2 class="stitle" style="--c:var(--c-ai)"><span class="stitle__tag" id="why-title">Between design and code</span><span class="stitle__rule"></span></h2>
     <div class="why">
       <div class="why__text reveal">
         <p class="why__lead">Never good at maths. Fell in love with code anyway.</p>
@@ -117,10 +118,10 @@
     </div>
     <p class="with__intro reveal">Colleagues and students describe my passion and motivation as contagious. Here is what that looks like day to day.</p>
     <div class="tune">
-      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>In the creator’s shoes</div><div class="node__body">Before I build anything, I analyse what the Designer or artist is trying to make, so I can bring out the best of their work.</div></div>
-      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Credit where it’s due</div><div class="node__body">I like to make the people around me see the value of their work, and say it out loud.</div></div>
-      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Curious about every job</div><div class="node__body">I learn how each discipline works, so I can talk with anyone on the team, in their language.</div></div>
-      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Nobody waits on me</div><div class="node__body">I build tools so Designers tune and test on their own, without waiting for code.</div></div>
+      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>In the creator’s shoes</div><div class="node__body">Before I build anything, I analyse what the Designer or artist is trying to make, so I can bring out the best of their work.</div></div>
+      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Credit where it’s due</div><div class="node__body">I like to make the people around me see the value of their work, and say it out loud.</div></div>
+      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>Curious about every job</div><div class="node__body">I learn how each discipline works, so I can talk with anyone on the team, in their language.</div></div>
+      <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Nobody waits on me</div><div class="node__body">I build tools so Designers tune and test on their own, without waiting for code.</div></div>
     </div>
   </section>
 
@@ -129,9 +130,9 @@
     <div class="outside">
       <figure class="outside__photo reveal"><img src="../assets/img/about/star-wars.jpg" alt="Esteban smiling next to a life-size stormtrooper statue" width="800" height="1201" loading="lazy"></figure>
       <div class="outside__text">
-        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Star Wars, my home universe</div><div class="node__body"><p>I grew up with it, and with its games: <em>Dark Forces</em>, <em>Jedi Outcast</em>, <em>Battlefront II</em> (2005), <em>Empire at War</em>. Still incredible to me. It even inspired a fan game I made alone, <a href="https://katarn34.itch.io/star-wars-project-defender" target="_blank" rel="noopener">Project Defender ↗</a>.</p></div></div>
-        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>10 years of club handball</div><div class="node__body"><p>Where I learned team spirit and a steel mindset.</p></div></div>
-        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Cosmology</div><div class="node__body"><p>The same curiosity, pointed at the sky.</p></div></div>
+        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.5-3.5M6 15l3 3"/><path d="M9 15L20 4" stroke="var(--c-ai)" stroke-width="3"/></svg>Star Wars, my home universe</div><div class="node__body"><p>I grew up with it, and with its games. Still incredible to me:</p><div class="card__tags"><span class="chip">Dark Forces</span><span class="chip">Jedi Outcast</span><span class="chip">Battlefront II (2005)</span><span class="chip">Empire at War</span></div><p>It even inspired a fan game I made alone, <a href="https://katarn34.itch.io/star-wars-project-defender" target="_blank" rel="noopener">Project Defender ↗</a>.</p></div></div>
+        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 3 15 0 18M3.5 9c4 2 13 2 17 0M3.5 15c4-2 13-2 17 0"/></svg>10 years of club handball</div><div class="node__body"><p>Where I learned team spirit and a steel mindset.</p></div></div>
+        <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/></svg>Cosmology</div><div class="node__body"><p>The same curiosity, pointed at the sky.</p></div></div>
       </div>
     </div>
   </section>
@@ -213,6 +214,6 @@
   </footer>
 </main>
 
-<script src="../js/main.js?v=128" defer></script>
+<script src="../js/main.js?v=129" defer></script>
 </body>
 </html>

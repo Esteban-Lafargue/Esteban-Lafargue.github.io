@@ -736,11 +736,25 @@ html:root .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; 
 .about-photo:hover { transform: rotate(0deg) scale(1.02); }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
 .story { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
-.story__step { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 24px; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--c-human); border-radius: 10px; background: var(--node); }
-.story__when { font: 500 13px var(--mono); color: var(--c-human); padding-top: 3px; }
+.story__step { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px 22px; align-items: start; padding: 16px 18px; border: 1px solid var(--line); border-left: 3px solid var(--c-human); border-radius: 10px; background: var(--node); }
+.story__visual { width: 96px; height: 96px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--node-2); border: 1px solid var(--line-soft); color: var(--text-strong); }
+.story__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story__visual--icon svg { width: 76px; height: 76px; }
+.story__visual--logo img { object-position: 97% 50%; }
+.story__step--photo .story__visual img { object-position: 90% 50%; }
+a.story__visual--link { transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), border-color .2s; }
+a.story__visual--link:hover { transform: scale(1.06) rotate(-2deg); border-color: var(--c-human); }
+.story__when { display: block; margin-bottom: 4px; font: 500 13px var(--mono); color: var(--c-human); }
 .story__main h3 { margin: 0 0 6px; font-size: 18px; color: var(--text-strong); }
-.story__main p { margin: 0; color: var(--text); max-width: 68ch; }
-.story__step--photo { grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); align-items: start; border-left-color: var(--c-edu); background: color-mix(in srgb, var(--c-edu) 5%, var(--node)); }
+.story__main p { margin: 0; color: var(--text); max-width: 64ch; }
+.story__link { display: inline-flex; align-items: center; min-height: 36px; margin-top: 10px; padding: 6px 14px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--c-human) 55%, var(--line)); color: var(--text-strong); font: 500 13px var(--font); transition: background .2s, color .2s; }
+.story__link:hover { background: var(--c-human); color: #050505; }
+.story__logos { display: flex; gap: 10px; margin-top: 12px; }
+.story__logos a { width: 132px; height: 48px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-soft); transition: transform .2s, border-color .2s; }
+.story__logos a:hover { transform: translateY(-2px); border-color: var(--c-human); }
+.story__logos img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; display: block; }
+.story__logos a + a img { object-position: 50% 50%; }
+.story__step--photo { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); border-left-color: var(--c-edu); background: color-mix(in srgb, var(--c-edu) 5%, var(--node)); }
 .story__step--photo .story__when { color: var(--c-edu); }
 .story__photo { margin: 0; }
 .story__photo img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line-soft); }
@@ -762,7 +776,10 @@ html:root .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; 
 .outside__text .node__body p { margin: 0; }
 @media (max-width: 760px) {
   .about-photo { width: 220px; margin: 0 auto; }
-  .story__step, .story__step--photo { grid-template-columns: 1fr; gap: 6px; padding: 16px; }
+  .story__step, .story__step--photo { grid-template-columns: 64px minmax(0, 1fr); gap: 8px 14px; padding: 14px; }
+  .story__visual { width: 64px; height: 64px; border-radius: 10px; }
+  .story__visual--icon svg { width: 52px; height: 52px; }
+  .story__photo { grid-column: 1 / -1; }
   .why, .outside { grid-template-columns: 1fr; }
   .outside__photo { max-width: 260px; }
   .why__lead { font-size: 21px; }
@@ -784,3 +801,5 @@ html:root .asset__type { font-size: 12px; color: var(--c); white-space: nowrap; 
   .cvpick__menu { position: fixed; top: 60px; right: 12px; left: auto; min-width: 0; max-width: calc(100vw - 24px); }
   .nav .nav__links .cvpick__menu a { flex: none; font-size: 12px; justify-content: space-between; white-space: normal; }
 }
+#with-me .node__head .ico, #outside .node__head .ico { width: 20px; height: 20px; flex: none; margin-right: 8px; fill: none; stroke: var(--c, var(--c-human)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#outside .card__tags { margin: 10px 0; }
