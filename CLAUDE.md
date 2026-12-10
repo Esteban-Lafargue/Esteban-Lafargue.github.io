@@ -1,7 +1,7 @@
 # Portfolio d'Esteban Lafargue — notes pour Claude
 
 Site statique (HTML/CSS/JS à la main, sans framework) publié par GitHub Pages depuis `main`, à la racine :
-https://esteban-lafargue.github.io — dépôt `Esteban-Lafargue/esteban-lafargue.github.io` (ancienne adresse katarn34.github.io, sans redirection).
+https://estebanlafargue.com (domaine acheté chez Cloudflare le 10 déc. 2026, fichier `CNAME` à la racine, DNS en « DNS only » : 4 A vers GitHub Pages + CNAME www ; esteban-lafargue.github.io redirige vers lui) — dépôt `Esteban-Lafargue/esteban-lafargue.github.io` (ancienne adresse katarn34.github.io, sans redirection).
 
 Esteban est Technical Designer sous Unreal Engine 5 (Montpellier). Il me parle en **français** ;
 le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (généré).
@@ -27,7 +27,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 - `js/main.js` : apparition au scroll, façade YouTube, vidéos au survol, lightbox, **rail d'exécution** (fil à gauche, arrêts sur `.stitle` et `[data-stop]`), formulaire Web3Forms, bouton lecture de la Demo Reel.
 - `js/projects.js` + `data/projects.json` : cartes de projets (`data-projects="featured"` avec `data-layout="bento"`, ou `"all"`). Champs : `title, category, period, team, role, pitch, hook, metric, kind, status, url, thumb, hover, featured, hidden` et bloc `fr` pour la traduction. `data-base` = chemin des données/médias, `data-link-base` = chemin des liens (pour rester dans la bonne langue).
 - `js/abyss.js` + `data/abyss.json` : feuille de route et devlog d'Abyss.
-- Médias : `assets/img/…`, `assets/video/…` (Demo Reel : `assets/video/reel/demo-reel.mp4`), CV EN/FR en PDF **à la racine**, noms courts pour LinkedIn : `Esteban-Lafargue-CV-EN.pdf` et `Esteban-Lafargue-CV-FR.pdf` (https://esteban-lafargue.github.io/Esteban-Lafargue-CV-EN.pdf). Ne pas les renommer ni les déplacer : ces URL sont partagées sur LinkedIn. Pour mettre à jour un CV, remplacer le fichier sous le même nom. **Un seul CV sur le site** (décision du 10 déc. 2026) : « Technical Designer — Gameplay & AI · Unreal Engine 5 (Blueprint & C++) ». Le CV « Gameplay / AI Programmer » existe dans le canevas de CV (page « CV Gameplay / AI Programmer ») mais reste hors ligne : Esteban l'envoie seulement avec ses candidatures. Jamais le CV Unknown Worlds sur le site.
+- Médias : `assets/img/…`, `assets/video/…` (Demo Reel : `assets/video/reel/demo-reel.mp4`), CV EN/FR en PDF **à la racine**, noms courts pour LinkedIn : `Esteban-Lafargue-CV-EN.pdf` et `Esteban-Lafargue-CV-FR.pdf` (https://estebanlafargue.com/Esteban-Lafargue-CV-EN.pdf ; l'ancienne URL github.io partagée sur LinkedIn redirige). Ne pas les renommer ni les déplacer : ces URL sont partagées sur LinkedIn. Pour mettre à jour un CV, remplacer le fichier sous le même nom. **Un seul CV sur le site** (décision du 10 déc. 2026) : « Technical Designer — Gameplay & AI · Unreal Engine 5 (Blueprint & C++) ». Le CV « Gameplay / AI Programmer » existe dans le canevas de CV (page « CV Gameplay / AI Programmer ») mais reste hors ligne : Esteban l'envoie seulement avec ses candidatures. Jamais le CV Unknown Worlds sur le site.
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
