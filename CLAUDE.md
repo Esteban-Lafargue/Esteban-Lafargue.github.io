@@ -18,6 +18,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 
 ## Exception du 7 déc. 2026 (ponctuelle)
 Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Technical (Game) Designer. Exception au mode économie de temps, limitée à deux changements, publiés le 8 déc. : titre de l'accueil « Gameplay, AI & Technical Design — Unreal Engine 5, Blueprint & C++ » (FR : « Gameplay, IA & Technical Design… ») et deux CV téléchargeables. Le mode économie de temps reprend ensuite.
+**Positionnement (10 déc. 2026, décision d'Esteban) :** un seul métier, pas trois (sinon il a l'air de ne pas savoir quel poste viser). Il est **Technical Designer spécialisé Gameplay & IA, en Blueprint et C++** : titre de l'accueil « Technical Designer · Gameplay & AI · UE5 (Blueprint & C++) » (FR : « Gameplay & IA »). La phrase d'accroche ne change pas. Ne plus écrire « Gameplay Programmer / AI Programmer » comme rôles visés.
 
 ## Structure
 - Pages EN : `index.html` (accueil), `projects/`, `klappen/`, `klappen/building/`, `wolfpeak/`, `flying-ai/`, `abyss/`, `abyss/tdd/` (Technical Design Document d'Abyss, publié le 28 nov. 2026, lien depuis l'entrée de devlog du 24 oct. ; contenu tiré uniquement de `Docs/TDD.md` du projet Abyss), `about/`, `tutorials/`, `contact/`.
