@@ -145,7 +145,7 @@ a:hover { color: var(--ac); }
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 72px 0 24px; }
 .hero__text { flex: 999 1 520px; min-width: 0; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--text-faint); text-transform: uppercase; }
-.hero h1 { margin: 14px 0 0; font-size: clamp(52px, 8vw, 88px); font-weight: 600; line-height: .98; letter-spacing: -.03em; color: var(--text-strong); }
+.hero h1 { margin: 14px 0 0; font-size: clamp(52px, min(8vw, 10vh), 88px); font-weight: 600; line-height: .98; letter-spacing: -.03em; color: var(--text-strong); }
 .hero__role { margin-top: 18px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 600; color: var(--ac); }
 .hero__role span { color: var(--text-strong); }
 .hero__sub { margin-top: 4px; color: var(--text-muted); }

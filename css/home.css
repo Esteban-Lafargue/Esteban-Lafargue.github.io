@@ -5,9 +5,9 @@
 /* ---------- Hero ---------- */
 .hero2 { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: center; padding: 80px 0 16px; }
 .hero2__id { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-weight: 600; }
-.hero2__name { font-size: clamp(28px, 3vw, 36px); color: var(--text-strong); letter-spacing: -.01em; }
+.hero2__name { font-size: clamp(28px, min(3vw, 4.4vh), 36px); color: var(--text-strong); letter-spacing: -.01em; }
 .hero2__title { font: 500 14px var(--mono); color: var(--ac); letter-spacing: .02em; }
-.hero2__pitch { margin: 24px 0 0; font-size: clamp(34px, 4.6vw, 56px); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; color: var(--text-strong); max-width: 760px; }
+.hero2__pitch { margin: 24px 0 0; font-size: clamp(34px, min(4.6vw, 6.4vh), 56px); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; color: var(--text-strong); max-width: 760px; }
 .hero2__pitch em { font-style: normal; color: var(--ac); }
 .hero2__sub { margin: 24px 0 0; max-width: 620px; font-size: 17px; color: var(--text-muted); }
 .hero2__sub a { color: var(--text-strong); border-bottom: 1px solid var(--line); }

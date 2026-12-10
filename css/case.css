@@ -11,8 +11,8 @@
 
 /* ---------- Case hero ---------- */
 .case-hero { padding: 48px 0 8px; }
-.case-hero h1 { margin: 12px 0 0; font-size: clamp(56px, 9vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.03em; color: var(--text-strong); }
-.case-hero__pitch { margin: 22px 0 0; max-width: 720px; font-size: clamp(19px, 2.2vw, 23px); font-weight: 300; line-height: 1.45; color: var(--text-strong); }
+.case-hero h1 { margin: 12px 0 0; font-size: clamp(56px, min(9vw, 11vh), 104px); font-weight: 600; line-height: .95; letter-spacing: -.03em; color: var(--text-strong); }
+.case-hero__pitch { margin: 22px 0 0; max-width: 720px; font-size: clamp(18px, min(2.2vw, 3vh), 23px); font-weight: 300; line-height: 1.45; color: var(--text-strong); }
 .case-hero__row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; align-items: center; }
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 36px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
