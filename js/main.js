@@ -847,23 +847,6 @@
   });
 })();
 
-/* 14a. Nav CV menu (<details class="cvpick">): closes on a click elsewhere, on Escape, and once a CV is picked */
-(() => {
-  const menus = [...document.querySelectorAll('details.cvpick')];
-  if (!menus.length) return;
-  const closeAll = (except) => menus.forEach((d) => { if (d !== except) d.open = false; });
-  document.addEventListener('click', (e) => {
-    const d = e.target.closest && e.target.closest('details.cvpick');
-    closeAll(d);
-    if (d && e.target.closest('.cvpick__menu a')) setTimeout(() => { d.open = false; }, 120);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const d = menus.find((m) => m.open);
-    if (d) { d.open = false; d.querySelector('summary').focus(); }
-  });
-})();
-
 /* 14. Juice: downloading the CV feels like picking up loot. A burst of particles, then a small toast under the button */
 (() => {
   if (!Element.prototype.animate) return;
