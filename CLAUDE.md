@@ -13,7 +13,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 - **WolfPeak Studio est sous NDA :** nom du studio citable, jeu « multijoueur non annoncé ». Illustrations génériques, clairement signalées comme telles.
 - Vocabulaire : « refactorisation / refactorisé », jamais « refonte / refondu ». Gameplay Tags = liste UE5, pas « data-driven ».
 - Chaîne YouTube : https://youtube.com/@estebanlafargue
-- Chiffres validés pour l'accueil : nouvel objet en **< 1 min** sans programmeur · **8 effets** créés sans C++ · **5 outils de debug** IA · **80 étudiants** (Game Design, 3D et Direction Artistique, déc. 2026). Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
+- Chiffres validés pour l'accueil : nouvel objet en **< 1 min** sans programmeur · **8 effets** créés sans C++ · **5 outils de debug** IA · **80+ étudiants** formés au total, pas « par semaine » (Game Design, 3D et Direction Artistique, déc. 2026). Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
 - Ton : phrases courtes, concrètes ; un recruteur lit en 30 s.
 
 ## Exception du 7 déc. 2026 (ponctuelle)
