@@ -385,7 +385,7 @@
       "date": "2026-10",
       "period": "Oct 2026 – in progress",
       "team": "Solo",
-      "role": "AI Programmer · Technical Designer",
+      "role": "Technical Designer",
       "pitch": "An underwater tech demo where you progress by understanding creatures: readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers.",
       "tags": [
         "AI",
@@ -400,7 +400,7 @@
       "fr": {
         "period": "oct. 2026 – en cours",
         "team": "Solo",
-        "role": "AI Programmer · Technical Designer",
+        "role": "Technical Designer",
         "pitch": "Une démo technique sous-marine où l’on progresse en comprenant les créatures : IA lisible, navigation 3D sans NavMesh et Creature Tuner pour les Designers.",
         "tags": [
           "IA",
