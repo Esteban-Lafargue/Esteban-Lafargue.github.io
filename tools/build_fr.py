@@ -53,6 +53,10 @@ def pattern(key, page):
     if m:
         c = tr(m.group(2), page)
         return m.group(1) + c if c is not None else None
+    m = re.match(r"^Enlarge slide (\d+): (.*)$", key)
+    if m:
+        c = tr(m.group(2), page)
+        return f"Agrandir la slide {m.group(1)} : {c}" if c is not None else None
     m = re.match(r"^(\d+) graphs?$", key)
     if m:
         return f"{m.group(1)} graphe" + ("s" if m.group(1) != "1" else "")
@@ -102,6 +106,9 @@ def build(page):
         for a in ("href", "src", "poster", "data-full", "data-src", "data-poster"):
             if el.has_attr(a) and RES.match(el[a]):
                 el[a] = "../" + el[a]
+            # course slides and handouts exist in both languages: .../courses/.../en/ -> .../fr/
+            if el.has_attr(a) and "/courses/" in el[a]:
+                el[a] = el[a].replace("/en/", "/fr/")
         if el.has_attr("data-base"):
             el["data-base"] = "../" + el["data-base"]
     # French CV

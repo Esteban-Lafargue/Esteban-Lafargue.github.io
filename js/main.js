@@ -134,6 +134,11 @@
     set = [...b.closest('.bp__list').querySelectorAll('.bp__thumb')];
     i = set.indexOf(b); show(); dlg.showModal();
   }));
+  // "Browse the slides" buttons open the viewer on the first slide of their course (Tutorials)
+  document.querySelectorAll('[data-lb-open]').forEach((btn) => btn.addEventListener('click', () => {
+    const first = document.querySelector(`#${btn.dataset.lbOpen} .bp__thumb`);
+    if (first) first.click();
+  }));
   const step = (d) => { i = (i + d + set.length) % set.length; show(); };
   img.addEventListener('click', (e) => {
     const r = img.getBoundingClientRect();

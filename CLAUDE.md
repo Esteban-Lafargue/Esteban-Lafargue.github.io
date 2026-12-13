@@ -31,7 +31,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=135' --include=*.html . | xargs sed -i 's/v=135/v=135/g'`). Version actuelle : **v=135**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=136' --include=*.html . | xargs sed -i 's/v=136/v=137/g'`). Version actuelle : **v=136**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -66,6 +66,7 @@ Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de n
 - Kläppen (`klappen/`) : bloc des 5 systèmes « soon ».
 - Kläppen › Building (`klappen/building/`) : titre « Other systems in Kläppen » + les 5 systèmes « soon ».
 - Tutorials : carte « Tiered Blueprint workshops · coming soon ».
+- Tutorials : section **« Course samples »** (`#courses`, 13 déc. 2026) : 3 cours tirés de l'artefact « Unreal Course Studio » (Actor Components, Gamefeel, Event Dispatchers), slides rendues en images par le moteur de l'artefact (`assets/img/courses/<cours>/<en|fr>/NN.jpg`, vignettes `NN-t.jpg`), ouvertes dans la lightbox (§5, boutons `data-lb-open`) ; atelier Stamina + évaluations Dash & Charges et Jetpack & Fuel en PDF (`assets/docs/courses/<en|fr>/`, EN refaits dans le style des originaux). `build_fr.py` remplace `/en/` par `/fr/` dans tout chemin contenant `/courses/`.
 - Flying AI : **bac à sable EQS** (`#sandbox`, 28 nov. 2026, à tester par Esteban) : vue de dessus d'un étage de EQS_FlyingAvoidance dans le navigateur (`js/eqs-sandbox.js`, chargé seulement sur cette page ; styles `.eqsbox` dans `css/case.css`). Cible et obstacles déplaçables, panneau « Details » (rayon/espacement de grille, distance de départ, rayon du sphere trace, poids des deux scores, intervalle de tick, banking), points filtrés en bleu, notés du rouge au vert, meilleur point entouré, vaisseau qui y vole avec banking. Valeurs réelles reprises de la page : grille 7000/2000, trace 1500, poids ×1 / ×0,5 ; distance de départ et tick = valeurs d'illustration. Idée d'Esteban : des outils dans le portfolio pour que le lecteur « s'amuse » avec ses systèmes (prochaines pistes : créateur d'objet < 1 min, snapping Kläppen).
 - Projets (`data/projects.json`, `hidden`) : VR Musée Fabre, Blueprint Conventions, Interim-14, Splashdown, Tiered Blueprint workshops (cartes « coming soon », sans image).
 - WolfPeak : tuile « 0 bugs » et paragraphe « No more bugs » (surestimation) ; liste détaillée des ennemis (NDA) ; 2 mentions de l'écran partagé local (NDA).
