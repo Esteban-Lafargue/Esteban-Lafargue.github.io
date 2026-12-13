@@ -1,0 +1,6 @@
+{
+ "Spaceship with smooth movement": "Vaisseau spatial au mouvement fluide",
+ "A flyable spaceship in Blueprint only, from an imported Sketchfab model to smooth controls: a Pawn with a spring-arm camera, look and roll systems, movement with deceleration, angular and linear damping, and camera lag for the final feel.": "Un vaisseau pilotable, uniquement en Blueprint, d’un modèle Sketchfab importé jusqu’à des commandes fluides : un Pawn avec caméra sur Spring Arm, systèmes de visée et de roulis, déplacement avec décélération, amortissement angulaire et linéaire, et Camera Lag pour le ressenti final.",
+ "Video · about 57 min, with chapters": "Vidéo · environ 57 min, avec chapitres",
+ "Mesh import · Pawn Blueprint · Spring Arm · Possess · inputs · Blueprint communication · damping · camera lag": "Import de mesh · Pawn Blueprint · Spring Arm · Possess · inputs · communication entre Blueprints · amortissement · Camera Lag"
+}

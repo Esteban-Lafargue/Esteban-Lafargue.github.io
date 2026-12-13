@@ -1,3 +1,6 @@
 {
- "I yearn to create, solve problems and build experiences. But it’s always more fun with a team. Let’s build something together.": "about/"
+ "Spaceship with smooth movement": "tutorials/",
+ "A flyable spaceship in Blueprint only, from an imported Sketchfab model to smooth controls: a Pawn with a spring-arm camera, look and roll systems, movement with deceleration, angular and linear damping, and camera lag for the final feel.": "tutorials/",
+ "Video · about 57 min, with chapters": "tutorials/",
+ "Mesh import · Pawn Blueprint · Spring Arm · Possess · inputs · Blueprint communication · damping · camera lag": "tutorials/"
 }
