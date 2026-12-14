@@ -81,4 +81,40 @@
     });
     show('Health'); show('Stamina');
   }
+
+  /* 2. Patrol System: a small AI walks each patrol, waits at every point (with random variation), back and forth or in a loop */
+  document.querySelectorAll('[data-wp-patrol] svg').forEach((svg, i) => {
+    if (calm || !('IntersectionObserver' in window)) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const pts = [...svg.querySelectorAll('.wp-patrol__pts circle')].map((c) => [+c.getAttribute('cx'), +c.getAttribute('cy')]);
+    const loop = i === 1;
+    const order = loop ? [0, 1, 2, 3] : [0, 1, 2, 3, 2, 1];
+    const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('class', 'wpp__ring'); ring.setAttribute('r', '5');
+    const ai = document.createElementNS(NS, 'circle'); ai.setAttribute('class', 'wpp__ai'); ai.setAttribute('r', '6');
+    svg.append(ring, ai);
+    const SPEED = 70, WAIT = 0.6, VAR = 0.15; // illustration timing (Wait Time 2.0 s ± 0.5 s, sped up)
+    let k = 0, from = pts[0], to = pts[order[1]], t = 0, wait = WAIT, seen = false, last = 0;
+    const put = (x, y) => { ai.setAttribute('cx', x); ai.setAttribute('cy', y); };
+    put(...from);
+    const arrive = (p) => {
+      ring.setAttribute('cx', p[0]); ring.setAttribute('cy', p[1]);
+      ring.classList.remove('is-on'); void ring.getBoundingClientRect(); ring.classList.add('is-on');
+      wait = WAIT + (Math.random() * 2 - 1) * VAR;
+    };
+    const frame = (now) => {
+      if (!seen) { last = 0; return; }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      if (wait > 0) wait -= dt;
+      else {
+        const len = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        t += (SPEED * dt) / len;
+        if (t >= 1) {
+          t = 0; k = (k + 1) % order.length; from = to; to = pts[order[(k + 1) % order.length]];
+          put(...from); arrive(from);
+        } else put(from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t);
+      }
+      requestAnimationFrame(frame);
+    };
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(svg);
+  });
 })();

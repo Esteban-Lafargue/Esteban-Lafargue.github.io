@@ -28,3 +28,8 @@
 .wpx__use.is-press { animation: wpxPress .28s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes wpxPress { 35% { transform: scale(.92, .86); } }
 @media (prefers-reduced-motion: reduce) { .wpx__float, .wpx__use.is-press, .wpx__stat.is-hit .wpx__bar { animation-duration: .01s; } }
+/* 2. Patrol System: the AI walking its patrol */
+.wpp__ai { fill: #ff5f6d; stroke: #070a10; stroke-width: 2; filter: drop-shadow(0 0 4px #ff5f6d); }
+.wpp__ring { fill: none; stroke: #ff5f6d; stroke-width: 1.5; opacity: 0; }
+.wpp__ring.is-on { animation: wppRing .6s ease-out; }
+@keyframes wppRing { 0% { r: 5; opacity: .9; } 100% { r: 16; opacity: 0; } }
