@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="../../css/style.css?v=137">
   <link rel="stylesheet" href="../../css/case.css?v=137">
   <link rel="stylesheet" href="../../css/da.css?v=137">
+  <link rel="stylesheet" href="../../css/wolfpeak.css?v=1">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -197,15 +198,15 @@
         <div class="details__row"><span>Name</span><span class="details__val">Forest Tonic</span></div>
         <div class="details__sec">▾ Actions <em>2 array elements</em></div>
         <div class="details__el"><span class="details__idx">Index [0]</span><span class="details__pick">Modify Stat ▾</span></div>
-        <div class="details__row details__row--in"><span>Stat</span><span class="details__val">Stat.Health</span></div>
-        <div class="details__row details__row--in"><span>Mode</span><span class="details__val">Restore ▾</span></div>
-        <div class="details__row details__row--in"><span>Amount</span><span class="details__val">25.0</span></div>
-        <div class="details__row details__row--in"><span>Over Time</span><span class="details__val">☑</span></div>
-        <div class="details__row details__row--in"><span>Duration</span><span class="details__val">5.0 s</span></div>
+        <div class="details__row details__row--in"><span>Stat</span><span class="details__val" data-f="stat">Stat.Health</span></div>
+        <div class="details__row details__row--in"><span>Mode</span><span class="details__val" data-f="mode">Restore ▾</span></div>
+        <div class="details__row details__row--in"><span>Amount</span><span class="details__val" data-f="amount">25.0</span></div>
+        <div class="details__row details__row--in"><span>Over Time</span><span class="details__val" data-f="over">☑</span></div>
+        <div class="details__row details__row--in"><span>Duration</span><span class="details__val" data-f="dur">5.0 s</span></div>
         <div class="details__el"><span class="details__idx">Index [1]</span><span class="details__pick">Modify Stat ▾</span></div>
-        <div class="details__row details__row--in"><span>Stat</span><span class="details__val">Stat.Stamina</span></div>
-        <div class="details__row details__row--in"><span>Mode</span><span class="details__val">Remove ▾</span></div>
-        <div class="details__row details__row--in"><span>Amount</span><span class="details__val">10.0</span></div>
+        <div class="details__row details__row--in"><span>Stat</span><span class="details__val" data-g="stat">Stat.Stamina</span></div>
+        <div class="details__row details__row--in"><span>Mode</span><span class="details__val" data-g="mode">Remove ▾</span></div>
+        <div class="details__row details__row--in"><span>Amount</span><span class="details__val" data-g="amount">10.0</span></div>
         <div class="details__row details__row--in"><span>Over Time</span><span class="details__val">☐</span></div>
         <figcaption>What a Designer sees: each effect exposes only its own settings. Illustration, not project footage.</figcaption>
       </figure>
@@ -633,5 +634,6 @@ UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom<
 
 <script src="../../js/main.js?v=137" defer></script>
 <script src="../../js/tdd.js?v=137" defer></script>
+<script src="../../js/wolfpeak.js?v=1" defer></script>
 </body>
 </html>
