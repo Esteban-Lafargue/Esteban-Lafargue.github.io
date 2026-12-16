@@ -114,5 +114,8 @@
  "Interface, movement modes and why": "Interface, modes de déplacement et pourquoi",
  "<span class=\"tdd-key__tag\">Key point</span>Everything that shapes the behaviour is a <mark class=\"hl\">variable a Designer can change</mark>, without opening the graphs.": "<span class=\"tdd-key__tag\">L’essentiel</span>Tout ce qui façonne le comportement est une <mark class=\"hl\">variable qu’un Designer peut changer</mark>, sans ouvrir les graphes.",
  "groups of Designer settings: flight, banking, avoidance": "groupes de réglages pour les Designers : vol, inclinaison, évitement",
- "Speed, banking, query rate and grid are all <mark class=\"hl\">exposed variables</mark>.": "Vitesse, inclinaison, fréquence de requête et grille sont toutes des <mark class=\"hl\">variables exposées</mark>."
+ "Speed, banking, query rate and grid are all <mark class=\"hl\">exposed variables</mark>.": "Vitesse, inclinaison, fréquence de requête et grille sont toutes des <mark class=\"hl\">variables exposées</mark>.",
+ "<span class=\"wp-proof__txt\">No FPS drop</span>": "<span class=\"wp-proof__txt\">Plus de chute de FPS</span>",
+ "on long sessions, however much players build: distant pieces become HISM": "sur les longues sessions, même avec beaucoup de constructions : les pièces éloignées deviennent des HISM",
+ "No FPS drop": "Plus de chute de FPS"
 }
