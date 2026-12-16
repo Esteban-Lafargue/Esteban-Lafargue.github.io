@@ -63,7 +63,7 @@
 <div><dt><span>1</span></dt><dd>Blueprint Interface, aucun cast entre les briques</dd></div>
 <div><dt><span class="wp-proof__txt">1 + 2</span></dt><dd>filtre et scores EQS choisissent le point sûr</dd></div>
 <div><dt><span>7,000</span></dt><dd>unités de rayon de grille autour de chaque étage de points</dd></div>
-<div><dt><span>4</span></dt><dd>groupes de réglages pour les Designers : vol, inclinaison, évitement, perception</dd></div>
+<div><dt><span>3</span></dt><dd>groupes de réglages pour les Designers : vol, inclinaison, évitement</dd></div>
 </dl>
 </section>
 <nav aria-label="Étude de cas" class="tdd-nav" data-tdd-nav="">
@@ -110,7 +110,7 @@
 <a class="node tdd-keycard reveal" href="#tuning" style="--c:var(--pc)">
 <span class="tdd-keycard__n">05</span>
 <b>Pensé pour les Designers</b>
-<span>Vitesse, inclinaison, fréquence de requête, grille et perception sont toutes des <mark class="hl">variables exposées</mark>.</span>
+<span>Vitesse, inclinaison, fréquence de requête et grille sont toutes des <mark class="hl">variables exposées</mark>.</span>
 <span class="tdd-keycard__go">Réglages ▷</span>
 </a>
 <a class="node tdd-keycard reveal" href="#why" style="--c:var(--pc)">
@@ -242,36 +242,6 @@
 </article>
 </div>
 </section>
-<section aria-labelledby="sandbox-title" data-wip="" hidden="" id="sandbox" style="margin-top:96px">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="sandbox-title">Essayez la requête</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Déplacez la cible et les obstacles, puis réglez la requête comme le ferait un Designer. Le vaisseau recalcule sa route à chaque tick.</p>
-<div class="node eqsbox reveal" style="--c:var(--pc)">
-<div class="node__head"><span aria-hidden="true" class="node__icon">◎</span>EQS_FlyingAvoidance<span class="meta">Vue de dessus · un étage</span></div>
-<div class="eqsbox__body">
-<div class="eqsbox__stage">
-<canvas aria-label="Vue de dessus interactive de la requête EQS : déplacez la cible rouge ou les obstacles gris" class="eqsbox__cv"></canvas>
-<div aria-live="polite" class="eqsbox__hud"><span data-eqs="kept">0</span> points gardés · <span data-eqs="cut">0</span> filtrés · meilleur <span data-eqs="best">0.00</span></div>
-<div class="eqsbox__hint">Déplacez la cible ou un obstacle</div>
-</div>
-<form aria-label="Details" class="eqsbox__panel">
-<p class="eqsbox__cat">Générateur · SimpleGrid</p>
-<label class="eqsbox__row"><span>Rayon de la grille</span><input max="11000" min="3000" name="radius" step="500" type="range" value="7000"/><output>7000</output></label>
-<label class="eqsbox__row"><span>Espacement des points</span><input max="3000" min="1000" name="spacing" step="250" type="range" value="2000"/><output>2000</output></label>
-<label class="eqsbox__row"><span>Distance de départ</span><input max="8000" min="0" name="start" step="500" type="range" value="4000"/><output>4000</output></label>
-<p class="eqsbox__cat">Filtre · sphere trace</p>
-<label class="eqsbox__row"><span>Rayon du trace</span><input max="3000" min="250" name="trace" step="250" type="range" value="1500"/><output>1500</output></label>
-<p class="eqsbox__cat">Scores</p>
-<label class="eqsbox__row"><span>Distance à la cible <small>plus près</small></span><input max="2" min="0" name="wTarget" step="0.1" type="range" value="1"/><output>×1.0</output></label>
-<label class="eqsbox__row"><span>Distance à l’IA <small>plus loin</small></span><input max="2" min="0" name="wSelf" step="0.1" type="range" value="0.5"/><output>×0.5</output></label>
-<p class="eqsbox__cat">Controller · Pawn</p>
-<label class="eqsbox__row"><span>Intervalle de tick</span><input max="1.5" min="0.1" name="tick" step="0.1" type="range" value="0.3"/><output>0.3 s</output></label>
-<label class="eqsbox__row"><span>Banking power</span><input max="2" min="0" name="bank" step="0.1" type="range" value="1"/><output>×1.0</output></label>
-<button class="btn btn--ghost eqsbox__reset" type="reset">Valeurs par défaut</button>
-</form>
-</div>
-<p class="eqsbox__note">Une vue de dessus simplifiée d’un seul étage, dessinée dans le navigateur : même filtre, mêmes deux scores et mêmes poids par défaut que la requête Blueprint. Ce n’est pas le moteur lui-même.</p>
-</div>
-</section>
 <section aria-labelledby="tuning-title" id="tuning" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tuning-title">Pensé pour les Designers</span><span class="stitle__rule"></span></h2>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Tout ce qui façonne le comportement est une <mark class="hl">variable qu’un Designer peut changer</mark>, sans ouvrir les graphes.</p>
@@ -279,7 +249,6 @@
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Vol<span class="meta">Pawn</span></div><ul class="tune__list"><li>Max Speed</li><li>Interp Speed</li><li>Rotation Power</li><li>Turning Boost</li></ul></div>
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Banking<span class="meta">Pawn</span></div><ul class="tune__list"><li>Banking Power</li><li>Banking Speed</li><li>Min Banking Roll</li><li>Max Banking Roll</li></ul></div>
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Évitement<span class="meta">Controller · EQS</span></div><ul class="tune__list"><li>Intervalle de tick (fréquence des requêtes)</li><li>Start EQS Distance</li><li>First / Last 3D Floor · Z Offset</li><li>Rayon · espacement de la grille</li><li>Rayon du sphere trace</li></ul></div>
-<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Perception<span class="meta">Controller</span></div><ul class="tune__list"><li>Sight Radius</li><li>Lose Sight Radius</li><li>Peripheral Vision Angle</li><li>Détection par affiliation</li></ul></div>
 </div>
 </section>
 <section aria-labelledby="tests-title" class="node reveal" data-stop="" id="tests" style="--c:var(--ac);margin-top:96px">
@@ -355,7 +324,6 @@
 <button aria-label="Fermer" data-lb="close" type="button">✕</button>
 </div>
 </dialog>
-<script defer="" src="../../../js/eqs-sandbox.js?v=138"></script>
 <script defer="" src="../../../js/main.js?v=138"></script>
 <script defer="" src="../../../js/tdd.js?v=138"></script>
 </body>

@@ -112,5 +112,7 @@
  "Movement, rotation and banking": "Déplacement, rotation et inclinaison",
  "<span class=\"tdd-key__tag\">Key point</span>The controller, the pawn and the EQS contexts <mark class=\"hl\">never cast to each other</mark>: one Blueprint Interface, so any pawn can reuse the same AI.": "<span class=\"tdd-key__tag\">L’essentiel</span>Le controller, le pawn et les contextes EQS <mark class=\"hl\">ne se castent jamais entre eux</mark> : une seule Blueprint Interface, donc n’importe quel pawn peut réutiliser la même IA.",
  "Interface, movement modes and why": "Interface, modes de déplacement et pourquoi",
- "<span class=\"tdd-key__tag\">Key point</span>Everything that shapes the behaviour is a <mark class=\"hl\">variable a Designer can change</mark>, without opening the graphs.": "<span class=\"tdd-key__tag\">L’essentiel</span>Tout ce qui façonne le comportement est une <mark class=\"hl\">variable qu’un Designer peut changer</mark>, sans ouvrir les graphes."
+ "<span class=\"tdd-key__tag\">Key point</span>Everything that shapes the behaviour is a <mark class=\"hl\">variable a Designer can change</mark>, without opening the graphs.": "<span class=\"tdd-key__tag\">L’essentiel</span>Tout ce qui façonne le comportement est une <mark class=\"hl\">variable qu’un Designer peut changer</mark>, sans ouvrir les graphes.",
+ "groups of Designer settings: flight, banking, avoidance": "groupes de réglages pour les Designers : vol, inclinaison, évitement",
+ "Speed, banking, query rate and grid are all <mark class=\"hl\">exposed variables</mark>.": "Vitesse, inclinaison, fréquence de requête et grille sont toutes des <mark class=\"hl\">variables exposées</mark>."
 }

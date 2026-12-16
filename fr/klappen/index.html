@@ -36,7 +36,7 @@
 </nav>
 </div>
 </header>
-<main class="wrap" id="main" tabindex="-1">
+<main class="wrap tdd wp" id="main" tabindex="-1">
 <!-- ===== Hero ===== -->
 <section class="case-hero">
 <!-- Gameplay loop as a darkened background (powers on like a screen, dims on scroll) -->
@@ -57,10 +57,55 @@
 <div><dt>Moteur</dt><dd>Unreal Engine 5</dd></div>
 <div><dt>Contexte</dt><dd>Brassart · fin d’études</dd></div>
 </dl>
-<p data-wip="" hidden="" style="margin:16px 0 0"><a class="btn btn--primary" href="v2/">Test : nouvelle mise en page ▷</a></p>
+<dl aria-label="Résultats clés" class="proof wp-proof reveal">
+<div><dt><span>3</span></dt><dd>personnes, ~8 mois, projet de fin d’études</dd></div>
+<div><dt><span>19</span></dt><dd>pièces constructibles que les Designers modifient dans une Data Table</dd></div>
+<div><dt><span>2,000</span></dt><dd>unités Unreal : au-delà, les structures deviennent des HISM</dd></div>
+<div><dt><span>8</span></dt><dd>étapes de construction, chacune avec vidéo et graphes Blueprint</dd></div>
+</dl>
+</section>
+<nav aria-label="Étude de cas" class="tdd-nav" data-tdd-nav="">
+<div class="tdd-nav__inner">
+<a href="#results"><span>00</span>En 30 secondes</a>
+<a href="#trailer-title-sec"><span>01</span>Gameplay</a>
+<a href="#role"><span>02</span>Mon rôle</a>
+<a href="#systems"><span>03</span>Systèmes</a>
+<a href="#lessons"><span>04</span>Leçons</a>
+<a href="#details"><span>05</span>Détails</a>
+</div>
+<span aria-hidden="true" class="tdd-nav__bar"></span>
+</nav>
+<section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce que j’ai fait</span><span class="stitle__rule"></span></h2>
+<div class="tdd-keys">
+<a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
+<span class="tdd-keycard__n">01</span>
+<b>Technical design</b>
+<span>Le <mark class="hl">système de construction</mark>, une <mark class="hl">Data Table</mark> de 19 pièces, le snapping avec une grille mathématique en secours, et la logique d’UI.</span>
+<span class="tdd-keycard__go">Mon rôle ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
+<span class="tdd-keycard__n">02</span>
+<b>Gameplay / UX design</b>
+<span>Des interfaces affinées par les <mark class="hl">playtests</mark>, et une rotation réduite à des <mark class="hl">pas de 90°</mark> pour garder la construction confortable.</span>
+<span class="tdd-keycard__go">Mon rôle ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#systems" style="--c:var(--pc)">
+<span class="tdd-keycard__n">03</span>
+<b>Le Building System, en 8 étapes</b>
+<span>De l’inventaire au remboursement : snapping, pipeline de placement et une <mark class="hl">conversion en HISM</mark> qui garde les grands villages légers.</span>
+<span class="tdd-keycard__go">Ouvrir l’analyse ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#lessons" style="--c:var(--pc)">
+<span class="tdd-keycard__n">04</span>
+<b>Des leçons honnêtes</b>
+<span><mark class="hl">La liberté n’est pas la créativité</mark>, et <mark class="hl">optimiser pour le vrai besoin</mark>.</span>
+<span class="tdd-keycard__go">Leçons ▷</span>
+</a>
+</div>
 </section>
 <!-- ===== Gameplay ===== -->
-<section aria-labelledby="trailer-title" class="node reveal" data-stop="" style="--c:var(--pc);margin-top:72px">
+<section aria-labelledby="trailer-title" class="node reveal tdd-sec" data-stop="" id="trailer-title-sec" style="--c:var(--pc);margin-top:72px">
 <div class="node__head"><span aria-hidden="true" class="node__icon">▶</span><span id="trailer-title">Gameplay · construction d’une cabane</span><span class="meta">38 s</span></div>
 <video class="demo" controls="" playsinline="" poster="../../assets/img/klappen/building-demo.jpg" preload="metadata">
 <source src="../../assets/video/klappen/building-demo.mp4" type="video/mp4"/>
@@ -110,7 +155,7 @@
 <!-- ===== Systems ===== -->
 <section aria-labelledby="systems-title" id="systems" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="systems-title">Les systèmes que j’ai créés</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 28px">Chaque système a sa propre analyse : raisonnement, graphes Blueprint, compromis et ce que je ferais autrement. Choisissez-en un pour plonger dedans.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Le <mark class="hl">Building System</mark> a sa propre analyse : raisonnement, vidéos, graphes Blueprint, compromis et ce que je ferais autrement.</p>
 <a class="sys sys--main node reveal" href="building/" style="--c:var(--pc)">
 <div class="sys__media"><img alt="" loading="lazy" src="../../assets/img/klappen/building-demo.jpg"/><video loop="" muted="" playsinline="" preload="none" src="../../assets/video/klappen/card-hover.mp4"></video></div>
 <div class="sys__body">
@@ -204,5 +249,6 @@
 </footer>
 </main>
 <script defer="" src="../../js/main.js?v=138"></script>
+<script defer="" src="../../js/tdd.js?v=138"></script>
 </body>
 </html>
