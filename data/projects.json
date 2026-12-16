@@ -248,7 +248,7 @@
       "period": "Jul 2025 – now",
       "team": "Studio · NDA",
       "role": "Gameplay Programmer, then Technical Designer",
-      "pitch": "Enemy AI and Designer tools, a rebuilt inventory and interaction architecture, a no-code effect system, health, XP and a CommonUI skill card system. Described without visuals (NDA).",
+      "pitch": "Owner of all the game’s UI (inventory, crafting, equipment, CommonUI skill cards), combat AI with improved stealth in C++, data-oriented Designer tools and a no-code effect system. Described without visuals (NDA).",
       "tags": [
         "AI",
         "Tools",
@@ -263,14 +263,14 @@
         "period": "juil. 2025 – auj.",
         "team": "Studio · NDA",
         "role": "Gameplay Programmer, puis Technical Designer",
-        "pitch": "IA ennemie et outils pour les Designers, architecture d’inventaire et d’interaction refactorisée, système d’effets sans code, vie, XP et système de cartes de compétences en CommonUI. Décrit sans visuels (NDA).",
+        "pitch": "Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences en CommonUI), IA de combat avec une furtivité améliorée en C++, outils data-oriented pour les Designers et système d’effets sans code. Décrit sans visuels (NDA).",
         "tags": [
           "IA",
           "Outils",
           "UI",
           "C++"
         ],
-        "hook": "Jeu multijoueur non annoncé, sous NDA. J’ai refactorisé ses systèmes d’objets et d’inventaire : un Designer ajoute un objet en moins d’une minute.",
+        "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), IA de combat avec une furtivité améliorée en C++, outils data-oriented pour les Designers.",
         "metric": "Gameplay Programmer, puis Technical Designer · équipe de 7",
         "kind": "Studio · NDA",
         "proves": [
@@ -280,7 +280,7 @@
           "CommonUI"
         ]
       },
-      "hook": "Unannounced multiplayer game, under NDA. I rebuilt its item and inventory systems so Designers add an item in under a minute.",
+      "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built combat AI with improved stealth in C++, and data-oriented tools for Designers.",
       "metric": "Gameplay Programmer, then Technical Designer · team of 7",
       "kind": "Studio · NDA",
       "spotlight": 4,
