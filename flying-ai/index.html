@@ -159,7 +159,7 @@
         <dl class="pm__rows">
           <div><dt>What I did</dt><dd>The controller, the pawn and the EQS contexts never cast to each other: they communicate through a <mark class="hl">Blueprint Interface</mark> (get target location, set target, set new safe location, set movement state). Any pawn that implements it can use the same controller and query.</dd></div>
           <div><dt>Movement modes</dt><dd>A <code>Movement State</code> enum (currently <em>Target</em>) shows how new ways of moving can be added side by side, such as patrolling or fleeing, without touching the avoidance logic.</dd></div>
-          <div><dt>Why</dt><dd>The AI is meant as a <mark class="hl">solid starting structure</mark>, not a finished enemy: you plug in your own ship and add behaviour on top. In the tutorial I also show how to move the logic into a <mark class="hl">Behavior Tree</mark>, without making it the focus.</dd></div>
+          <div><dt>Why</dt><dd>The AI is meant as a <mark class="hl">solid starting structure</mark>, not a finished enemy: you plug in your own ship and add behaviour on top.</dd></div>
         </dl>
       </article>
     </div>
