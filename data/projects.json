@@ -263,14 +263,14 @@
         "period": "juil. 2025 – auj.",
         "team": "Studio · NDA",
         "role": "Gameplay Programmer, puis Technical Designer",
-        "pitch": "Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences en CommonUI), IA de combat avec une furtivité améliorée en C++, outils data-oriented pour les Designers et système d’effets sans code. Décrit sans visuels (NDA).",
+        "pitch": "Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences en CommonUI), IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers et système d’effets sans code. Décrit sans visuels (NDA).",
         "tags": [
           "IA",
           "Outils",
           "UI",
           "C++"
         ],
-        "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), IA de combat avec une furtivité améliorée en C++, outils data-oriented pour les Designers.",
+        "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers.",
         "metric": "Gameplay Programmer, puis Technical Designer · équipe de 7",
         "kind": "Studio · NDA",
         "proves": [
