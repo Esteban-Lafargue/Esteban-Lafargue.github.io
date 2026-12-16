@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="no-js da da-abyss" data-theme="abyss">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Abyss — Devlog · Esteban Lafargue</title>
+  <meta name="description" content="Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Devlog and live roadmap.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../css/style.css?v=138">
+  <link rel="stylesheet" href="../../css/case.css?v=138">
+  <link rel="stylesheet" href="../../css/da.css?v=138">
+  <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
+  <style>
+    #plan .tdd-key { margin-top: 24px; }
+    @media (min-width: 761px) { #results .tdd-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ab-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+    .ab-cap { margin: 26px 0 0; font-size: 13px; color: var(--text-muted); }
+    .ab-proof { margin-top: 10px; }
+    .ab-now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; }
+    .ab-now__card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; text-decoration: none; color: inherit; }
+    .ab-now__card b { font-size: 20px; line-height: 1.25; }
+    .ab-now__label { font-size: 13px; color: var(--pc); }
+    .ab-now__bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--pc) 18%, transparent); overflow: hidden; margin-top: 6px; }
+    .ab-now__bar i { display: block; height: 100%; width: 0; background: var(--pc); border-radius: 3px; transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
+    .ab-now__sub { font-size: 14px; color: var(--text-muted); }
+    .ab-now__card .tdd-keycard__go { margin-top: auto; }
+    .ab-now__card--log { flex-direction: row; align-items: stretch; gap: 18px; padding: 14px; }
+    .ab-now__media { position: relative; flex: 0 0 46%; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; align-self: center; }
+    .ab-now__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .ab-now__card--log:hover .ab-now__media img { transform: scale(1.04); }
+    .ab-now__media .yt__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.8); }
+    .ab-now__txt { display: flex; flex-direction: column; gap: 8px; padding: 6px 6px 6px 0; min-width: 0; }
+    .ab-doc { display: flex; gap: 22px; align-items: center; padding: 22px 24px; text-decoration: none; color: inherit; }
+    .ab-doc__n { flex: 0 0 auto; display: grid; place-items: center; width: 84px; height: 104px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); background: color-mix(in srgb, var(--pc) 12%, transparent); color: var(--pc); font: 600 20px/1 "JetBrains Mono", monospace; }
+    .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
+    .ab-doc__body b { font-size: 20px; }
+    .ab-doc__body > span:not(.tdd-keycard__go) { color: var(--text-muted); }
+    @media (max-width: 760px) {
+      .ab-now { grid-template-columns: 1fr; }
+      .ab-now__card--log { flex-direction: column; }
+      .ab-now__media { flex: none; width: 100%; }
+      .ab-now__txt { padding: 0 6px 6px; }
+      .ab-doc { flex-direction: column; align-items: flex-start; }
+      .ab-doc__n { width: 64px; height: 78px; font-size: 16px; }
+      .ab-cta .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="../../" aria-label="Esteban Lafargue, home">EL<span>.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../tutorials/">Tutorials</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a class="lang" data-lang-switch href="../../fr/abyss/v2/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+      <a class="btn btn--primary" href="../../Esteban-Lafargue-CV-EN.pdf" download="Esteban-Lafargue-CV-EN.pdf">CV · PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tdd wp" id="main" tabindex="-1">
+
+  <section class="case-hero">
+    <div class="hero-media" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../assets/img/abyss/2026-11-28.jpg" data-src="../../assets/video/abyss/2026-11-28.mp4"></video></div>
+    <a class="back" href="../../projects/">◂ All projects</a>
+    <div class="eyebrow" data-stop style="margin-top:18px;--c:var(--ac)"><span class="exec" aria-hidden="true"></span>Devlog · In production</div>
+    <h1>Project Abyss<span class="dot">.</span></h1>
+    <p class="case-hero__pitch">A 10–15 minute underwater tech demo. You play a xenobiologist studying the wildlife of a small cove, with no weapons: you progress by <em>understanding</em> creatures, scanning them and observing their behaviours, down to an immense presence glimpsed in the dark.</p>
+    <div class="card__tags skills-row" aria-label="Skills"><span class="chip">EQS</span><span class="chip">State Tree</span><span class="chip">Behavior Trees</span><span class="chip">Steering</span><span class="chip">Editor Utility Widgets</span></div>
+    <dl class="facts">
+      <div><dt>Started</dt><dd>Oct 2026</dd></div>
+      <div><dt>Plan</dt><dd>~16 weeks · 6–8 h / week</dd></div>
+      <div><dt>Team</dt><dd>Solo</dd></div>
+      <div><dt>Engine</dt><dd>UE5 · Blueprint first</dd></div>
+    </dl>
+    <p class="ab-cta"><a class="btn btn--primary" href="../tdd/">Read the Technical Design Document ▷</a><a class="btn btn--ghost" href="#devlog">Latest devlog ▷</a></p>
+    <p class="ab-cap">Targets set in the design document, not results yet</p>
+    <dl class="proof wp-proof ab-proof reveal" aria-label="Targets">
+      <div><dt><span class="wp-proof__txt">60 fps</span></dt><dd>in 1080p, the performance target</dd></div>
+      <div><dt><span class="wp-proof__txt">≤ 2 ms</span></dt><dd>per frame for all creature AI</dd></div>
+      <div><dt><span class="wp-proof__txt">&lt; 3 min</span></dt><dd>to create a new species with the Creature Tuner</dd></div>
+    </dl>
+  </section>
+
+  <nav class="tdd-nav" aria-label="Case study" data-tdd-nav>
+    <div class="tdd-nav__inner">
+      <a href="#now"><span>00</span>Where it’s at</a>
+      <a href="#results"><span>01</span>In 30 seconds</a>
+      <a href="#plan"><span>02</span>Experience</a>
+      <a href="#roadmap"><span>03</span>Roadmap</a>
+      <a href="#devlog"><span>04</span>Devlog</a>
+      <a href="#tdd"><span>05</span>Design document</a>
+    </div>
+    <span class="tdd-nav__bar" aria-hidden="true"></span>
+  </nav>
+
+  <section id="now" class="tdd-sec tdd-sec--first" aria-labelledby="now-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="now-title">Where it’s at</span><span class="stitle__rule"></span></h2>
+    <div class="ab-now" data-ab-now data-base="../../">
+      <a class="node ab-now__card reveal" href="#roadmap" style="--c:var(--pc)">
+        <span class="ab-now__label">Current milestone</span>
+        <b data-ab-m>Roadmap</b>
+        <span class="ab-now__bar" aria-hidden="true"><i data-ab-bar></i></span>
+        <span class="ab-now__sub" data-ab-n></span>
+        <span class="tdd-keycard__go">Roadmap ▷</span>
+      </a>
+      <a class="node ab-now__card ab-now__card--log reveal" href="#devlog" style="--c:var(--pc)">
+        <span class="ab-now__media"><img data-ab-img src="../../assets/img/abyss/2026-11-28.jpg" alt="" loading="lazy"><span class="yt__play" aria-hidden="true"></span></span>
+        <span class="ab-now__txt">
+          <span class="ab-now__label">Latest devlog · <span data-ab-date></span></span>
+          <b data-ab-t>Devlog</b>
+          <span class="tdd-keycard__go">Read and watch ▷</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section id="results" class="tdd-sec tdd-sec--first" aria-labelledby="results-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">In 30 seconds · from the design document</span><span class="stitle__rule"></span></h2>
+    <div class="tdd-keys">
+      <a class="node tdd-keycard reveal" href="../tdd/#ai" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">01</span>
+        <b>3D navigation in three layers</b>
+        <span>No NavMesh underwater: <mark class="hl">BT decides, EQS routes, steering swims</mark>. Plans ahead without zigzags.</span>
+        <span class="tdd-keycard__go">Creature AI ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="../tdd/#architecture" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">02</span>
+        <b>The right brain per creature</b>
+        <span><mark class="hl">Behavior Tree</mark> for the reactive serpent, <mark class="hl">State Tree</mark> for the shoal. One brain per creature, never both.</span>
+        <span class="tdd-keycard__go">Architecture ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="../tdd/#tuner" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">03</span>
+        <b>Tuning without code</b>
+        <span>An <mark class="hl">Editor Utility Widget</mark> talks to the play session through a shared Data Asset: tune a species, see it react live.</span>
+        <span class="tdd-keycard__go">Creature Tuner ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="../tdd/#risks" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">04</span>
+        <b>A budget, and a plan B</b>
+        <span><mark class="hl">AI ≤ 2 ms</mark> per frame, C++ only if measured. Every major risk comes with its fallback.</span>
+        <span class="tdd-keycard__go">Risks ▷</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="plan" class="tdd-sec" aria-labelledby="plan-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="plan-title">The experience I’m aiming for</span><span class="stitle__rule"></span></h2>
+    <div class="lessons">
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Curiosity<span class="meta">“I want to get closer.”</span></div><div class="node__body">Believable 3D steering, readable idle behaviours, a creature that comes to the player.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Tension<span class="meta">“It warns before acting.”</span></div><div class="node__body">A predator with progressive vigilance, explicit stages and telegraphed charges, all in data.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Readability<span class="meta">“I always understand.”</span></div><div class="node__body">Every observable behaviour emits a signal (posture, light, sound), with debug tools to check it.</div></div>
+    </div>
+
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>No weapons: the player progresses by <mark class="hl">understanding</mark> creatures, so their AI has to be <mark class="hl">readable</mark> first.</p>
+    <details class="tdd-more">
+          <summary>The three technical bets, in full</summary>
+          <div class="tdd-more__body">
+    <div class="pm">
+      <article class="node pm__item reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="n">01</span>3D navigation without NavMesh<span class="meta">Continues Flying AI</span></div>
+        <dl class="pm__rows">
+          <div><dt>Idea</dt><dd>Unreal’s NavMesh only covers walkable surfaces, so creatures navigate in <mark class="hl">three layers</mark>: a Behavior Tree or State Tree decides <em>what</em> to do, an <mark class="hl">EQS</mark> query picks the next free waypoint towards that goal, and a <mark class="hl">steering component</mark> makes the creature swim there smoothly, banking in turns and chaining waypoints without stopping.</dd></div>
+          <div><dt>Why</dt><dd>EQS alone plans well but zigzags and stops at each point; steering alone is short-sighted and gets stuck in U-shaped rocks. It builds directly on my <a href="../../flying-ai/">Flying AI</a>.</dd></div>
+        </dl>
+      </article>
+      <article class="node pm__item reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="n">02</span>The Creature Tuner<span class="meta">Editor Utility Widget</span></div>
+        <dl class="pm__rows">
+          <div><dt>Goal</dt><dd>A Designer picks a species, tunes it, spawns it in play and watches its perception and vigilance live, <mark class="hl">without opening a Blueprint graph</mark>. Target: a new species in under 3 minutes.</dd></div>
+          <div><dt>How</dt><dd>The editor widget and the play session live in two different worlds, so a <mark class="hl">Data Asset serves as the channel</mark> between them, through a bridge actor that only exists in non-shipping builds.</dd></div>
+        </dl>
+      </article>
+      <article class="node pm__item reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="n">03</span>The right framework for each creature<span class="meta">BT · State Tree</span></div>
+        <dl class="pm__rows">
+          <div><dt>Choice</dt><dd>A fish shoal with simple states (cruise, flee, regroup) runs on a <mark class="hl">State Tree</mark>; the sea serpent, with priorities and interruptions, runs on a <mark class="hl">Behavior Tree</mark>. Part of the goal is to show I work inside Unreal’s frameworks instead of reinventing them.</dd></div>
+        </dl>
+      </article>
+    </div>
+          </div>
+        </details>
+  </section>
+
+  <section id="roadmap" class="tdd-sec" aria-labelledby="roadmap-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="roadmap-title">Roadmap</span><span class="stitle__rule"></span></h2>
+    <p class="lead prose" style="margin:0 0 24px">Synced from the project’s production plan. Every milestone ends playable.</p>
+    <div class="road" data-abyss-roadmap data-base="../../"><noscript><p>The roadmap needs JavaScript.</p></noscript></div>
+  </section>
+
+  <section id="devlog" class="tdd-sec" aria-labelledby="devlog-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="devlog-title">Devlog</span><span class="stitle__rule"></span></h2>
+    <div class="devlog" data-abyss-devlog data-base="../../"></div>
+  </section>
+
+  <section id="tdd" class="tdd-sec" aria-labelledby="tdd-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tdd-title">Design document</span><span class="stitle__rule"></span></h2>
+    <a class="node ab-doc reveal" href="../tdd/" style="--c:var(--pc)">
+      <span class="ab-doc__n" aria-hidden="true">TDD</span>
+      <span class="ab-doc__body"><b>Technical Design Document</b><span>Architecture, data, creature AI, observation system, player patience, Creature Tuner, risks and debug: the decisions behind every devlog entry, in 8 sections.</span><span class="tdd-keycard__go">Read the document ▷</span></span>
+    </a>
+  </section>
+
+  <section class="next-proj-wrap" aria-labelledby="next-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--c-projects)"><span class="stitle__tag" id="next-title">Next case study</span><span class="stitle__rule"></span></h2>
+    <a class="node next-proj reveal" href="../../klappen/" style="--c:var(--c-projects)">
+      <span class="next-proj__media"><img src="../../assets/img/klappen/card-key-art.jpg" alt="" loading="lazy"></span>
+      <span class="next-proj__body"><span class="eyebrow"><span class="exec" aria-hidden="true"></span>Case study 01 · Graduation project</span><span class="next-proj__title">Kläppen</span><span class="next-proj__pitch">A cozy building game: snapping building system, PCG resources per biome, HISM optimisation.</span><span class="card__cta">Read ▷</span></span>
+    </a>
+    <p style="margin:20px 0 0"><a class="btn btn--ghost" href="../../projects/">See all projects ▷</a></p>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div>
+      <div class="eyebrow" data-stop style="--c:var(--ac)"><span class="exec" aria-hidden="true"></span>Event OnContact</div>
+      <h2 id="contact-title">Building living worlds? Let’s talk<span class="dot">.</span></h2>
+    </div>
+    <div class="contact__links">
+      <a class="link-pill" href="../../contact/">Send a message <span>↗</span></a>
+      <a class="link-pill" href="https://www.linkedin.com/in/esteban-lafargue/">LinkedIn <span>↗</span></a>
+      <a class="link-pill" href="../../projects/">All projects <span>↗</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Esteban Lafargue</span>
+    <span>Hand-built · no framework · hosted on GitHub Pages</span>
+  </footer>
+</main>
+
+<script src="../../js/abyss.js?v=138" defer></script>
+<script src="../../js/main.js?v=138" defer></script>
+<script src="../../js/tdd.js?v=138" defer></script>
+<script>
+/* abyss v2 test: "Where it's at" panel, from data/abyss.json */
+(() => {
+  const box = document.querySelector('[data-ab-now]'); if (!box) return;
+  const FR = document.documentElement.lang === 'fr', B = box.dataset.base || '../../';
+  const q = (s) => box.querySelector(s);
+  fetch(B + 'data/abyss.json').then((r) => r.json()).then((d) => {
+    const ms = d.milestones || [], cur = ms.find((m) => m.tasks.some((t) => !t.done));
+    if (cur) {
+      const n = cur.tasks.length, k = cur.tasks.filter((t) => t.done).length;
+      const name = (FR && d.milestone_names_fr && d.milestone_names_fr[cur.id]) || cur.name;
+      q('[data-ab-m]').textContent = cur.id + ' · ' + name;
+      q('[data-ab-n]').textContent = k + ' / ' + n + (FR ? ' tâches terminées' : ' tasks done');
+      const bar = q('[data-ab-bar]');
+      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { bar.style.width = (k / n * 100) + '%'; io.disconnect(); } }).observe(bar);
+    }
+    const e0 = (d.devlog || [])[0];
+    if (e0) {
+      const e = FR && e0.fr ? { ...e0, ...e0.fr } : e0;
+      q('[data-ab-t]').textContent = e.title;
+      q('[data-ab-date]').textContent = new Date(e.date + 'T12:00:00').toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      if (e.poster) q('[data-ab-img]').src = B + e.poster;
+    }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
