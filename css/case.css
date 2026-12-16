@@ -753,3 +753,31 @@
 .wp-sight .ao { display: block; padding: 0; margin-top: 14px; }
 .wp-sight .ao .sight { display: block; }
 .wp mark.hl { overflow-wrap: anywhere; }
+/* TDD-style case studies (v2 tests, Dec 2026): Kläppen, Building System, Flying AI */
+.wp [id] { scroll-margin-top: calc(var(--tdd-top, 70px) + 64px); }
+.wp .step__text .tdd-key { font-size: 16px; margin: 10px 0 14px; }
+.wp .step__text .tdd-more { margin-top: 14px; }
+.wp .step__text .tdd-more__body p { margin: 0; }
+.wp-in { padding: 4px 22px 18px; }
+.wp-in .tdd-key { margin: 14px 0 0; }
+.wp-in .tdd-more { margin-top: 0; }
+.wp-rows { padding: 0; }
+.wp-rows > div { padding: 10px 0; }
+.wp-eqs { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #070a10; }
+.wp-eqs svg { display: block; width: 100%; height: auto; }
+.wp-eqs figcaption { margin-top: 8px; font-size: 13px; color: var(--text-faint); }
+.wp-eqs .gd { stroke: #2a3140; stroke-width: 2; }
+.wp-eqs .ob { fill: #1c2230; stroke: #3a4458; }
+.wp-eqs .sh { fill: var(--pc); }
+.wp-eqs .sd { stroke: var(--text-faint); stroke-dasharray: 4 4; }
+.wp-eqs .pk { fill: #3ddc97; opacity: .8; }
+.wp-eqs .pf { fill: #ff5f6d; opacity: .45; }
+.wp-eqs .bs { fill: none; stroke: #3ddc97; stroke-width: 2; }
+.wp-eqs .tr { fill: none; stroke: var(--pc); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.wp-eqs .lb { font: 12px var(--font); fill: var(--text-faint); }
+.wp-eqs .lb--b { fill: #3ddc97; font-weight: 600; }
+@media (max-width: 640px) { .wp-in { padding: 4px 16px 16px; } }
+/* fix: the About page's grid .why (style.css) was splitting the case-study "why" boxes into columns */
+.step__text .why { display: block; }
+.step__text .why b { margin-bottom: 6px; }
+@media (max-width: 640px) { .wp-eqs .lb { font-size: 17px; } .wp-eqs .lb--r { display: none; } }

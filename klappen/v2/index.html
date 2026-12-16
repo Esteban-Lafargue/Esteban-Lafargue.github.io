@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" class="no-js da da-klappen" data-theme="klappen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kläppen — Case study · Esteban Lafargue</title>
+  <meta name="description" content="Kläppen, a cozy building game made in Unreal Engine 5 by a team of 3: project overview, my role, and the systems I built.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../css/style.css?v=138">
+  <link rel="stylesheet" href="../../css/case.css?v=138">
+  <link rel="stylesheet" href="../../css/da.css?v=138">
+  <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="../../" aria-label="Esteban Lafargue, home">EL<span>.</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../../">Home</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../tutorials/">Tutorials</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a class="lang" data-lang-switch href="../../fr/klappen/v2/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+      <a class="btn btn--primary" href="../../Esteban-Lafargue-CV-EN.pdf" download="Esteban-Lafargue-CV-EN.pdf">CV · PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tdd wp" id="main" tabindex="-1">
+
+  <!-- ===== Hero ===== -->
+  <section class="case-hero">
+    <!-- Gameplay loop as a darkened background (powers on like a screen, dims on scroll) -->
+    <div class="hero-media" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../assets/img/klappen/hero-loop.jpg" data-src="../../assets/video/klappen/hero-loop.mp4"></video></div>
+    <a class="back" href="../../projects/">◂ All projects</a>
+    <div class="eyebrow" data-stop style="margin-top:18px;--c:var(--ac)"><span class="exec" aria-hidden="true"></span>Case Study 01 · Graduation project</div>
+    <h1>Kläppen<span class="dot">.</span></h1>
+    <p class="case-hero__pitch">A cozy, wholesome building game with sandbox elements. The player is a forest spirit, building cabins to shelter animals while respecting each one’s unique needs.</p>
+    <div class="card__tags skills-row" aria-label="Skills"><span class="chip">Blueprint</span><span class="chip">Data Tables</span><span class="chip">HISM</span><span class="chip">PCG</span><span class="chip">UMG</span><span class="chip">UX</span></div>
+    <div class="case-hero__row">
+      <a class="btn btn--primary" href="#systems">Explore the systems ↓</a>
+      <a class="btn btn--ghost" href="https://katarn34.itch.io/klappen">Play on itch.io ↗</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Duration</dt><dd>~8 months</dd></div>
+      <div><dt>Team</dt><dd>3 people</dd></div>
+      <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+      <div><dt>Context</dt><dd>Brassart · graduation</dd></div>
+    </dl>
+    <dl class="proof wp-proof reveal" aria-label="Key results">
+      <div><dt><span>3</span></dt><dd>people, ~8 months, graduation project</dd></div>
+      <div><dt><span>19</span></dt><dd>buildable pieces Designers edit in a Data Table</dd></div>
+      <div><dt><span>2,000</span></dt><dd>Unreal units: beyond, structures become HISM</dd></div>
+      <div><dt><span>8</span></dt><dd>building steps, each with video and Blueprint graphs</dd></div>
+    </dl>
+
+  </section>
+
+  <nav class="tdd-nav" aria-label="Case study" data-tdd-nav>
+    <div class="tdd-nav__inner">
+      <a href="#results"><span>00</span>In 30 seconds</a>
+      <a href="#trailer-title-sec"><span>01</span>Gameplay</a>
+      <a href="#role"><span>02</span>My role</a>
+      <a href="#systems"><span>03</span>Systems</a>
+      <a href="#lessons"><span>04</span>Lessons</a>
+      <a href="#details"><span>05</span>Details</a>
+    </div>
+    <span class="tdd-nav__bar" aria-hidden="true"></span>
+  </nav>
+
+  <section id="results" class="tdd-sec tdd-sec--first" aria-labelledby="results-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">In 30 seconds · what I did</span><span class="stitle__rule"></span></h2>
+    <div class="tdd-keys">
+      <a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">01</span>
+        <b>Technical design</b>
+        <span>The <mark class="hl">building system</mark>, a <mark class="hl">Data Table</mark> of 19 pieces, snapping with a math grid fallback, and the UI logic.</span>
+        <span class="tdd-keycard__go">My role ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">02</span>
+        <b>Gameplay / UX design</b>
+        <span>Interfaces refined through <mark class="hl">playtests</mark>, and rotation cut to <mark class="hl">90° steps</mark> to keep building comfortable.</span>
+        <span class="tdd-keycard__go">My role ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="#systems" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">03</span>
+        <b>Building System, in 8 steps</b>
+        <span>From inventory to refund: snapping, placement pipeline and an <mark class="hl">HISM conversion</mark> that keeps large villages cheap.</span>
+        <span class="tdd-keycard__go">Open the breakdown ▷</span>
+      </a>
+      <a class="node tdd-keycard reveal" href="#lessons" style="--c:var(--pc)">
+        <span class="tdd-keycard__n">04</span>
+        <b>Honest lessons</b>
+        <span><mark class="hl">Freedom is not creativity</mark>, and <mark class="hl">optimise for the real need</mark>.</span>
+        <span class="tdd-keycard__go">Lessons ▷</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Gameplay ===== -->
+  <section class="node reveal tdd-sec" id="trailer-title-sec" data-stop style="--c:var(--pc);margin-top:72px" aria-labelledby="trailer-title">
+    <div class="node__head"><span class="node__icon" aria-hidden="true">▶</span><span id="trailer-title">Gameplay · building a cabin</span><span class="meta">38 s</span></div>
+    <video class="demo" controls preload="metadata" playsinline poster="../../assets/img/klappen/building-demo.jpg">
+      <source src="../../assets/video/klappen/building-demo.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section id="role" aria-labelledby="role-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="role-title">My Role</span><span class="stitle__rule"></span></h2>
+    <div class="card__tags" style="margin-bottom:24px">
+      <span class="chip" style="--c:var(--pc)">Gameplay Programmer</span>
+      <span class="chip" style="--c:var(--pc)">Technical Game Designer</span>
+      <span class="chip" style="--c:var(--pc)">UI Programmer</span>
+      <span class="chip" style="--c:var(--pc)">UX Designer</span>
+      <span class="chip" style="--c:var(--pc)">Game Designer</span>
+    </div>
+    <!-- WIP: the same role, split into Technical design and Gameplay / UX design (replaces the block below in ?wip mode) -->
+    <div class="roles roles--split">
+      <div class="node reveal role-side" style="--c:var(--pc)">
+        <div class="node__head"><span class="node__icon" aria-hidden="true">⚙</span>Technical design<span class="meta">Systems · UI logic</span></div>
+        <div class="node__body">
+          <ul class="role-side__list">
+            <li>Core gameplay systems and mechanics, starting with the <strong>building system</strong>: design intentions turned into robust, scalable technical solutions.</li>
+            <li>19 building pieces in one <strong>Data Table</strong>, editable by Designers.</li>
+            <li>Snapping points with a <strong>virtual math grid</strong> as fallback, and actors converted to <strong>HISM</strong> beyond 2,000 units.</li>
+            <li>UI logic structure, and its integration with gameplay systems such as the <strong>Inventory Menu</strong>.</li>
+          </ul>
+          <div class="role-side__links">
+            <a class="btn btn--ghost" href="../building/v2/#step-2">Technical design contributions ▷</a>
+          </div>
+        </div>
+      </div>
+      <div class="node reveal role-side" style="--c:var(--pc)">
+        <div class="node__head"><span class="node__icon" aria-hidden="true">◎</span>Gameplay / UX design<span class="meta">Player · playtests</span></div>
+        <div class="node__body">
+          <ul class="role-side__list">
+            <li>Game Design decisions: prototyping features, iterating on mechanics, keeping every player interaction in line with the project’s vision and tone.</li>
+            <li>Interfaces designed for <strong>clarity, accessibility and player comfort</strong>, refined through playtesting.</li>
+            <li>Rotation limited to <strong>90° steps on one axis</strong> after playtests, with preset variants to keep visual diversity.</li>
+            <li>Close work with the Designers and Artists, balancing technical constraints, design goals and player experience.</li>
+          </ul>
+          <div class="role-side__links">
+            <a class="btn btn--ghost" href="../building/v2/#step-4">Gameplay / UX design contributions ▷</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Systems ===== -->
+  <section id="systems" aria-labelledby="systems-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="systems-title">Systems I built</span><span class="stitle__rule"></span></h2>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>The <mark class="hl">Building System</mark> has its own breakdown: reasoning, videos, Blueprint graphs, trade-offs and what I would do differently.</p>
+
+    <a class="sys sys--main node reveal" href="../building/v2/" style="--c:var(--pc)">
+      <div class="sys__media"><img src="../../assets/img/klappen/building-demo.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" src="../../assets/video/klappen/card-hover.mp4"></video></div>
+      <div class="sys__body">
+        <div class="eyebrow"><span class="exec" aria-hidden="true"></span>System 01 · 8 steps · post-mortem</div>
+        <h3>Building System</h3>
+        <p>From picking a piece in the inventory to removing it with a refund: snapping, a math grid fallback, a two-stage placement pipeline, and an HISM conversion that keeps large villages cheap.</p>
+        <ul class="sys__points">
+          <li><span class="pin is-live" style="--c:var(--pc)"></span>19 pieces, editable by Designers in a Data Table</li>
+          <li><span class="pin is-live" style="--c:var(--pc)"></span>Snapping points + virtual math grid</li>
+          <li><span class="pin is-live" style="--c:var(--pc)"></span>Actors → HISM beyond 2,000 units</li>
+          <li><span class="pin is-live" style="--c:var(--pc)"></span>20+ Blueprint graphs, profiled in Unreal Insights</li>
+        </ul>
+        <span class="btn btn--primary sys__cta">Open the breakdown ▷</span>
+      </div>
+    </a>
+
+    <div class="sys__grid" data-wip hidden>
+        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>PCG per biome<span class="meta">soon</span></div><div class="node__body">Procedural resources placed per biome.</div></div>
+        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>HISM forest<span class="meta">soon</span></div><div class="node__body">Interactive trees and rocks rendered as instances.</div></div>
+        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Inventory &amp; UI<span class="meta">soon</span></div><div class="node__body">Construction inventory, menus and resource feedback.</div></div>
+        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Resource harvesting<span class="meta">soon</span></div><div class="node__body">Collecting wood and stone to fund each build.</div></div>
+        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Cabin validation<span class="meta">soon</span></div><div class="node__body">Line traces on every side tell each animal whether its cabin has walls, a floor, a roof and decorations nearby.</div></div>
+    </div>
+  </section>
+
+  <!-- ===== Lessons teaser ===== -->
+  <section id="lessons" aria-labelledby="lessons-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="lessons-title">Lessons learned</span><span class="stitle__rule"></span></h2>
+    <div class="lessons">
+      <a class="node reveal lesson" href="../building/v2/#post-mortem" style="--c:var(--pc)">
+        <div class="node__head"><span class="pin" aria-hidden="true"></span>Freedom is not creativity</div>
+        <div class="node__body">Total building freedom left players lost. A snapping grid made building readable, at the cost of precision we should have handed back to the player.<span class="lesson__more">Read the post-mortem ▷</span></div>
+      </a>
+      <a class="node reveal lesson" href="../building/v2/#post-mortem" style="--c:var(--pc)">
+        <div class="node__head"><span class="pin" aria-hidden="true"></span>Optimise for the real need</div>
+        <div class="node__body">Our HISM conversion worked, but the average session was too short to ever need it. Measure the real play session before optimising.<span class="lesson__more">Read the post-mortem ▷</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Project details: one standard panel at the end of every case study (WIP: hidden for visitors) ===== -->
+  <section id="details" aria-labelledby="pd-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="pd-title">Project details</span><span class="stitle__rule"></span></h2>
+    <div class="node pd reveal" style="--c:var(--pc)">
+      <div class="node__head"><span class="node__icon" aria-hidden="true">◆</span>Details<span class="meta">Kläppen</span></div>
+      <div class="pd__grid">
+      <div class="pd__cat">
+        <h3 class="pd__bar"><span aria-hidden="true">▾</span>Project</h3>
+        <dl class="pd__rows">
+          <div class="pd__row"><dt>Genre</dt><dd>Cozy building game, sandbox elements</dd></div>
+        </dl>
+      </div>
+      <div class="pd__cat">
+        <h3 class="pd__bar"><span aria-hidden="true">▾</span>Team · 3 people</h3>
+        <dl class="pd__rows">
+          <div class="pd__row"><dt>Esteban Lafargue</dt><dd>Gameplay &amp; UI Programmer · Technical / Game Designer · UX</dd></div>
+          <div class="pd__row"><dt>Roni Poggioli</dt><dd>Level Designer · VFX Artist · Tech Artist</dd></div>
+          <div class="pd__row"><dt>Samuel Guibert</dt><dd>Sound Designer · Producer · Composer</dd></div>
+        </dl>
+      </div>
+      <div class="pd__cat">
+        <h3 class="pd__bar"><span aria-hidden="true">▾</span>Tools &amp; tech</h3>
+        <div class="card__tags pd__chips"><span class="chip">Blueprint</span><span class="chip">Data Tables</span><span class="chip">HISM</span><span class="chip">PCG</span><span class="chip">UMG</span><span class="chip">Unreal Insights</span></div>
+      </div>
+      <div class="pd__cat">
+        <h3 class="pd__bar"><span aria-hidden="true">▾</span>Links</h3>
+        <div class="pd__links"><a class="btn btn--ghost" href="https://katarn34.itch.io/klappen">Play on itch.io ↗</a><a class="btn btn--ghost" href="../building/v2/">Building System breakdown ▷</a></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-proj-wrap" aria-labelledby="next-title" style="margin-top:96px">
+    <h2 class="stitle" style="--c:var(--c-projects)"><span class="stitle__tag" id="next-title">Next case study</span><span class="stitle__rule"></span></h2>
+    <a class="node next-proj reveal" href="../../wolfpeak/" style="--c:var(--c-projects)">
+      <span class="next-proj__media"><img src="../../assets/img/wolfpeak/wolfpeak-card.jpg" alt="" loading="lazy"></span>
+      <span class="next-proj__body"><span class="eyebrow"><span class="exec" aria-hidden="true"></span>Case study 02 · Professional · NDA</span><span class="next-proj__title">WolfPeak Studio</span><span class="next-proj__pitch">Enemy AI and Designer tools, a refactored inventory architecture, effects without code and a CommonUI skill card system.</span><span class="card__cta">Read ▷</span></span>
+    </a>
+    <p style="margin:20px 0 0"><a class="btn btn--ghost" href="../../projects/">See all projects ▷</a></p>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div>
+      <div class="eyebrow" data-stop style="--c:var(--ac)"><span class="exec" aria-hidden="true"></span>Event OnContact</div>
+      <h2 id="contact-title">Want this kind of system in your game<span class="dot">?</span></h2>
+    </div>
+    <div class="contact__links">
+      <a class="link-pill" href="mailto:estebanlafargue34@gmail.com">Email <span>↗</span></a>
+      <a class="link-pill" href="https://www.linkedin.com/in/esteban-lafargue/">LinkedIn <span>↗</span></a>
+      <a class="link-pill" href="../../">Back home <span>↗</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 Esteban Lafargue</span>
+    <span>Hand-built · no framework · hosted on GitHub Pages</span>
+  </footer>
+</main>
+
+<script src="../../js/main.js?v=138" defer></script>
+<script src="../../js/tdd.js?v=138" defer></script>
+</body>
+</html>
