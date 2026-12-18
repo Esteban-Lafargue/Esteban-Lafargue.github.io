@@ -492,7 +492,7 @@
   };
   let killHide = 0;
   const MILESTONES = [[10, 'Debugger', 'Débuggeur'], [25, 'Bug hunter', 'Chasseur de bugs'], [50, 'QA legend', 'Légende du QA'], [100, 'Ship it!', 'On peut livrer !']];
-  const addKill = (c, n = 1) => {
+  const addKill = (c, n = 1, cb = 1) => {
     // a toast: it pops in on a fix (showing the old score, then rolling to the new one) and leaves after a short while
     if (!killBox) makeKills();
     killBox.classList.add('is-on');
@@ -500,7 +500,14 @@
     kills += n;
     // milestones: the toast shows a short title for a moment, in gold, with a small chime
     const ms = MILESTONES.filter(([v]) => before < v && kills >= v).pop();
-    clearTimeout(killHide); killHide = setTimeout(() => killBox.classList.remove('is-on', 'is-bump', 'is-milestone'), ms ? 3600 : 2600);
+    clearTimeout(killHide); killHide = setTimeout(() => killBox.classList.remove('is-on', 'is-bump', 'is-milestone', 'is-combo'), ms ? 3600 : 2600);
+    // streak: a "×N" chip in the toast, re-popping at each step
+    let chip = killBox.querySelector('.kills__combo');
+    if (!chip) { chip = document.createElement('span'); chip.className = 'kills__combo'; killBox.appendChild(chip); }
+    if (cb >= 2) {
+      chip.textContent = `×${cb}`; chip.style.setProperty('--lv', Math.min(cb - 2, 6) / 6);
+      killBox.classList.add('is-combo'); chip.classList.remove('is-pop'); void chip.offsetWidth; chip.classList.add('is-pop');
+    } else killBox.classList.remove('is-combo');
     const lbl = killBox.querySelector('.kills__lbl');
     if (ms) {
       lbl.textContent = FRL ? ms[2] : ms[1];
@@ -521,6 +528,7 @@
     killBox.appendChild(plus); setTimeout(() => plus.remove(), 800);
   };
 
+  let combo = 0, lastFix = -1e9;
   const frame = (now) => {
     const dt = Math.min(0.05, (now - prev) / 1000 || 0); prev = now;
     ctx.clearRect(0, 0, w, h);
@@ -614,6 +622,17 @@
         ctx.fillStyle = `rgba(5,5,5,${0.75 * al})`; ctx.fillRect(d.x - tw / 2 - 6, ly - 9, tw + 12, 15);
         ctx.strokeStyle = `rgba(${d.rgb},${0.6 * al})`; ctx.lineWidth = 1; ctx.strokeRect(d.x - tw / 2 - 5.5, ly - 8.5, tw + 11, 14);
         ctx.fillStyle = `rgba(${d.rgb},${al})`; ctx.textAlign = 'center'; ctx.fillText(d.label, d.x, ly + 2); ctx.textAlign = 'start';
+      } else if (d.combo) { // "COMBO ×3": grows with the streak, pops in, goes green → gold
+        const lv = Math.min(d.combo - 2, 6), s = (1 + 0.35 * Math.max(0, 1 - d.t * 7)) * (1 + lv * 0.09), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
+        const k = lv / 6, rgb = `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
+        ctx.save(); ctx.translate(d.x, y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
+        ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.shadowColor = `rgba(${rgb},${0.8 * al})`; ctx.shadowBlur = 8 + lv * 2;
+        ctx.fillStyle = `rgba(${rgb},${al})`; ctx.fillText(`COMBO ×${d.combo}`, 0, 0);
+        ctx.restore();
+      } else if (d.wave) { // shockwave from a streak of 3+
+        ctx.strokeStyle = `rgba(${d.rgb},${0.55 * a})`; ctx.lineWidth = 2 * a + 0.5;
+        ctx.beginPath(); ctx.arc(d.x, y, 10 + d.size * (1 - Math.pow(1 - d.t, 3)), 0, 6.283); ctx.stroke();
       } else if (d.flash) {
         ctx.fillStyle = `rgba(${d.rgb},${0.35 * a})`;
         ctx.beginPath(); ctx.arc(d.x, y, 4 + 18 * (1 - a * a), 0, 6.283); ctx.fill();
@@ -631,16 +650,26 @@
         pulses.some((q) => q.burst && q.life > 0.2 && Math.hypot(b.x - (q.horiz ? q.pos : q.line), b.y - (q.horiz ? q.line : q.pos)) < 14)));
       hits.forEach((b, i) => {
         bugs.splice(bugs.indexOf(b), 1);
+        // combo: fixes less than 1.6 s apart (or in the same click) chain up; each step is bigger and higher-pitched
+        combo = now - lastFix < 1600 ? combo + 1 : 1; lastFix = now;
+        const lv = Math.min(combo - 1, 6);
         const rgb = hex2rgb(b.c), fixed = FRL ? 'CORRIGÉ' : 'FIXED';
         debris.push({ bp: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.4, rgb: '255,77,77' }); // red breakpoint ring
         debris.push({ flash: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.35, rgb });
-        for (let k = 0; k < 10; k++) {
-          const a = (6.283 * k) / 10 + Math.random() * 0.5, v = 160 + Math.random() * 160;
+        if (combo >= 2) {
+          debris = debris.filter((d) => !d.combo); // one combo counter on screen, on the latest fix
+          debris.push({ combo, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.3 });
+        }
+        if (combo >= 3) debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.6, size: 40 + lv * 14, rgb: lv >= 4 ? '255,209,102' : rgb });
+        const nShards = 10 + (calm ? 0 : lv * 3);
+        for (let k = 0; k < nShards; k++) {
+          const a = (6.283 * k) / nShards + Math.random() * 0.5, v = (160 + Math.random() * 160) * (1 + lv * 0.1);
           debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.45 + Math.random() * 0.25, rgb });
         }
         debris.push({ label: b.crit ? `CRITICAL BUG · ${fixed}` : `BUG_${String(++bugId).padStart(3, '0')} · ${fixed}`, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.1, rgb: b.crit ? '255,209,102' : '61,220,151' });
-        addKill(b.c, b.crit ? 3 : 1); if (BUILD) BUILD.fixed++;
-        setTimeout(() => pop(b.x / w), i * 70);
+        addKill(b.c, b.crit ? 3 : 1, combo); if (BUILD) BUILD.fixed++;
+        setTimeout(() => pop(b.x / w, lv), i * 70);
+        if (combo === 5) setTimeout(chime, 120); // a small reward for a real streak
       });
     }
 
@@ -756,11 +785,12 @@
     } catch (err) { /* no audio: silent */ }
   };
   // destroying a pulse: a short, soft "pop" that drops in pitch (also varied each time)
-  const pop = (xRatio) => {
+  const STEP = [0, 2, 4, 7, 9, 12, 14]; // combo climbs a pentatonic scale
+  const pop = (xRatio, lv = 0) => {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime, f = 700 + Math.random() * 300;
+      const t = actx.currentTime, f = (lv ? 720 : 700 + Math.random() * 300) * Math.pow(2, STEP[Math.min(lv, 6)] / 12);
       const o = actx.createOscillator(), g = actx.createGain(), lp = actx.createBiquadFilter();
       o.type = 'triangle'; lp.type = 'lowpass'; lp.frequency.value = 2200;
       o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.3, t + 0.14);

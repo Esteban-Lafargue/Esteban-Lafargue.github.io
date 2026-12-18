@@ -550,6 +550,12 @@ a.is-looted { animation: loot-pop .4s cubic-bezier(.34, 1.8, .64, 1); }
 .kills.is-milestone .kills__pin { background: #ffd166; box-shadow: 0 0 10px #ffd166; }
 @keyframes kill-title { from { transform: scale(.7); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .kills.is-milestone .kills__lbl { animation: none; } }
+/* combo chip (js §9): appears from a 2-fix streak, green → gold as it climbs */
+.kills__combo { display: none; margin-left: 2px; padding: 1px 7px; border-radius: 999px; font: 700 12px var(--mono); color: #050505; background: color-mix(in srgb, #ffd166 calc(var(--lv, 0) * 100%), #3ddc97); box-shadow: 0 0 calc(6px + var(--lv, 0) * 12px) color-mix(in srgb, #ffd166 calc(var(--lv, 0) * 100%), #3ddc97); }
+.kills.is-combo .kills__combo { display: inline-block; }
+.kills__combo.is-pop { animation: kill-combo .3s cubic-bezier(.34, 1.8, .64, 1); }
+@keyframes kill-combo { from { transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .kills__combo.is-pop { animation: none; } }
 .kills__plus { position: absolute; right: 10px; top: 100%; font: 600 11px var(--mono); color: var(--k); animation: kill-plus .8s ease-out forwards; }
 @keyframes kill-plus { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
 
