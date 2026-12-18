@@ -529,6 +529,16 @@
   };
 
   let combo = 0, lastFix = -1e9;
+  // WIP (?wip) combo v2: capped at ×5 (never more than 5 bugs on screen), each step lands harder, ×5 is a finale
+  const WIPX = document.documentElement.classList.contains('is-wip');
+  let quakes = [];
+  const quake = (x, y, R, amp, rgb, ttl = 0.7) => { if (!calm) quakes.push({ x, y, R, amp, rgb, t: 0, ttl }); };
+  const shake = (px, ms) => { // the page jolts for a moment (content and background together); never in soft mode
+    if (calm || !Element.prototype.animate) return;
+    const kf = [0, 1, 2, 3, 4, 5].map((i) => ({ transform: `translate(${((i % 2 ? -1 : 1) * px * (1 - i / 6)).toFixed(1)}px, ${((i % 3 - 1) * px * 0.6 * (1 - i / 6)).toFixed(1)}px)` }));
+    kf.push({ transform: 'none' });
+    [document.querySelector('main'), cv, document.querySelector('.footer')].forEach((el) => el && el.animate(kf, { duration: ms, easing: 'ease-out' }));
+  };
   const frame = (now) => {
     const dt = Math.min(0.05, (now - prev) / 1000 || 0); prev = now;
     ctx.clearRect(0, 0, w, h);
@@ -593,6 +603,26 @@
       ctx.stroke();
     }
 
+    // grid quake (WIP): the grid lines around a big fix ripple outward, like a shockwave bending them
+    quakes = quakes.filter((q) => {
+      q.t += dt / q.ttl;
+      if (q.t >= 1) return false;
+      const cy = q.y - sy, a = 1 - q.t, R = q.R * (0.5 + 0.5 * Math.min(1, q.t * 4)), off = -(sy % G);
+      const g = ctx.createRadialGradient(q.x, cy, 0, q.x, cy, R);
+      g.addColorStop(0, `rgba(${q.rgb},${0.55 * a})`); g.addColorStop(1, `rgba(${q.rgb},0)`);
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath();
+      const P = (px, py, first) => { // radial displacement: a damped wave travelling out from the centre
+        const dx = px - q.x, dy = py - cy, d = Math.hypot(dx, dy) || 1;
+        const s = d > R ? 0 : q.amp * a * (1 - d / R) * Math.sin(d * 0.07 - q.t * 38);
+        const X = px + (dx / d) * s, Y = py + (dy / d) * s;
+        first ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
+      };
+      for (let x = Math.floor((q.x - R) / G) * G; x <= q.x + R; x += G) for (let yy = cy - R; yy <= cy + R; yy += 6) P(x + 0.5, yy, yy === cy - R);
+      for (let y = Math.floor((cy - R - off) / G) * G + off; y <= cy + R; y += G) for (let xx = q.x - R; xx <= q.x + R; xx += 6) P(xx, y + 0.5, xx === q.x - R);
+      ctx.stroke();
+      return true;
+    });
+
     // click bursts: a shape (circle, square, diamond, hexagon, triangle, star) and a glowing node
     rings = rings.filter((r) => {
       r.t += dt / 0.9;
@@ -623,19 +653,21 @@
         ctx.strokeStyle = `rgba(${d.rgb},${0.6 * al})`; ctx.lineWidth = 1; ctx.strokeRect(d.x - tw / 2 - 5.5, ly - 8.5, tw + 11, 14);
         ctx.fillStyle = `rgba(${d.rgb},${al})`; ctx.textAlign = 'center'; ctx.fillText(d.label, d.x, ly + 2); ctx.textAlign = 'start';
       } else if (d.combo) { // "COMBO ×3": grows with the streak, pops in, goes green → gold
-        const lv = Math.min(d.combo - 2, 6), s = (1 + 0.35 * Math.max(0, 1 - d.t * 7)) * (1 + lv * 0.09), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
-        const k = lv / 6, rgb = `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
-        ctx.save(); ctx.translate(d.x, y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
+        const lv = Math.min(d.combo - 2, 6), pop0 = WIPX ? 0.7 + lv * 0.12 : 0.35;
+        const s = (1 + pop0 * Math.max(0, 1 - d.t * 7)) * (1 + lv * (WIPX ? 0.14 : 0.09)) * (d.max ? 1.35 : 1), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
+        const k = WIPX ? Math.min(1, lv / 3) : lv / 6, rgb = `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
+        const txt = d.max ? 'COMBO ×5 · MAX' : `COMBO ×${d.combo}`, half = ctx.measureText(txt).width * s / 2 + 12;
+        ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)), y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
         ctx.shadowColor = `rgba(${rgb},${0.8 * al})`; ctx.shadowBlur = 8 + lv * 2;
-        ctx.fillStyle = `rgba(${rgb},${al})`; ctx.fillText(`COMBO ×${d.combo}`, 0, 0);
+        ctx.fillStyle = `rgba(${rgb},${al})`; ctx.fillText(txt, 0, 0);
         ctx.restore();
       } else if (d.wave) { // shockwave from a streak of 3+
         ctx.strokeStyle = `rgba(${d.rgb},${0.55 * a})`; ctx.lineWidth = 2 * a + 0.5;
         ctx.beginPath(); ctx.arc(d.x, y, 10 + d.size * (1 - Math.pow(1 - d.t, 3)), 0, 6.283); ctx.stroke();
       } else if (d.flash) {
-        ctx.fillStyle = `rgba(${d.rgb},${0.35 * a})`;
-        ctx.beginPath(); ctx.arc(d.x, y, 4 + 18 * (1 - a * a), 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(${d.rgb},${(d.big ? 0.5 : 0.35) * a})`;
+        ctx.beginPath(); ctx.arc(d.x, y, 4 + (d.big ? 90 : 18) * (1 - a * a), 0, 6.283); ctx.fill();
       } else {
         ctx.strokeStyle = `rgba(${d.rgb},${a})`; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(d.x, y); ctx.lineTo(d.x - d.vx * 0.03, y - d.vy * 0.03); ctx.stroke();
@@ -652,13 +684,28 @@
         bugs.splice(bugs.indexOf(b), 1);
         // combo: fixes less than 1.6 s apart (or in the same click) chain up; each step is bigger and higher-pitched
         combo = now - lastFix < 1600 ? combo + 1 : 1; lastFix = now;
-        const lv = Math.min(combo - 1, 6);
+        if (WIPX && combo > 5) combo = 1;
+        const lv = Math.min(combo - 1, 6), max = WIPX && combo === 5;
         const rgb = hex2rgb(b.c), fixed = FRL ? 'CORRIGÉ' : 'FIXED';
         debris.push({ bp: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.4, rgb: '255,77,77' }); // red breakpoint ring
         debris.push({ flash: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.35, rgb });
         if (combo >= 2) {
           debris = debris.filter((d) => !d.combo); // one combo counter on screen, on the latest fix
-          debris.push({ combo, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.3 });
+          debris.push({ combo, max, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: max ? 2 : 1.3 });
+        }
+        if (WIPX && combo >= 2 && !max) quake(b.x, b.y, 70 + combo * 30, 2 + combo, combo >= 4 ? '255,209,102' : rgb, 0.55);
+        if (max) { // ×5 finale: gold shockwaves, a burst of gold, the grid bends, the page jolts, full chime
+          debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.9, size: 320, rgb: '255,209,102' });
+          setTimeout(() => debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.8, size: 200, rgb: '255,240,200' }), 120);
+          debris.push({ flash: true, big: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.5, rgb: '255,209,102' });
+          if (!calm) for (let k = 0; k < 40; k++) {
+            const a = Math.random() * 6.283, v = 220 + Math.random() * 380;
+            debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.7 + Math.random() * 0.5, rgb: k % 3 ? '255,209,102' : '255,255,255' });
+          }
+          quake(b.x, b.y, 380, 9, '255,209,102', 1.1);
+          shake(5, 320);
+          if (killBox) { killBox.classList.remove('is-max'); void killBox.offsetWidth; killBox.classList.add('is-max'); setTimeout(() => killBox && killBox.classList.remove('is-max'), 1800); }
+          combo = 0; // the chain is complete: the next fix starts a new one
         }
         if (combo >= 3) debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.6, size: 40 + lv * 14, rgb: lv >= 4 ? '255,209,102' : rgb });
         const nShards = 10 + (calm ? 0 : lv * 3);
@@ -667,9 +714,10 @@
           debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.45 + Math.random() * 0.25, rgb });
         }
         debris.push({ label: b.crit ? `CRITICAL BUG · ${fixed}` : `BUG_${String(++bugId).padStart(3, '0')} · ${fixed}`, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.1, rgb: b.crit ? '255,209,102' : '61,220,151' });
-        addKill(b.c, b.crit ? 3 : 1, combo); if (BUILD) BUILD.fixed++;
+        addKill(b.c, b.crit ? 3 : 1, max ? 5 : combo); if (BUILD) BUILD.fixed++;
         setTimeout(() => pop(b.x / w, lv), i * 70);
-        if (combo === 5) setTimeout(chime, 120); // a small reward for a real streak
+        if (max) setTimeout(() => { chime(); setTimeout(chime, 260); }, 80);
+        else if (combo === 5) setTimeout(chime, 120); // a small reward for a real streak
       });
     }
 
@@ -800,6 +848,12 @@
       if (actx.createStereoPanner) { const pan = actx.createStereoPanner(); pan.pan.value = (xRatio - 0.5) * 0.8; g.connect(pan); node = pan; }
       node.connect(actx.destination);
       o.start(t); o.stop(t + 0.25);
+      if (lv >= 2 && document.documentElement.classList.contains('is-wip')) { // WIP: from ×3 a fifth rings on top, brighter each step
+        const o2 = actx.createOscillator(), g2 = actx.createGain();
+        o2.type = 'sine'; o2.frequency.setValueAtTime(f * 1.5, t + 0.03);
+        g2.gain.setValueAtTime(0, t + 0.03); g2.gain.linearRampToValueAtTime(0.02 + lv * 0.006, t + 0.04); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        o2.connect(g2); g2.connect(node === g ? actx.destination : node); o2.start(t + 0.03); o2.stop(t + 0.4);
+      }
     } catch (err) { /* no audio: silent */ }
   };
   addEventListener('click', (e) => {
