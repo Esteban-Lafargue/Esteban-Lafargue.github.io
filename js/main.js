@@ -22,6 +22,23 @@
   }
 
   {
+    /* 0b. Links that leave the portfolio (LinkedIn, YouTube, itch, Epic…) and PDFs open in a new tab, so the portfolio
+           stays open behind them (18 Dec 2026). Internal pages keep the same tab (page transitions, ambience frame).
+           Download links already keep the page. Also covers links added later by scripts (project cards, devlog). */
+    const mark = (a) => {
+      if (a.target || a.hasAttribute('download')) return;
+      const h = a.getAttribute('href') || '';
+      if (!/^https?:/i.test(a.href) || h.startsWith('#')) return; // mailto:, tel:, anchors
+      if (a.origin === location.origin && !/\.pdf$/i.test(a.pathname)) return;
+      a.target = '_blank';
+      if (!/\bnoopener\b/.test(a.rel)) a.rel = `${a.rel} noopener`.trim();
+    };
+    const scan = (root) => { if (root.matches && root.matches('a[href]')) mark(root); if (root.querySelectorAll) root.querySelectorAll('a[href]').forEach(mark); };
+    scan(document);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && scan(n)))).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  {
     /* Distinct style (Dec 2026, published for visitors 6 Dec): no full stop after titles, a compile status bar in the footer,
        Project details categories that fold like Unreal's Details panel. */
     document.querySelectorAll('.dot').forEach((d) => { if (d.textContent.trim() === '.') d.hidden = true; });
