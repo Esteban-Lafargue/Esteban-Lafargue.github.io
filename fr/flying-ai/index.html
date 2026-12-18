@@ -36,7 +36,7 @@
 </nav>
 </div>
 </header>
-<main class="wrap" id="main" tabindex="-1">
+<main class="wrap tdd wp" id="main" tabindex="-1">
 <section class="case-hero">
 <!-- Gameplay loop as a darkened background (powers on like a screen, dims on scroll) -->
 <div aria-hidden="true" class="hero-media"><video data-poster="../../assets/img/flying-ai/loop-weave.jpg" data-src="../../assets/video/flying-ai/loop-weave.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
@@ -58,7 +58,69 @@
 <div><dt>Tutoriel</dt><dd><a href="../tutorials/">Vidéo + Epic Developer Community ▷</a></dd></div>
 <div><dt>Résultat</dt><dd><a href="https://credential.unrealengine.com/6269a4dd-d59d-4328-9836-d44b8f31e6c1#acc.znKtwOjR" rel="noopener" target="_blank">Certification d’instructeur ↗</a></dd></div>
 </dl>
-<p data-wip="" hidden="" style="margin:16px 0 0"><a class="btn btn--primary" href="v2/">Test : nouvelle mise en page ▷</a></p>
+<dl aria-label="Résultats clés" class="proof wp-proof reveal">
+<div><dt><span class="wp-proof__txt">100%</span></dt><dd>Blueprint, sans C++</dd></div>
+<div><dt><span class="wp-proof__txt">30 min</span></dt><dd>de tutoriel pour ma certification Unreal Authorized Instructor</dd></div>
+<div><dt><span>1</span></dt><dd>Blueprint Interface, aucun cast entre les briques</dd></div>
+<div><dt><span class="wp-proof__txt">1 + 2</span></dt><dd>filtre et scores EQS choisissent le point sûr</dd></div>
+<div><dt><span>7,000</span></dt><dd>unités de rayon de grille autour de chaque étage de points</dd></div>
+<div><dt><span>3</span></dt><dd>groupes de réglages pour les Designers : vol, inclinaison, évitement</dd></div>
+</dl>
+</section>
+<nav aria-label="Étude de cas" class="tdd-nav" data-tdd-nav="">
+<div class="tdd-nav__inner">
+<a href="#results"><span>00</span>En 30 secondes</a>
+<a href="#why"><span>01</span>Pourquoi</a>
+<a href="#how"><span>02</span>Fonctionnement</a>
+<a href="#eqs"><span>03</span>EQS 3D</a>
+<a href="#flight"><span>04</span>Vol</a>
+<a href="#interface"><span>05</span>Modulaire</a>
+<a href="#tuning"><span>06</span>Réglages</a>
+<a href="#tests"><span>07</span>Tests</a>
+<a href="#post-mortem"><span>08</span>Et ensuite</a>
+</div>
+<span aria-hidden="true" class="tdd-nav__bar"></span>
+</nav>
+<section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce qu’elle fait</span><span class="stitle__rule"></span></h2>
+<div class="tdd-keys">
+<a class="node tdd-keycard reveal" href="#eqs" style="--c:var(--pc)">
+<span class="tdd-keycard__n">01</span>
+<b>Un volume 3D à partir d’une grille plate</b>
+<span>Un contexte EQS custom empile la grille plate d’Unreal en <mark class="hl">étages</mark> devant le vaisseau : un <mark class="hl">volume 3D</mark> de points candidats.</span>
+<span class="tdd-keycard__go">EQS 3D ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#eqs" style="--c:var(--pc)">
+<span class="tdd-keycard__n">02</span>
+<b>Elle replanifie en vol</b>
+<span>Un sphere trace filtre, deux scores choisissent : <mark class="hl">près de la cible</mark>, <mark class="hl">toujours en avançant</mark>. Aucun mouvement saccadé.</span>
+<span class="tdd-keycard__go">EQS 3D ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#flight" style="--c:var(--pc)">
+<span class="tdd-keycard__n">03</span>
+<b>Elle s’incline dans les virages</b>
+<span>La rotation suit la vélocité et le vaisseau <mark class="hl">s’incline dans chaque virage</mark> : c’est ce qui rend le vol crédible.</span>
+<span class="tdd-keycard__go">Vol ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#interface" style="--c:var(--pc)">
+<span class="tdd-keycard__n">04</span>
+<b>N’importe quel vaisseau</b>
+<span>Une <mark class="hl">Blueprint Interface</mark>, aucun cast : tout pawn qui l’implémente réutilise le même controller et la même requête.</span>
+<span class="tdd-keycard__go">Modulaire ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#tuning" style="--c:var(--pc)">
+<span class="tdd-keycard__n">05</span>
+<b>Pensé pour les Designers</b>
+<span>Vitesse, inclinaison, fréquence de requête et grille sont toutes des <mark class="hl">variables exposées</mark>.</span>
+<span class="tdd-keycard__go">Réglages ▷</span>
+</a>
+<a class="node tdd-keycard reveal" href="#why" style="--c:var(--pc)">
+<span class="tdd-keycard__n">06</span>
+<b>Enseignée en 30 minutes</b>
+<span>Le tutoriel de ma certification <mark class="hl">Unreal Authorized Instructor</mark>, sur YouTube et l’Epic Developer Community.</span>
+<span class="tdd-keycard__go">Pourquoi ▷</span>
+</a>
+</div>
 </section>
 <section aria-labelledby="demo-title" class="node reveal" data-stop="" style="--c:var(--ac);margin-top:72px">
 <div class="node__head"><span aria-hidden="true" class="node__icon">▶</span><span id="demo-title">Esquive d’un parcours d’obstacles</span><span class="meta">12 s · en boucle</span></div>
@@ -67,19 +129,19 @@
 </section>
 <section aria-labelledby="why-title" id="why" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="why-title">Pourquoi je l’ai créé</span><span class="stitle__rule"></span></h2>
-<div class="pm">
-<article class="node pm__item reveal" style="--c:var(--pc)">
-<dl class="pm__rows">
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>L’IA volante en Blueprint repose souvent sur des <mark class="hl">line traces</mark> et avance par à-coups. Je voulais un <mark class="hl">évitement continu, en temps réel</mark>, assez simple pour servir de base, et explicable dans un <mark class="hl">tutoriel de 30 minutes</mark>.</p>
+<details class="tdd-more">
+<summary>Problème, objectif et contrainte</summary>
+<div class="tdd-more__body"><dl class="pm__rows wp-rows">
 <div><dt>Problème</dt><dd>Une IA volante en 3D, en Blueprint uniquement, est souvent évitée ou faite approximativement. La plupart des exemples que je voyais reposaient sur des <mark class="hl">line traces</mark> : l’IA avançait par à-coups et ne paraissait jamais naturelle.</dd></div>
 <div><dt>Objectif</dt><dd>Aller plus loin : une IA qui se déplace <mark class="hl">en continu, en temps réel</mark>, en choisissant un chemin sûr autour des obstacles pendant qu’elle vole, et qui reste assez simple pour servir de <mark class="hl">structure de départ</mark> sur laquelle chacun ajoute ses comportements.</dd></div>
 <div><dt>Contrainte</dt><dd>Il est devenu mon tutoriel pour la certification Unreal Authorized Instructor, avec une <mark class="hl">limite de 30 minutes</mark>. Le système devait donc aller droit au but et pouvoir s’expliquer en direct.</dd></div>
-</dl>
-</article>
-</div>
+</dl></div>
+</details>
 </section>
 <section aria-labelledby="how-title" id="how" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="how-title">Fonctionnement</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Trois éléments communiquent par une seule Blueprint Interface : le controller décide où il est sûr d’aller, le pawn décide comment y voler.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Trois briques communiquent par <mark class="hl">une seule Blueprint Interface</mark> : le controller décide <mark class="hl">où il est sûr d’aller</mark>, le pawn décide <mark class="hl">comment y voler</mark>.</p>
 <div class="node reveal" style="--c:var(--pc)">
 <figure aria-label="Schéma de la boucle de l’IA volante" class="flow" style="padding-top:22px">
 <div class="flow__node" style="--c:var(--pc)"><b>Cible</b><span>Sa position est donnée directement, par référence</span></div>
@@ -95,7 +157,26 @@
 <div class="pm" style="margin-top:24px">
 <article class="node pm__item reveal" id="eqs" style="--c:var(--pc)">
 <div class="node__head"><span class="n">01</span>Un volume 3D à partir d’un générateur 2D<span class="meta">EQS</span></div>
-<dl class="pm__rows">
+<div class="wp-in"><p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>La grille EQS d’Unreal est plate. Un contexte custom la répète sur <mark class="hl">plusieurs étages</mark> devant le vaisseau, un <mark class="hl">sphere trace</mark> filtre ce qu’il ne peut pas atteindre, et deux scores le gardent <mark class="hl">près de la cible</mark> tout en <mark class="hl">avançant</mark>.</p></div>
+<div class="wp-in"><figure aria-label="Vue de côté : la grille EQS plate est répétée sur plusieurs étages devant le vaisseau, les points derrière un mur sont filtrés, le meilleur point est entouré" class="wp-eqs">
+<svg aria-label="Étages de points EQS empilés devant le vaisseau" role="img" viewbox="0 0 520 230">
+<line class="gd" x1="10" x2="510" y1="214" y2="214"></line>
+<rect class="ob" height="118" width="26" x="300" y="96"></rect>
+<path class="sh" d="M66 120 l-26 -8 l0 16 z"></path>
+<line class="sd" x1="70" x2="150" y1="120" y2="120"></line>
+<text class="lb lb--r" text-anchor="middle" x="110" y="140">distance de départ</text>
+<circle class="pk" cx="170" cy="170" r="3.5"></circle><circle class="pk" cx="200" cy="170" r="3.5"></circle><circle class="pk" cx="230" cy="170" r="3.5"></circle><circle class="pk" cx="260" cy="170" r="3.5"></circle><circle class="pk" cx="290" cy="170" r="3.5"></circle><circle class="pf" cx="320" cy="170" r="3.5"></circle><circle class="pf" cx="350" cy="170" r="3.5"></circle><circle class="pf" cx="380" cy="170" r="3.5"></circle><circle class="pf" cx="410" cy="170" r="3.5"></circle><circle class="pf" cx="440" cy="170" r="3.5"></circle><circle class="pf" cx="470" cy="170" r="3.5"></circle><circle class="pk" cx="170" cy="120" r="3.5"></circle><circle class="pk" cx="200" cy="120" r="3.5"></circle><circle class="pk" cx="230" cy="120" r="3.5"></circle><circle class="pk" cx="260" cy="120" r="3.5"></circle><circle class="pk" cx="290" cy="120" r="3.5"></circle><circle class="pf" cx="320" cy="120" r="3.5"></circle><circle class="pf" cx="350" cy="120" r="3.5"></circle><circle class="pf" cx="380" cy="120" r="3.5"></circle><circle class="pf" cx="410" cy="120" r="3.5"></circle><circle class="pf" cx="440" cy="120" r="3.5"></circle><circle class="pf" cx="470" cy="120" r="3.5"></circle><text class="lb lb--r" x="482" y="124">étage</text><circle class="pk" cx="170" cy="70" r="3.5"></circle><circle class="pk" cx="200" cy="70" r="3.5"></circle><circle class="pk" cx="230" cy="70" r="3.5"></circle><circle class="pk" cx="260" cy="70" r="3.5"></circle><circle class="pk" cx="290" cy="70" r="3.5"></circle><circle class="pf" cx="320" cy="70" r="3.5"></circle><circle class="pk" cx="350" cy="70" r="3.5"></circle><circle class="pk" cx="380" cy="70" r="3.5"></circle><circle class="pk" cx="410" cy="70" r="3.5"></circle><circle class="pk" cx="440" cy="70" r="5"></circle><circle class="pk" cx="470" cy="70" r="3.5"></circle>
+<circle class="bs" cx="440" cy="62" r="11"></circle>
+<path class="tr" d="M70 118 Q250 40 432 60"></path>
+<text class="lb lb--r" text-anchor="end" x="510" y="100">étage × décalage Z</text>
+<text class="lb" text-anchor="middle" x="313" y="228">obstacle</text>
+<text class="lb lb--b" text-anchor="middle" x="440" y="34">meilleur point</text>
+</svg>
+<figcaption>Vue de côté de la requête : une grille plate par étage, devant le vaisseau. Les points que le sphere trace ne peut pas atteindre sont filtrés (en rouge). Illustration.</figcaption>
+</figure></div>
+<div class="wp-in"><details class="tdd-more">
+<summary>L’astuce, le score et la replanification</summary>
+<div class="tdd-more__body"><dl class="pm__rows wp-rows">
 <div><dt>L’astuce</dt><dd>
 <p>Le générateur de grille EQS d’Unreal est plat : il pose des points sur un plan. Une IA volante a besoin de <mark class="hl">volume</mark>. J’ai donc écrit un <mark class="hl">contexte</mark> EQS custom qui renvoie un centre par « étage » : la position de l’IA, avancée le long de son vecteur avant d’une <mark class="hl">distance de départ</mark>, puis montée de <code>numéro d’étage × décalage Z</code>, du premier au dernier étage. La grille est générée autour de chaque centre (7 000 unités de rayon, un point tous les 2 000), et le générateur plat devient un <mark class="hl">volume 3D</mark> de points candidats devant le vaisseau.</p>
 </dd></div>
@@ -105,7 +186,8 @@
 <p><b>Score 2 :</b> la distance à l’IA elle-même, <mark class="hl">plus loin vaut mieux</mark> (poids ×0,5), pour que le vaisseau continue d’avancer au lieu de stagner sur le point sûr le plus proche.</p>
 </dd></div>
 <div><dt>Résultat</dt><dd>Le controller lance la requête sur son <mark class="hl">Tick, avec un intervalle de tick retardé</mark>, en mode <em>Single Best Item</em>. À la fin, la meilleure position est envoyée au pawn via l’interface (<code>Set New Safe Location</code>). L’IA <mark class="hl">recalcule son trajet en continu</mark> quand la cible ou les obstacles bougent.</dd></div>
-</dl>
+</dl></div>
+</details></div>
 <div class="ao"><div class="media media--flat" style="flex:1 1 420px"><video aria-label="La cible bouge en temps réel : l’IA recalcule et la suit" class="loop" loop="" muted="" playsinline="" poster="../../assets/img/flying-ai/loop-target.jpg" preload="none"><source src="../../assets/video/flying-ai/loop-target.mp4" type="video/mp4"/></video></div></div>
 <details class="bp">
 <summary><span aria-hidden="true" class="bp__icon">ƒ</span><span class="bp__label">Voir le Blueprint</span><span class="bp__count">3 graphes</span><span aria-hidden="true" class="bp__toggle"></span></summary>
@@ -127,11 +209,15 @@
 </article>
 <article class="node pm__item reveal" id="flight" style="--c:var(--pc)">
 <div class="node__head"><span class="n">02</span>Voler comme un vaisseau, pas comme un curseur<span class="meta">Pawn</span></div>
-<dl class="pm__rows">
+<div class="wp-in"><p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span><mark class="hl">Floating Pawn Movement</mark> vers le point sûr, rotation tirée de la vélocité, et <mark class="hl">inclinaison dans les virages</mark> : le petit détail qui rend le vol crédible.</p></div>
+<div class="wp-in"><details class="tdd-more">
+<summary>Déplacement, rotation et inclinaison</summary>
+<div class="tdd-more__body"><dl class="pm__rows wp-rows">
 <div><dt>Déplacement</dt><dd>Le pawn utilise le <mark class="hl">Floating Pawn Movement</mark> et ajoute un input de déplacement vers la dernière position sûre : il se déplace en douceur au lieu de sauter de point en point.</dd></div>
 <div><dt>Rotation</dt><dd>La rotation visée vient de la <mark class="hl">vélocité</mark> : le pitch et le yaw suivent la direction de vol, et <code>RInterpTo</code> s’en rapproche à une vitesse réglable, <em>Rotation Power</em>.</dd></div>
 <div><dt>Banking</dt><dd>Le vaisseau <mark class="hl">s’incline dans ses virages</mark> : le roulis vaut l’<mark class="hl">écart de yaw</mark> entre là où le vaisseau regarde et là où il va, multiplié par <em>Banking Power</em> et borné entre <em>Min</em> et <em>Max Banking Roll</em>. Un virage serré donne une forte inclinaison, un virage doux l’incline à peine. C’est un détail, mais c’est lui qui rend le vol crédible.</dd></div>
-</dl>
+</dl></div>
+</details></div>
 <div class="ao"><div class="media media--flat" style="flex:1 1 420px"><video aria-label="Le vaisseau slalome entre les murs en s’inclinant dans ses virages" class="loop" loop="" muted="" playsinline="" poster="../../assets/img/flying-ai/loop-weave.jpg" preload="none"><source src="../../assets/video/flying-ai/loop-weave.mp4" type="video/mp4"/></video></div></div>
 <details class="bp">
 <summary><span aria-hidden="true" class="bp__icon">ƒ</span><span class="bp__label">Voir le Blueprint</span><span class="bp__count">1 graphe</span><span aria-hidden="true" class="bp__toggle"></span></summary>
@@ -145,47 +231,21 @@
 </article>
 <article class="node pm__item reveal" id="interface" style="--c:var(--pc)">
 <div class="node__head"><span class="n">03</span>Modulaire par conception<span class="meta">Blueprint Interface</span></div>
-<dl class="pm__rows">
+<div class="wp-in"><p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Le controller, le pawn et les contextes EQS <mark class="hl">ne se castent jamais entre eux</mark> : une seule Blueprint Interface, donc n’importe quel pawn peut réutiliser la même IA.</p></div>
+<div class="wp-in"><details class="tdd-more">
+<summary>Interface, modes de déplacement et pourquoi</summary>
+<div class="tdd-more__body"><dl class="pm__rows wp-rows">
 <div><dt>Ce que j’ai fait</dt><dd>Le controller, le pawn et les contextes EQS ne se castent jamais entre eux : ils communiquent par une <mark class="hl">Blueprint Interface</mark> (get target location, set target, set new safe location, set movement state). N’importe quel pawn qui l’implémente peut utiliser le même controller et la même requête.</dd></div>
 <div><dt>Modes de déplacement</dt><dd>Un enum <code>Movement State</code> (actuellement <em>Target</em>) montre comment ajouter de nouvelles façons de se déplacer côte à côte, comme patrouiller ou fuir, sans toucher à la logique d’évitement.</dd></div>
 <div><dt>Pourquoi</dt><dd>L’IA est pensée comme une <mark class="hl">structure de départ solide</mark>, pas comme un ennemi fini : on y branche son propre vaisseau et on ajoute des comportements par-dessus.</dd></div>
-</dl>
+</dl></div>
+</details></div>
 </article>
-</div>
-</section>
-<section aria-labelledby="sandbox-title" data-wip="" hidden="" id="sandbox" style="margin-top:96px">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="sandbox-title">Essayez la requête</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Déplacez la cible et les obstacles, puis réglez la requête comme le ferait un Designer. Le vaisseau recalcule sa route à chaque tick.</p>
-<div class="node eqsbox reveal" style="--c:var(--pc)">
-<div class="node__head"><span aria-hidden="true" class="node__icon">◎</span>EQS_FlyingAvoidance<span class="meta">Vue de dessus · un étage</span></div>
-<div class="eqsbox__body">
-<div class="eqsbox__stage">
-<canvas aria-label="Vue de dessus interactive de la requête EQS : déplacez la cible rouge ou les obstacles gris" class="eqsbox__cv"></canvas>
-<div aria-live="polite" class="eqsbox__hud"><span data-eqs="kept">0</span> points gardés · <span data-eqs="cut">0</span> filtrés · meilleur <span data-eqs="best">0.00</span></div>
-<div class="eqsbox__hint">Déplacez la cible ou un obstacle</div>
-</div>
-<form aria-label="Details" class="eqsbox__panel">
-<p class="eqsbox__cat">Générateur · SimpleGrid</p>
-<label class="eqsbox__row"><span>Rayon de la grille</span><input max="11000" min="3000" name="radius" step="500" type="range" value="7000"/><output>7000</output></label>
-<label class="eqsbox__row"><span>Espacement des points</span><input max="3000" min="1000" name="spacing" step="250" type="range" value="2000"/><output>2000</output></label>
-<label class="eqsbox__row"><span>Distance de départ</span><input max="8000" min="0" name="start" step="500" type="range" value="4000"/><output>4000</output></label>
-<p class="eqsbox__cat">Filtre · sphere trace</p>
-<label class="eqsbox__row"><span>Rayon du trace</span><input max="3000" min="250" name="trace" step="250" type="range" value="1500"/><output>1500</output></label>
-<p class="eqsbox__cat">Scores</p>
-<label class="eqsbox__row"><span>Distance à la cible <small>plus près</small></span><input max="2" min="0" name="wTarget" step="0.1" type="range" value="1"/><output>×1.0</output></label>
-<label class="eqsbox__row"><span>Distance à l’IA <small>plus loin</small></span><input max="2" min="0" name="wSelf" step="0.1" type="range" value="0.5"/><output>×0.5</output></label>
-<p class="eqsbox__cat">Controller · Pawn</p>
-<label class="eqsbox__row"><span>Intervalle de tick</span><input max="1.5" min="0.1" name="tick" step="0.1" type="range" value="0.3"/><output>0.3 s</output></label>
-<label class="eqsbox__row"><span>Banking power</span><input max="2" min="0" name="bank" step="0.1" type="range" value="1"/><output>×1.0</output></label>
-<button class="btn btn--ghost eqsbox__reset" type="reset">Valeurs par défaut</button>
-</form>
-</div>
-<p class="eqsbox__note">Une vue de dessus simplifiée d’un seul étage, dessinée dans le navigateur : même filtre, mêmes deux scores et mêmes poids par défaut que la requête Blueprint. Ce n’est pas le moteur lui-même.</p>
 </div>
 </section>
 <section aria-labelledby="tuning-title" id="tuning" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tuning-title">Pensé pour les Designers</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Tout ce qui façonne le comportement est une variable qu’un Designer peut modifier, sans ouvrir les graphes.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Tout ce qui façonne le comportement est une <mark class="hl">variable qu’un Designer peut changer</mark>, sans ouvrir les graphes.</p>
 <div class="tune">
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Vol<span class="meta">Pawn</span></div><ul class="tune__list"><li>Max Speed</li><li>Interp Speed</li><li>Rotation Power</li><li>Turning Boost</li></ul></div>
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Banking<span class="meta">Pawn</span></div><ul class="tune__list"><li>Banking Power</li><li>Banking Speed</li><li>Min Banking Roll</li><li>Max Banking Roll</li></ul></div>
@@ -265,7 +325,7 @@
 <button aria-label="Fermer" data-lb="close" type="button">✕</button>
 </div>
 </dialog>
-<script defer="" src="../../js/eqs-sandbox.js?v=142"></script>
 <script defer="" src="../../js/main.js?v=142"></script>
+<script defer="" src="../../js/tdd.js?v=142"></script>
 </body>
 </html>
