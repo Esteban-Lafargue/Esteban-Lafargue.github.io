@@ -262,7 +262,7 @@
  "The Tuner can’t tune perception": "Le Tuner ne peut pas régler la perception",
  "Max values in the config, filtered in Blueprint from the species data.": "Valeurs max dans la config, filtrées en Blueprint depuis les données de l’espèce.",
  "Zigzags, creatures stuck in rocks": "Zigzags, créatures coincées dans les rochers",
- "Unbelievable AI": "IA peu crédible",
+ "Unconvincing AI": "IA peu crédible",
  "Three-layer navigation, continuity score, chained re-queries, safety trace, stuck detection, greybox test layouts (wall, U-trap, column field).": "Navigation en trois couches, score de continuité, requêtes enchaînées, trace de sécurité, détection de blocage, niveaux de test en greybox (mur, piège en U, forêt de colonnes).",
  "Player patience": "Patience du joueur",
  "The player quits": "Le joueur abandonne",

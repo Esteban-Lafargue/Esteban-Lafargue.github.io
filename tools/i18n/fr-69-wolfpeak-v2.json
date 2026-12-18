@@ -115,7 +115,7 @@
  "04 · Debug tools for Designers": "04 · Outils de debug pour les Designers",
  "<span class=\"tdd-key__tag\">Key point</span>Designers and Level Designers used these <mark class=\"hl\">5 tools constantly</mark>. During sprint reviews we tuned AI <mark class=\"hl\">live</mark>, without asking a programmer for each change.": "<span class=\"tdd-key__tag\">L’essentiel</span>Designers et Level Designers utilisaient ces <mark class=\"hl\">5 outils en permanence</mark>. En revue de sprint, nous réglions l’IA <mark class=\"hl\">en direct</mark>, sans demander un programmeur à chaque modification.",
  "3D perception": "Perception 3D",
- "Unreal’s default AI Perception debug doesn’t show sight in verticality. Mine draws the full 3D vision and lets Designers edit it, live.": "Le debug d’AI Perception d’Unreal ne montre pas la vue en verticalité. Le mien dessine toute la vision 3D et permet aux Designers de la modifier, en direct.",
+ "Unreal’s default AI Perception debug doesn’t show sight on the vertical axis. Mine draws the full 3D vision and lets Designers edit it, live.": "Le debug d’AI Perception d’Unreal ne montre pas la vue en verticalité. Le mien dessine toute la vision 3D et permet aux Designers de la modifier, en direct.",
  "Spawner zones": "Zones des spawners",
  "Shows each spawner’s area of action and lets Designers reshape its dynamic NavMesh in real time.": "Montre la zone d’action de chaque spawner et permet aux Designers de remodeler son NavMesh dynamique en temps réel.",
  "Attack tokens": "Jetons d’attaque",

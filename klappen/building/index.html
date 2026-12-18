@@ -296,7 +296,7 @@
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
             <p>The construction placement pipeline was divided into two stages.</p>
-            <p>First, at the <mark class="hl">PlayerController</mark>, the current build mode was evaluated to determine <mark class="hl">which behavior</mark> to execute and to enforce placement constraints, such as limiting spawned instances per input.</p>
+            <p>First, at the <mark class="hl">PlayerController</mark>, the current build mode was evaluated to determine <mark class="hl">which behaviour</mark> to execute and to enforce placement constraints, such as limiting spawned instances per input.</p>
             <p>Second, within the <mark class="hl">Player logic</mark>, the system retrieved the final transform from the <mark class="hl">preview actor</mark> (world-aligned or snap-based), queried the appropriate entry from the <mark class="hl">Data Table</mark>, and spawned the definitive structure actor into the world. The placement animation was triggered, and the <mark class="hl">construction loop</mark> resumed seamlessly.</p>
           </div>
         </details>
@@ -344,7 +344,7 @@
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
-            <p>The conversion of construction actors into Hierarchical Instanced Static Meshes (HISM) quickly became a <mark class="hl">critical performance optimization</mark> as the number of placed structures increased. Each additional actor introduced rendering and tick overhead, significantly impacting performance in <mark class="hl">large player-built environments</mark>.</p>
+            <p>The conversion of construction actors into Hierarchical Instanced Static Meshes (HISM) quickly became a <mark class="hl">critical performance optimisation</mark> as the number of placed structures increased. Each additional actor introduced rendering and tick overhead, significantly impacting performance in <mark class="hl">large player-built environments</mark>.</p>
             <p>To address this, I implemented a dedicated <mark class="hl">“Storage” Blueprint system</mark> responsible for serializing placed structures into <mark class="hl">lightweight data</mark> representations (HISM instance data containing transform and type).</p>
             <p>Instead of keeping all actors active in the world, the player character uses a <mark class="hl">Sphere Overlap detection</mark> system to monitor nearby constructions. When a structure exits this radius, the original actor is <mark class="hl">destroyed</mark> and immediately replaced by a corresponding <mark class="hl">HISM instance</mark>, dramatically reducing draw calls and actor overhead. At the same time, its data is <mark class="hl">stored</mark> within the Storage system for later <mark class="hl">reconstruction</mark>.</p>
           </div>
