@@ -295,6 +295,44 @@
   });
 })();
 
+/* 8b. "Watch the demo reel" buttons are visibly tied to the player below: hovering the button lights the player up,
+      a click glides down to it, starts it, and the player answers with a pulse of light. */
+(() => {
+  const reel = document.getElementById('reel');
+  const v = reel && reel.querySelector('video');
+  if (!v) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href="#reel"]').forEach((a) => {
+    a.classList.add('to-reel');
+    a.insertAdjacentHTML('beforeend', '<span class="to-reel__arrow" aria-hidden="true">↓</span>');
+    const on = () => reel.classList.add('is-called'), off = () => reel.classList.remove('is-called');
+    a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off);
+    a.addEventListener('focus', on); a.addEventListener('blur', off);
+    a.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); off();
+      const r = reel.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top - Math.max(16, (innerHeight - r.height) / 2), behavior: calm ? 'auto' : 'smooth' });
+      // start inside the click (phones only allow sound from a tap), hold it until the player is in view
+      const fresh = v.paused && v.currentTime === 0;
+      v.controls = true;
+      const p = v.play();
+      if (fresh) { v.pause(); }
+      let done = false;
+      const arrive = () => {
+        if (done) return; done = true;
+        reel.classList.remove('is-arrive'); void reel.offsetWidth; reel.classList.add('is-arrive');
+        if (fresh) v.play().catch(() => {});
+        setTimeout(() => reel.classList.remove('is-arrive'), 1400);
+      };
+      if (p && p.catch) p.catch(() => {});
+      if (calm || !('onscrollend' in window)) setTimeout(arrive, calm ? 50 : 700);
+      else { addEventListener('scrollend', arrive, { once: true }); setTimeout(arrive, 1200); }
+      history.replaceState(null, '', '#reel');
+    });
+  });
+})();
+
 /* 9. Living background: soft light pulses travel along the grid, and the grid glows a little
       under the cursor. Low contrast, behind everything, paused when the tab is hidden. */
 (() => {
