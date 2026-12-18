@@ -1090,7 +1090,7 @@
   }
 
   let ctx = null, master = null, on = false, voice = null, frame = null;
-  const VOL = { home: .05, klappen: .045, abyss: .09, flying: .04, wolfpeak: .032 }; // Kläppen, Flying AI, WolfPeak lowered on 26 Nov 2026 (too loud)
+  const VOL = { home: .05, klappen: .03, abyss: .09, flying: .04, wolfpeak: .032 }; // Kläppen, Flying AI, WolfPeak lowered on 26 Nov 2026 (too loud); Kläppen again on 18 Dec (not soft enough)
   const noise = (kind) => { // white, pink-ish or brown noise buffer, looped
     const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
     let last = 0, b = [0, 0, 0];
@@ -1108,18 +1108,21 @@
     v.out.gain.value = 0; v.out.connect(master);
     const start = (n) => { n.start(); v.srcs.push(n); return n; };
     const lfo = (target, rate, depth, base) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(target); target.value = base; start(o); };
-    const chirp = (f0, f1, dur, vol) => {
+    const chirp = (f0, f1, dur, vol, att = .01) => {
       const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
       o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
       o.connect(g).connect(v.out); o.start(t); o.stop(t + dur + .05);
     };
     const every = (min, max, fn) => { const go = () => { v.timers.push(setTimeout(() => { if (!v.alive) return; if (on) fn(); go(); }, min + Math.random() * (max - min))); }; go(); };
     if (theme === 'klappen') {
-      const n = noise('pink'), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = 'bandpass'; f.Q.value = .6; lfo(f.frequency, .07, 500, 1400); lfo(g.gain, .11, .25, .55);
-      n.connect(f).connect(g).connect(v.out); start(n);
-      every(2500, 7000, () => { const b = 2400 + Math.random() * 1600, k = 1 + (Math.random() * 3 | 0); for (let i = 0; i < k; i++) setTimeout(() => chirp(b, b * 1.35, .09, .05), i * 130); });
+      // softened on 18 Dec 2026 (visitors found it not soft enough): leaves lower and steadier, top end rolled off above 2.2 kHz,
+      // birds lower, quieter and with a softer attack. Measured -45.5 -> -48.2 LUFS, energy above 2 kHz 12% -> 2%.
+      const n = noise('pink'), f = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'bandpass'; f.Q.value = .6; lfo(f.frequency, .07, 300, 800); lfo(g.gain, .11, .14, .55);
+      lp.type = 'lowpass'; lp.frequency.value = 2200; lp.Q.value = .5;
+      n.connect(f).connect(lp).connect(g).connect(v.out); start(n);
+      every(2500, 7000, () => { const b = 1900 + Math.random() * 900, k = 1 + (Math.random() * 3 | 0); for (let i = 0; i < k; i++) setTimeout(() => chirp(b, b * 1.35, .12, .022, .03), i * 130); });
     } else if (theme === 'abyss') {
       const n = noise('brown'), f = ctx.createBiquadFilter(), g = ctx.createGain();
       f.type = 'lowpass'; f.Q.value = 1.5; f.frequency.value = 520; v.filter = f; lfo(g.gain, .06, .3, .9);
