@@ -193,3 +193,26 @@
 .proof-strip a:hover i, .proof-strip a:focus-visible i { transform: translateX(3px); opacity: 1; }
 @media (max-width: 900px) { .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .proof-strip { grid-template-columns: 1fr; } }
+
+/* ---------- Meet me: teaser towards About (WIP 18 Dec 2026) ---------- */
+.meet { margin-top: 96px; }
+.meet__card { --c: var(--c-human); display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; padding: 22px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--node)); color: var(--text); text-decoration: none; transition: border-color .25s, background .25s, transform .25s; }
+.meet__card:hover, .meet__card:focus-visible { border-color: color-mix(in srgb, var(--c) 70%, var(--line)); background: color-mix(in srgb, var(--c) 10%, var(--node)); }
+.meet__photo { display: block; aspect-ratio: 1; border-radius: 10px; overflow: hidden; }
+.meet__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.meet__card:hover .meet__photo img { transform: scale(1.04); }
+.meet__body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.meet__quote { font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--text-strong); }
+.meet__by { font-size: 13px; color: var(--text-muted); }
+.meet__facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.meet__facts .chip { --c: var(--c-human); }
+.meet__cta { margin-top: 10px; }
+.meet__card:hover .meet__cta { color: var(--text-strong); border-color: var(--c); }
+@media (max-width: 640px) {
+  .meet__card { grid-template-columns: 88px 1fr; gap: 6px 16px; padding: 16px; align-items: start; }
+  .meet__body { display: contents; }
+  .meet__photo { grid-row: span 2; }
+  .meet__quote { grid-column: 2; font-size: 19px; }
+  .meet__by { grid-column: 2; }
+  .meet__facts, .meet__cta { grid-column: 1 / -1; justify-self: start; }
+}
