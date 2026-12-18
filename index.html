@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=143">
-  <link rel="stylesheet" href="css/home.css?v=143">
+  <link rel="stylesheet" href="css/style.css?v=144">
+  <link rel="stylesheet" href="css/home.css?v=144">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -107,6 +107,24 @@
       <p>Game jams, school projects and tools are on the projects page, sorted by type and date.</p>
       <a class="btn btn--ghost" href="projects/"><span>All projects · <span data-projects-count>10</span> ▷</span></a>
     </div>
+  </section>
+
+  <!-- ===== Meet me: teaser towards About (WIP 18 Dec 2026, hidden for visitors) ===== -->
+  <section id="meet" class="meet" aria-labelledby="meet-title" data-wip hidden>
+    <h2 class="stitle" style="--c:var(--c-human)"><span class="stitle__tag" id="meet-title">Behind the systems</span><span class="stitle__rule"></span></h2>
+    <a class="meet__card reveal" href="about/">
+      <span class="meet__photo"><img src="assets/img/about/esteban-thumbs-up.jpg" alt="Esteban smiling, both thumbs up" width="800" height="1026" loading="lazy"></span>
+      <span class="meet__body">
+        <span class="meet__quote">“The hardest-working guy I’ve ever seen.”</span>
+        <span class="meet__by">My Game Design classmates at Brassart</span>
+        <span class="meet__facts">
+          <span class="chip">QA tester on Paper Beast, in middle school</span>
+          <span class="chip">Learned maths by building games</span>
+          <span class="chip">Star Wars at heart</span>
+        </span>
+        <span class="btn btn--ghost meet__cta">Read my story <span aria-hidden="true">▷</span></span>
+      </span>
+    </a>
   </section>
 
   <!-- ===== Career path: one node per step, each one a stop on the exec rail (WIP: hidden for visitors) ===== -->
@@ -214,7 +232,7 @@
   </footer>
 </main>
 
-<script src="js/projects.js?v=143" defer></script>
-<script src="js/main.js?v=143" defer></script>
+<script src="js/projects.js?v=144" defer></script>
+<script src="js/main.js?v=144" defer></script>
 </body>
 </html>
