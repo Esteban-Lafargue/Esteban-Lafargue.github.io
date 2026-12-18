@@ -97,10 +97,17 @@ def build(page):
     if t and tr(t.string or "", page):
         t.string = fr[norm(t.string)]
     for m in soup.find_all("meta", attrs={"content": True}):
-        if m.get("name") == "description" or m.get("property") in ("og:title", "og:description"):
+        if m.get("name") == "description" or m.get("property") in ("og:title", "og:description", "og:image:alt"):
             v = tr(m["content"], page)
             if v is not None:
                 m["content"] = v
+        # share previews: the French page is its own URL, in French
+        elif m.get("property") == "og:url":
+            m["content"] = m["content"].replace("estebanlafargue.com/", "estebanlafargue.com/fr/", 1)
+        elif m.get("property") == "og:locale":
+            m["content"] = "fr_FR"
+    for l in soup.select('link[rel="canonical"]'):
+        l["href"] = l["href"].replace("estebanlafargue.com/", "estebanlafargue.com/fr/", 1)
     # resource paths
     for el in soup.find_all(True):
         for a in ("href", "src", "poster", "data-full", "data-src", "data-poster"):
