@@ -692,7 +692,7 @@
       } else if (d.combo) { // "COMBO ×3": grows with the streak, pops in, goes green → gold
         const lv = Math.min(d.combo - 2, 6), pop0 = WIPX ? 0.7 + lv * 0.12 : 0.35;
         const s = (1 + pop0 * Math.max(0, 1 - d.t * 7)) * (1 + lv * (WIPX ? 0.14 : 0.09)) * (d.max ? 1.35 : 1), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
-        const k = WIPX ? Math.min(1, lv / 3) : lv / 6, rgb = `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
+        const k = WIPX ? Math.min(1, lv / 3) : lv / 6, rgb = d.max ? '255,64,64' : `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
         ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
         const txt = d.max ? 'COMBO ×5 · MAX' : `COMBO ×${d.combo}`, half = ctx.measureText(txt).width * s / 2 + 12;
         ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)), y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
@@ -707,6 +707,10 @@
         ctx.shadowColor = `rgba(79,216,255,${al})`; ctx.shadowBlur = 14;
         ctx.fillStyle = `rgba(230,250,255,${al})`; ctx.fillText(txt, 0, 0);
         ctx.restore();
+      } else if (d.beam) { // a laser along the grid line through the fix, across the whole screen
+        ctx.strokeStyle = `rgba(${d.rgb},${0.7 * a})`; ctx.lineWidth = 3 * a + 0.5; ctx.beginPath();
+        if (d.horiz) { ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); } else { ctx.moveTo(d.x + 0.5, 0); ctx.lineTo(d.x + 0.5, h); }
+        ctx.stroke();
       } else if (d.link) {
         ctx.strokeStyle = `rgba(${d.rgb},${0.9 * a})`; ctx.lineWidth = 2 * a + 0.5; ctx.beginPath(); ctx.moveTo(d.x, y);
         const y2 = d.y2 - sy, mxp = (d.x + d.x2) / 2 + (Math.random() - 0.5) * 14, myp = (y + y2) / 2 + (Math.random() - 0.5) * 14;
@@ -729,6 +733,7 @@
       const hits = bugs.filter((b) => b.age > 0.2 && (
         rings.some((r) => r.t < 0.8 && Math.hypot(b.x - r.x, b.y - r.y) < 6 + (1 - Math.pow(1 - r.t, 3)) * r.size + 8) ||
         pulses.some((q) => q.burst && q.life > 0.2 && Math.hypot(b.x - (q.horiz ? q.pos : q.line), b.y - (q.horiz ? q.line : q.pos)) < 14)));
+      const multiFrame = WIPX && hits.length >= 2;
       if (WIPX && hits.length >= 2) { // multi-fix: several bugs in one click get their own, heavier effect
         const n = hits.length, cx = hits.reduce((s, b) => s + b.x, 0) / n, cyp = hits.reduce((s, b) => s + b.y, 0) / n;
         debris.push({ multi: n, x: cx, y: cyp, vx: 0, vy: 0, t: 0, ttl: 1.6 });
@@ -752,17 +757,28 @@
           debris.push({ combo, max, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: max ? 2 : 1.3 });
         }
         if (WIPX && combo >= 2 && !max) quake(b.x, b.y, 70 + combo * 30, 2 + combo, combo >= 4 ? '255,209,102' : rgb, 0.55);
-        if (max) { // ×5 finale: gold shockwaves, a burst of gold, the grid bends, the page jolts, full chime
-          debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.9, size: 320, rgb: '255,209,102' });
-          setTimeout(() => debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.8, size: 200, rgb: '255,240,200' }), 120);
-          debris.push({ flash: true, big: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.5, rgb: '255,209,102' });
-          if (!calm) for (let k = 0; k < 40; k++) {
-            const a = Math.random() * 6.283, v = 220 + Math.random() * 380;
-            debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.7 + Math.random() * 0.5, rgb: k % 3 ? '255,209,102' : '255,255,255' });
+        if (max && !multiFrame) { // ×5 finale, in red: never twice the same (3 shapes, random sizes, random tune)
+          const RED = '255,64,64', HOT = '255,170,120', kind = ['nova', 'spiral', 'cross'][(Math.random() * 3) | 0];
+          debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.9, size: 260 + Math.random() * 120, rgb: RED });
+          setTimeout(() => debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.8, size: 150 + Math.random() * 90, rgb: HOT }), 90 + Math.random() * 80);
+          debris.push({ flash: true, big: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.5, rgb: RED });
+          if (!calm) {
+            const N = 34 + ((Math.random() * 14) | 0), spin = Math.random() * 6.283;
+            for (let k = 0; k < N; k++) {
+              let a, v;
+              if (kind === 'spiral') { a = spin + (k % 4) * 1.5708 + (k / N) * 2.4; v = 140 + (k / N) * 420; }
+              else if (kind === 'cross') { a = spin + ((k % 4) * 1.5708) + (Math.random() - 0.5) * 0.25; v = 200 + Math.random() * 420; }
+              else { a = Math.random() * 6.283; v = 220 + Math.random() * 380; }
+              debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.7 + Math.random() * 0.5, rgb: k % 3 ? RED : (k % 2 ? HOT : '255,255,255') });
+            }
+            if (kind === 'cross') [0, 1].forEach((hz) => debris.push({ beam: true, horiz: !!hz, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.6, rgb: RED }));
           }
-          quake(b.x, b.y, 380, 9, '255,209,102', 1.1);
-          shake(5, 320);
+          quake(b.x, b.y, 320 + Math.random() * 120, 8 + Math.random() * 3, RED, 1.1);
+          shake(4 + Math.random() * 2, 300);
           if (killBox) { killBox.classList.remove('is-max'); void killBox.offsetWidth; killBox.classList.add('is-max'); setTimeout(() => killBox && killBox.classList.remove('is-max'), 1800); }
+          setTimeout(() => finale(b.x / w), 60);
+        }
+        if (max) {
           combo = 0; // the chain is complete: the next fix starts a new one
         }
         if (combo >= 3) debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.6, size: 40 + lv * 14, rgb: lv >= 4 ? '255,209,102' : rgb });
@@ -774,7 +790,7 @@
         debris.push({ label: b.crit ? `CRITICAL BUG · ${fixed}` : `BUG_${String(++bugId).padStart(3, '0')} · ${fixed}`, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.1, rgb: b.crit ? '255,209,102' : '61,220,151' });
         addKill(b.c, b.crit ? 3 : 1, max ? 5 : combo); if (BUILD) BUILD.fixed++;
         setTimeout(() => pop(b.x / w, lv), i * 70);
-        if (max) setTimeout(() => { chime(); setTimeout(chime, 260); }, 80);
+        if (max) { /* finale sound: above */ }
         else if (combo === 5) setTimeout(chime, 120); // a small reward for a real streak
       });
     }
@@ -900,6 +916,28 @@
       });
     } catch (err) { /* no audio: silent */ }
   };
+  // ×5 finale: a low boom and a short phrase, in a random key and with a random rhythm and timbre each time
+  const finale = (xRatio) => {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + 0.02, key = Math.pow(2, [0, 2, 3, 5, 7, -2][(Math.random() * 6) | 0] / 12);
+      const boom = actx.createOscillator(), bg = actx.createGain(), bf = 70 + Math.random() * 40;
+      boom.type = 'sine'; boom.frequency.setValueAtTime(bf * 2.4, t0); boom.frequency.exponentialRampToValueAtTime(bf * 0.6, t0 + 0.35);
+      bg.gain.setValueAtTime(0, t0); bg.gain.linearRampToValueAtTime(0.14, t0 + 0.006); bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+      boom.connect(bg); bg.connect(actx.destination); boom.start(t0); boom.stop(t0 + 0.55);
+      const S = [0, 4, 7, 12, 16, 19, 24], pats = [[0, 1, 2, 3, 4], [0, 2, 4, 3, 5], [3, 2, 1, 2, 4], [0, 1, 2, 4, 6], [[0, 2, 4], 3, [4, 6]]];
+      const pat = pats[(Math.random() * pats.length) | 0], gap = 0.055 + Math.random() * 0.04, type = ['triangle', 'square', 'sine'][(Math.random() * 3) | 0];
+      pat.forEach((st, i) => [].concat(st).forEach((s) => {
+        const tt = t0 + 0.05 + i * gap, o = actx.createOscillator(), g = actx.createGain(), lp = actx.createBiquadFilter();
+        o.type = type; o.frequency.value = 523.25 * key * Math.pow(2, S[s] / 12); o.detune.value = (Math.random() - 0.5) * 12;
+        lp.type = 'lowpass'; lp.frequency.value = type === 'square' ? 1800 : 4000;
+        g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(type === 'square' ? 0.018 : 0.035, tt + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, tt + (i === pat.length - 1 ? 0.9 : 0.35));
+        let nd = g; if (actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.value = (xRatio - 0.5) * 0.6 + (Math.random() - 0.5) * 0.3; g.connect(p); nd = p; }
+        o.connect(lp); lp.connect(g); nd.connect(actx.destination); o.start(tt); o.stop(tt + 1);
+      }));
+    } catch (err) { /* no audio: silent */ }
+  };
   // milestone reached: a soft rising arpeggio
   const chime = () => {
     try {
@@ -920,7 +958,7 @@
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime, f = (lv ? 720 : 700 + Math.random() * 300) * Math.pow(2, STEP[Math.min(lv, 6)] / 12);
+      const t = actx.currentTime, f = (lv ? 690 + Math.random() * 60 : 700 + Math.random() * 300) * Math.pow(2, STEP[Math.min(lv, 6)] / 12);
       const o = actx.createOscillator(), g = actx.createGain(), lp = actx.createBiquadFilter();
       o.type = 'triangle'; lp.type = 'lowpass'; lp.frequency.value = 2200;
       o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.3, t + 0.14);
