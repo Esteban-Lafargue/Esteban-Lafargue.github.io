@@ -1091,7 +1091,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { prev = performance.now(); requestAnimationFrame(draw); } });
 })();
 
-/* 20. Immersion (published 25 Nov 2026): optional ambient sound, off by default, made by the browser (no audio file).
+/* 20. Immersion (published 25 Nov 2026): optional ambient sound, on by default since 18 Dec 2026 (starts at the first gesture), made by the browser (no audio file).
        Kläppen forest (leaves + birds), Flying AI wind, Abyss underwater (muffled, deeper as you scroll, bubbles),
        WolfPeak cold wind, other pages a soft pad. The choice follows you from page to page (localStorage).
        Seamless pages: while the sound plays, a click on an internal link opens the next page in a full-screen frame
@@ -1206,7 +1206,7 @@
   const crossfade = (theme) => { if (!ctx) return; if (voice && voice.theme === theme) return; if (voice) voice.stop(); voice = makeVoice(theme); depthMix(); };
   const fadeIn = () => { if (ctx && on && ctx.state === 'running') { depthMix(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(1, ctx.currentTime, .6); label(true); listeners.forEach((f) => f()); } };
   const listeners = new Set();
-  const store = (v) => { try { v ? localStorage.setItem('amb', '1') : localStorage.removeItem('amb'); sessionStorage.removeItem('amb'); } catch (err) { /* private mode */ } };
+  const store = (v) => { try { localStorage.setItem('amb', v ? '1' : '0'); sessionStorage.removeItem('amb'); } catch (err) { /* private mode */ } };
   const set = (v) => {
     on = v; label(on); store(on);
     if (on) { ensure(); crossfade(currentTheme()); ctx.resume().then(fadeIn); }
@@ -1280,8 +1280,9 @@
   // leaving the site or reloading: a short fade instead of a hard cut
   addEventListener('pagehide', () => { if (ctx && on) master.gain.setTargetAtTime(0, ctx.currentTime, .09); });
   addEventListener('pageshow', (e) => { if (e.persisted && on && ctx) ctx.resume().then(fadeIn); });
-  // still on from a previous visit: start right away if the browser allows it, otherwise on the first click, tap or key
-  let was = false; try { was = localStorage.getItem('amb') === '1' || sessionStorage.getItem('amb') === '1'; } catch (err) { /* private mode */ }
+  // on by default since 18 Dec 2026 (Esteban's choice), unless the visitor switched it off ('0' saved):
+  // start right away if the browser allows it, otherwise on the first click, tap or key
+  let was = true; try { was = localStorage.getItem('amb') !== '0'; } catch (err) { /* private mode */ }
   label(false);
   if (was) {
     on = true; ensure(); crossfade(currentTheme());
