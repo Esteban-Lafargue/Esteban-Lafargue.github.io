@@ -13,6 +13,7 @@
     external: 'Jouer sur itch.io ↗',
     nda: 'Sous NDA · voir Expériences ▷',
     devlog: 'Lire le devlog ▷',
+    steam: 'Voir sur Steam ↗',
     info: 'Projet de stage',
     soon: 'Étude de cas bientôt',
     wip: 'En cours'
@@ -25,6 +26,7 @@
     external: 'Play on itch.io ↗',
     nda: 'Under NDA · see Experience ▷',
     devlog: 'Read the devlog ▷',
+    steam: 'View on Steam ↗',
     info: 'Internship project',
     soon: 'Case study coming soon',
     wip: 'In progress'
@@ -70,7 +72,7 @@
     const media = p.thumb
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
-    return `<${tag} class="node card${DS ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}>
+    return `<${tag} class="node card${DS ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
@@ -91,7 +93,7 @@
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
     const proves = L(p, 'proves') || [];
-    return `<${tag} class="node card${DS ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}>
+    return `<${tag} class="node card${DS ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
