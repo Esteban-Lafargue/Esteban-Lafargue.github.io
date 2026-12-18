@@ -451,7 +451,7 @@
       return;
     }
   };
-  // WIP: now and then the whole wave arrives as a huddle of bugs in one spot, slow for a few seconds:
+  // now and then the whole wave arrives as a huddle of bugs in one spot, slow for a few seconds:
   // one well-placed click can fix them all at once (multi-fix, see below)
   let nextCluster = performance.now() + 12000 + Math.random() * 10000;
   const spawnCluster = (n) => {
@@ -565,7 +565,7 @@
     killBox.appendChild(plus); setTimeout(() => plus.remove(), 800);
   };
 
-  // WIP fly-to-UI: the fixed bug turns into a small spark that flies to the "Bugs fixed" toast; the score ticks up when it lands
+  // fly-to-UI: the fixed bug turns into a small spark that flies to the "Bugs fixed" toast; the score ticks up when it lands
   const flyKill = (b, n, cb, i = 0) => {
     if (!killBox) makeKills();
     killBox.classList.add('is-on'); // the toast shows up first, so the spark has somewhere to go
@@ -590,8 +590,8 @@
     }
   };
   let combo = 0, lastFix = -1e9;
-  // WIP (?wip) combo v2: capped at ×5 (never more than 5 bugs on screen), each step lands harder, ×5 is a finale
-  const WIPX = document.documentElement.classList.contains('is-wip');
+  // combo v2: capped at ×5 (never more than 5 bugs on screen), each step lands harder, ×5 is a finale
+  const WIPX = true; // combo v2, multi-fix tiers, bug groups and fly-to-UI: published for visitors on 18 Dec 2026 (the debug panel stays ?wip only)
   let quakes = [];
   const MULTI = { 2: { name: 'DOUBLE FIX', rgb: '79,216,255' }, 3: { name: 'TRIPLE FIX', rgb: '167,139,250' }, 4: { name: 'QUAD FIX', rgb: '255,150,60' }, 5: { name: 'PENTA FIX', rgb: '255,80,200' } };
   const quake = (x, y, R, amp, rgb, ttl = 0.7) => { if (!calm) quakes.push({ x, y, R, amp, rgb, t: 0, ttl }); };
@@ -665,7 +665,7 @@
       ctx.stroke();
     }
 
-    // grid quake (WIP): the grid lines around a big fix ripple outward, like a shockwave bending them
+    // grid quake: the grid lines around a big fix ripple outward, like a shockwave bending them
     quakes = quakes.filter((q) => {
       q.t += dt / q.ttl;
       if (q.t >= 1) return false;
@@ -1044,7 +1044,7 @@
       if (actx.createStereoPanner) { const pan = actx.createStereoPanner(); pan.pan.value = (xRatio - 0.5) * 0.8; g.connect(pan); node = pan; }
       node.connect(actx.destination);
       o.start(t); o.stop(t + 0.25);
-      if (lv >= 2 && document.documentElement.classList.contains('is-wip')) { // WIP: from ×3 a fifth rings on top, brighter each step
+      if (lv >= 2) { // from ×3 a fifth rings on top, brighter each step
         const o2 = actx.createOscillator(), g2 = actx.createGain();
         o2.type = 'sine'; o2.frequency.setValueAtTime(f * 1.5, t + 0.03);
         g2.gain.setValueAtTime(0, t + 0.03); g2.gain.linearRampToValueAtTime(0.02 + lv * 0.006, t + 0.04); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
