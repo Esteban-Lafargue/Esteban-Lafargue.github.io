@@ -473,6 +473,21 @@
     }
     return 0;
   };
+  // WIP debug panel (only with ?wip, never for visitors): spawn bugs on demand to test the combo and multi-fix effects
+  if (document.documentElement.classList.contains('is-wip')) {
+    const dbg = document.createElement('div');
+    dbg.className = 'bugdbg'; dbg.setAttribute('aria-label', 'Bug debug');
+    dbg.innerHTML = '<span>Debug bugs</span><button type="button" data-n="1">+1</button><button type="button" data-n="3">Group ×3</button><button type="button" data-n="5">Group ×5</button><button type="button" data-crit>Critical</button>';
+    document.body.appendChild(dbg);
+    dbg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      e.stopPropagation();
+      if (btn.hasAttribute('data-crit')) { nextCrit = 0; spawnBug(); return; }
+      const n = +btn.dataset.n;
+      if (n === 1) spawnBug(); else spawnCluster(n);
+    });
+  }
   const nextStep = (b) => { // at a crossing: keep going most of the time, else turn; never into content
     const sy = scrollY, opts = DIRS.filter(([dx, dy]) => !(dx === -b.dx && dy === -b.dy));
     opts.sort(() => Math.random() - 0.5);

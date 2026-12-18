@@ -821,3 +821,9 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 .story__then img { width: 32px; height: 32px; border-radius: 7px; flex: none; }
 @media (max-width: 760px) { .about-hero:has(.about-photo:not([hidden])) .about-hero__side { order: -1; padding-top: 8px; } }
 .why__side { display: grid; gap: 16px; align-content: start; }
+
+/* WIP debug panel for the bug hunt (js §9, only with ?wip) */
+.bugdbg { position: fixed; left: 12px; bottom: 52px; z-index: 9998; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100vw - 24px); padding: 6px 8px; border: 1px dashed #ffb347; border-radius: 8px; background: #050505e6; font: 600 12px var(--mono); color: #ffb347; }
+.bugdbg button { min-height: 32px; padding: 4px 10px; border: 1px solid #ffb34780; border-radius: 6px; background: #ffb3471a; color: #ffd9a8; font: inherit; cursor: pointer; }
+.bugdbg button:hover { background: #ffb34740; }
+.bugdbg button:active { transform: scale(.94); }
