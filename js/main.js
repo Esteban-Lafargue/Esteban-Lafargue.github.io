@@ -1090,7 +1090,7 @@
   }
 
   let ctx = null, master = null, on = false, voice = null, frame = null;
-  const VOL = { home: .05, klappen: .03, abyss: .09, flying: .04, wolfpeak: .032 }; // Kläppen, Flying AI, WolfPeak lowered on 26 Nov 2026 (too loud); Kläppen again on 18 Dec (not soft enough)
+  const VOL = { home: .05, klappen: .03, abyss: .09, flying: .026, wolfpeak: .032 }; // Kläppen, Flying AI, WolfPeak lowered on 26 Nov 2026 (too loud); Kläppen and Flying AI again on 18 Dec (not soft enough)
   const noise = (kind) => { // white, pink-ish or brown noise buffer, looped
     const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
     let last = 0, b = [0, 0, 0];
@@ -1140,10 +1140,14 @@
         o.connect(lp).connect(g2).connect(v.out); o.start(t); o.stop(t + 4.2);
       });
     } else if (theme === 'flying' || theme === 'wolfpeak') {
-      const n = noise(theme === 'flying' ? 'pink' : 'white'), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = 'bandpass'; f.Q.value = theme === 'flying' ? 1.2 : 3; lfo(f.frequency, .05, theme === 'flying' ? 350 : 700, theme === 'flying' ? 600 : 1600);
-      lfo(g.gain, .09, .3, theme === 'flying' ? .6 : .25);
-      n.connect(f).connect(g).connect(v.out); start(n);
+      // Flying AI softened on 18 Dec 2026: lower, narrower wind sweep, rolled off above 900 Hz, gusts half as deep (-46.7 -> -48.9 LUFS)
+      const fly = theme === 'flying';
+      const n = noise(fly ? 'pink' : 'white'), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'bandpass'; f.Q.value = fly ? .9 : 3; lfo(f.frequency, .05, fly ? 180 : 700, fly ? 420 : 1600);
+      lfo(g.gain, .09, fly ? .15 : .3, fly ? .6 : .25);
+      let tail = n.connect(f);
+      if (fly) { const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = .5; tail = tail.connect(lp); }
+      tail.connect(g).connect(v.out); start(n);
     } else {
       const f = ctx.createBiquadFilter(); f.type = 'lowpass'; lfo(f.frequency, .04, 250, 700); f.connect(v.out);
       [110, 164.8, 220.5, 277.2].forEach((hz, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = hz; o.detune.value = (Math.random() - .5) * 12; lfo(g.gain, .03 + i * .017, .05, .07); o.connect(g).connect(f); start(o); });
