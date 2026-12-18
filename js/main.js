@@ -477,7 +477,7 @@
   if (document.documentElement.classList.contains('is-wip')) {
     const dbg = document.createElement('div');
     dbg.className = 'bugdbg'; dbg.setAttribute('aria-label', 'Bug debug');
-    dbg.innerHTML = '<span>Debug bugs</span><button type="button" data-n="1">+1</button><button type="button" data-n="3">Group ×3</button><button type="button" data-n="5">Group ×5</button><button type="button" data-crit>Critical</button>';
+    dbg.innerHTML = '<span>Debug bugs</span><button type="button" data-n="1">+1</button><button type="button" data-n="2">×2</button><button type="button" data-n="3">×3</button><button type="button" data-n="4">×4</button><button type="button" data-n="5">×5</button><button type="button" data-crit>Critical</button>';
     document.body.appendChild(dbg);
     dbg.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
@@ -569,6 +569,7 @@
   // WIP (?wip) combo v2: capped at ×5 (never more than 5 bugs on screen), each step lands harder, ×5 is a finale
   const WIPX = document.documentElement.classList.contains('is-wip');
   let quakes = [];
+  const MULTI = { 2: { name: 'DOUBLE FIX', rgb: '79,216,255' }, 3: { name: 'TRIPLE FIX', rgb: '167,139,250' }, 4: { name: 'QUAD FIX', rgb: '255,150,60' }, 5: { name: 'PENTA FIX', rgb: '255,80,200' } };
   const quake = (x, y, R, amp, rgb, ttl = 0.7) => { if (!calm) quakes.push({ x, y, R, amp, rgb, t: 0, ttl }); };
   const shake = (px, ms) => { // the page jolts for a moment (content and background together); never in soft mode
     if (calm || !Element.prototype.animate) return;
@@ -699,14 +700,27 @@
         ctx.shadowColor = `rgba(${rgb},${0.8 * al})`; ctx.shadowBlur = 8 + lv * 2;
         ctx.fillStyle = `rgba(${rgb},${al})`; ctx.fillText(txt, 0, 0);
         ctx.restore();
-      } else if (d.multi) { // "MULTI-FIX ×3" in cyan, above the group
-        const s = (1 + 0.8 * Math.max(0, 1 - d.t * 6)) * (1 + d.multi * 0.08), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
+      } else if (d.multi) { // "DOUBLE FIX" → "PENTA FIX": bigger, brighter and longer for each extra bug
+        const n = d.multi, s = (1 + (0.6 + n * 0.15) * Math.max(0, 1 - d.t * 6)) * (0.95 + n * 0.12), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
         ctx.font = '800 13px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
-        const txt = `MULTI-FIX ×${d.multi}`, half = ctx.measureText(txt).width * s / 2 + 12;
-        ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)), y - 64 - 18 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
-        ctx.shadowColor = `rgba(79,216,255,${al})`; ctx.shadowBlur = 14;
-        ctx.fillStyle = `rgba(230,250,255,${al})`; ctx.fillText(txt, 0, 0);
-        ctx.restore();
+        const txt = `${d.label2} ×${n}`, half = ctx.measureText(txt).width * s / 2 + 12;
+        const jx = n >= 4 && d.t < 0.25 ? (Math.random() - 0.5) * n * 1.2 : 0;
+        ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)) + jx, Math.max(90, y - 64 - 18 * (1 - Math.pow(1 - d.t, 3)))); ctx.scale(s, s);
+        ctx.shadowColor = `rgba(${d.rgb},${al})`; ctx.shadowBlur = 10 + n * 4;
+        ctx.fillStyle = `rgba(${n === 5 ? '255,235,250' : '235,250,255'},${al})`; ctx.fillText(txt, 0, 0);
+        if (n >= 3) { ctx.shadowBlur = 0; ctx.lineWidth = 0.6; ctx.strokeStyle = `rgba(${d.rgb},${al})`; ctx.strokeText(txt, 0, 0); }
+        ctx.restore(); ctx.textAlign = 'start';
+      } else if (d.poly) { // the shape drawn between the fixed bugs (triangle, square, pentagram), glowing then fading
+        const P = d.poly, n = P.length, e = Math.min(1, d.t * 5), order = d.star ? [0, 2, 4, 1, 3] : P.map((_, k) => k);
+        ctx.save(); ctx.shadowColor = `rgba(${d.rgb},${a})`; ctx.shadowBlur = 12;
+        ctx.strokeStyle = `rgba(${d.rgb},${0.9 * a})`; ctx.lineWidth = 2.5 * a + 0.5; ctx.beginPath();
+        const segs = order.length * e, at = (k) => { const [px, py] = P[order[k % n]]; return [px, py - sy]; }; // draws itself quickly, segment by segment
+        ctx.moveTo(...at(0));
+        for (let k = 1; k <= Math.floor(segs); k++) ctx.lineTo(...at(k));
+        if (segs < order.length) { const k = Math.floor(segs), f = segs - k, [ax, ay] = at(k), [bx, by] = at(k + 1); ctx.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); }
+        ctx.stroke(); ctx.restore();
+      } else if (d.screen) { // a quick full-screen tint
+        ctx.fillStyle = `rgba(${d.rgb},${0.14 * a * a})`; ctx.fillRect(0, 0, w, h);
       } else if (d.beam) { // a laser along the grid line through the fix, across the whole screen
         ctx.strokeStyle = `rgba(${d.rgb},${0.7 * a})`; ctx.lineWidth = 3 * a + 0.5; ctx.beginPath();
         if (d.horiz) { ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); } else { ctx.moveTo(d.x + 0.5, 0); ctx.lineTo(d.x + 0.5, h); }
@@ -733,18 +747,37 @@
       const hits = bugs.filter((b) => b.age > 0.2 && (
         rings.some((r) => r.t < 0.8 && Math.hypot(b.x - r.x, b.y - r.y) < 6 + (1 - Math.pow(1 - r.t, 3)) * r.size + 8) ||
         pulses.some((q) => q.burst && q.life > 0.2 && Math.hypot(b.x - (q.horiz ? q.pos : q.line), b.y - (q.horiz ? q.line : q.pos)) < 14)));
-      const multiFrame = WIPX && hits.length >= 2;
-      if (WIPX && hits.length >= 2) { // multi-fix: several bugs in one click get their own, heavier effect
-        const n = hits.length, cx = hits.reduce((s, b) => s + b.x, 0) / n, cyp = hits.reduce((s, b) => s + b.y, 0) / n;
-        debris.push({ multi: n, x: cx, y: cyp, vx: 0, vy: 0, t: 0, ttl: 1.6 });
-        debris.push({ wave: true, x: cx, y: cyp, vx: 0, vy: 0, t: 0, ttl: 0.7, size: 140 + n * 40, rgb: '255,255,255' });
-        hits.forEach((b) => debris.push({ link: true, x: cx, y: cyp, x2: b.x, y2: b.y, vx: 0, vy: 0, t: 0, ttl: 0.45, rgb: '79,216,255' })); // a bolt joins them
-        quake(cx, cyp, 160 + n * 50, 5 + n, '79,216,255', 0.9);
-        if (n >= 3) shake(2 + n * 0.8, 260);
+      const multiFix = (hits) => { // multi-fix: one shot, several bugs. Each count has its own, bigger effect (2, 3, 4, 5)
+        const n = Math.min(5, hits.length), cx = hits.reduce((s, b) => s + b.x, 0) / hits.length, cyp = hits.reduce((s, b) => s + b.y, 0) / hits.length;
+        const T = MULTI[n], D = (o) => debris.push(Object.assign({ x: cx, y: cyp, vx: 0, vy: 0, t: 0 }, o));
+        const pts = hits.slice(0, 5).map((b) => [b.x, b.y]).sort((a, b) => Math.atan2(a[1] - cyp, a[0] - cx) - Math.atan2(b[1] - cyp, b[0] - cx));
+        D({ multi: n, label2: T.name, rgb: T.rgb, ttl: 1.4 + n * 0.15 });
+        D({ wave: true, ttl: 0.7, size: 120 + n * 50, rgb: '255,255,255' });
+        if (n === 2) D({ link: true, x: pts[0][0], y: pts[0][1], x2: pts[1][0], y2: pts[1][1], ttl: 0.5, rgb: T.rgb }); // one bolt between the two
+        else hits.forEach((b) => D({ link: true, x2: b.x, y2: b.y, ttl: 0.5, rgb: T.rgb })); // bolts from the centre
+        if (n >= 3) D({ poly: pts, star: n === 5, ttl: 0.9 + n * 0.1, rgb: T.rgb }); // triangle, square, pentagram drawn between the bugs
+        if (n >= 4) { // lasers along the grid lines through every bug, across the screen
+          pts.forEach(([x, y], k) => setTimeout(() => D({ beam: true, horiz: k % 2 === 0, x, y, ttl: 0.55, rgb: T.rgb }), k * 45));
+          setTimeout(() => D({ wave: true, ttl: 0.8, size: 260 + n * 40, rgb: T.rgb }), 110);
+        }
+        if (n === 5) { // the whole screen flashes, a third wave, a ring of shards
+          D({ screen: true, ttl: 0.45, rgb: T.rgb });
+          setTimeout(() => D({ wave: true, ttl: 1, size: 520, rgb: '255,255,255' }), 220);
+        }
+        if (!calm) for (let k = 0, N = [0, 0, 8, 16, 28, 44][n]; k < N; k++) {
+          const a = (6.283 * k) / N + Math.random() * 0.3, v = 200 + Math.random() * 120 * n;
+          D({ vx: Math.cos(a) * v, vy: Math.sin(a) * v, ttl: 0.6 + Math.random() * 0.4, rgb: k % 3 ? T.rgb : '255,255,255' });
+        }
+        quake(cx, cyp, [0, 0, 150, 220, 320, 480][n], [0, 0, 4, 6, 8, 11][n], T.rgb, 0.7 + n * 0.12);
+        if (n >= 3) shake([0, 0, 0, 2.5, 4, 6.5][n], 220 + n * 30);
         setTimeout(() => thunk(cx / w, n), 40);
-      }
+      };
       hits.forEach((b, i) => {
         bugs.splice(bugs.indexOf(b), 1);
+        // which shot fixed it: the burst whose shape reached it, else the latest one (its pulses)
+        const shot = rings.find((r) => Math.hypot(b.x - r.x, b.y - r.y) < 6 + (1 - Math.pow(1 - r.t, 3)) * r.size + 8) || rings[rings.length - 1];
+        if (shot) (shot.got = shot.got || []).push(b);
+        const multiFrame = WIPX && shot && !shot.fired && shot.expect >= 2;
         // combo: fixes less than 1.6 s apart (or in the same click) chain up; each step is bigger and higher-pitched
         combo = now - lastFix < 1600 ? combo + 1 : 1; lastFix = now;
         if (WIPX && combo > 5) combo = 1;
@@ -752,11 +785,11 @@
         const rgb = hex2rgb(b.c), fixed = FRL ? 'CORRIGÉ' : 'FIXED';
         debris.push({ bp: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.4, rgb: '255,77,77' }); // red breakpoint ring
         debris.push({ flash: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.35, rgb });
-        if (combo >= 2) {
+        if (combo >= 2 && !multiFrame) {
           debris = debris.filter((d) => !d.combo); // one combo counter on screen, on the latest fix
           debris.push({ combo, max, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: max ? 2 : 1.3 });
         }
-        if (WIPX && combo >= 2 && !max) quake(b.x, b.y, 70 + combo * 30, 2 + combo, combo >= 4 ? '255,209,102' : rgb, 0.55);
+        if (WIPX && combo >= 2 && !max && !multiFrame) quake(b.x, b.y, 70 + combo * 30, 2 + combo, combo >= 4 ? '255,209,102' : rgb, 0.55);
         if (max && !multiFrame) { // ×5 finale, in red: never twice the same (3 shapes, random sizes, random tune)
           const RED = '255,64,64', HOT = '255,170,120', kind = ['nova', 'spiral', 'cross'][(Math.random() * 3) | 0];
           debris.push({ wave: true, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 0.9, size: 260 + Math.random() * 120, rgb: RED });
@@ -791,7 +824,10 @@
         addKill(b.c, b.crit ? 3 : 1, max ? 5 : combo); if (BUILD) BUILD.fixed++;
         setTimeout(() => pop(b.x / w, lv), i * 70);
         if (max) { /* finale sound: above */ }
-        else if (combo === 5) setTimeout(chime, 120); // a small reward for a real streak
+        else if (combo === 5 && !multiFrame) setTimeout(chime, 120); // a small reward for a real streak
+      });
+      if (WIPX) rings.forEach((r) => { // the tier lands once the shot has fixed every bug it was going to reach
+        if (!r.fired && r.got && r.got.length >= 2 && (r.got.length >= r.expect || r.t >= 0.8)) { r.fired = true; multiFix(r.got); }
       });
     }
 
@@ -898,22 +934,37 @@
     } catch (err) { /* no audio: silent */ }
   };
   // multi-fix: a short, round low thump with a chord on top (more notes for more bugs)
+  // multi-fix sound, one per count: 2 = two quick notes, 3 = a fast arpeggio, 4 = chord + rising sweep, 5 = boom, sweep, big chord and sparkle.
+  // Random key and small timing changes, so it never sounds exactly the same.
   const thunk = (xRatio, n) => {
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime;
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.25);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.4);
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].slice(0, Math.min(5, n + 1)).forEach((f, i) => {
-        const oc = actx.createOscillator(), gc = actx.createGain();
-        oc.type = 'triangle'; oc.frequency.value = f; oc.detune.value = (Math.random() - 0.5) * 10;
-        gc.gain.setValueAtTime(0, t + 0.02); gc.gain.linearRampToValueAtTime(0.022, t + 0.03); gc.gain.exponentialRampToValueAtTime(0.0001, t + 0.6 + i * 0.05);
-        let nd = gc; if (actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.value = (xRatio - 0.5) * 0.6; gc.connect(p); nd = p; }
-        oc.connect(gc); nd.connect(actx.destination); oc.start(t + 0.02); oc.stop(t + 0.75);
-      });
+      const t = actx.currentTime + 0.01, key = Math.pow(2, [0, 2, -3, 5, -5][(Math.random() * 5) | 0] / 12);
+      const pan = (g) => { if (!actx.createStereoPanner) return g; const p = actx.createStereoPanner(); p.pan.value = (xRatio - 0.5) * 0.6; g.connect(p); return p; };
+      const tone = (f, at, dur, vol, type = 'triangle') => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = f * key; o.detune.value = (Math.random() - 0.5) * 10;
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        o.connect(g); pan(g).connect(actx.destination); o.start(at); o.stop(at + dur + 0.05);
+      };
+      const low = actx.createOscillator(), lg = actx.createGain(), lf = [0, 0, 160, 140, 120, 95][n];
+      low.type = 'sine'; low.frequency.setValueAtTime(lf * 1.3, t); low.frequency.exponentialRampToValueAtTime(lf * 0.32, t + 0.3 + n * 0.04);
+      lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(0.08 + n * 0.018, t + 0.005); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.35 + n * 0.06);
+      low.connect(lg); lg.connect(actx.destination); low.start(t); low.stop(t + 0.7);
+      const gap = 0.05 + Math.random() * 0.03;
+      if (n === 2) { tone(659.25, t + 0.02, 0.35, 0.03); tone(987.77, t + 0.02 + gap, 0.45, 0.03); }
+      else if (n === 3) [523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + 0.02 + i * gap, 0.5, 0.026));
+      else {
+        const sw = actx.createOscillator(), sg = actx.createGain(); // rising sweep
+        sw.type = 'sawtooth'; sw.frequency.setValueAtTime(220 * key, t); sw.frequency.exponentialRampToValueAtTime((n === 5 ? 1760 : 1100) * key, t + 0.32);
+        const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+        sg.gain.setValueAtTime(0, t); sg.gain.linearRampToValueAtTime(0.018, t + 0.05); sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        sw.connect(lp); lp.connect(sg); pan(sg).connect(actx.destination); sw.start(t); sw.stop(t + 0.42);
+        const chord = n === 4 ? [523.25, 659.25, 783.99, 987.77] : [392, 523.25, 659.25, 783.99, 1046.5];
+        chord.forEach((f, i) => tone(f, t + 0.3 + i * 0.012, 0.9 + n * 0.1, 0.02));
+        if (n === 5) [1567.98, 2093, 2637].forEach((f, i) => tone(f, t + 0.42 + i * gap * 0.8, 0.35, 0.012, 'sine')); // sparkle on top
+      }
     } catch (err) { /* no audio: silent */ }
   };
   // ×5 finale: a low boom and a short phrase, in a random key and with a random rhythm and timbre each time
@@ -983,7 +1034,8 @@
     const c = COLORS[(Math.random() * COLORS.length) | 0];
     const kind = SHAPES[(Math.random() * SHAPES.length) | 0];
     blip(e.clientX / w);
-    rings.push({ x: x + 0.5, y: yPage + 0.5, t: 0, rgb: hex2rgb(c), kind, size: 80 + Math.random() * 30, rot: 0, spin: calm || kind === 'circle' || kind === 'square' ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.8) });
+    const rsize = 80 + Math.random() * 30, expect = bugs.filter((b) => Math.hypot(b.x - x, b.y - yPage) < rsize + 14).length; // bugs this shot will reach
+    rings.push({ x: x + 0.5, y: yPage + 0.5, t: 0, rgb: hex2rgb(c), kind, size: rsize, expect, rot: 0, spin: calm || kind === 'circle' || kind === 'square' ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.8) });
     for (const [horiz, dir] of [[1, 1], [1, -1], [0, 1], [0, -1]]) {
       const start = horiz ? x : yPage;
       pulses.push({ burst: true, horiz: !!horiz, line: horiz ? yPage : x, pos: start, start, dir, len: 70, speed: 380 + Math.random() * 120, c, life: 1, ttl: 0.9 + Math.random() * 0.3 });
