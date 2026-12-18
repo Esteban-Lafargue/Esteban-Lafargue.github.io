@@ -827,3 +827,10 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 .bugdbg button { min-height: 32px; padding: 4px 10px; border: 1px solid #ffb34780; border-radius: 6px; background: #ffb3471a; color: #ffd9a8; font: inherit; cursor: pointer; }
 .bugdbg button:hover { background: #ffb34740; }
 .bugdbg button:active { transform: scale(.94); }
+
+/* WIP fly-to-UI: spark from the fixed bug to the "Bugs fixed" toast */
+.kfly { --k: var(--ac); position: fixed; left: -5px; top: -5px; z-index: 10; width: 10px; height: 10px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 30%, var(--k) 55%, transparent 72%); box-shadow: 0 0 10px var(--k), 0 0 22px var(--k); }
+.kfly--crit { width: 12px; height: 12px; left: -6px; top: -6px; }
+.kills.is-hit .kills__pin { animation: kill-hit .4s ease-out; }
+@keyframes kill-hit { 0% { transform: scale(1.7); box-shadow: 0 0 12px var(--k), 0 0 0 3px color-mix(in srgb, var(--k) 40%, transparent); } 100% { transform: none; } }

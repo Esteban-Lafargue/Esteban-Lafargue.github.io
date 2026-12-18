@@ -565,6 +565,30 @@
     killBox.appendChild(plus); setTimeout(() => plus.remove(), 800);
   };
 
+  // WIP fly-to-UI: the fixed bug turns into a small spark that flies to the "Bugs fixed" toast; the score ticks up when it lands
+  const flyKill = (b, n, cb, i = 0) => {
+    if (!killBox) makeKills();
+    killBox.classList.add('is-on'); // the toast shows up first, so the spark has somewhere to go
+    clearTimeout(killHide); killHide = setTimeout(() => killBox.classList.remove('is-on', 'is-bump', 'is-milestone', 'is-combo'), 2600);
+    const r = killNum.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    const x0 = b.x, y0 = b.y - scrollY;
+    if (!Element.prototype.animate || y0 < 0 || y0 > innerHeight) { addKill(b.c, n, cb); return; }
+    const dur = 420 + Math.min(260, Math.hypot(tx - x0, ty - y0) * 0.18), delay = i * 60;
+    const side = x0 < tx ? -1 : 1, cx = (x0 + tx) / 2 + side * (60 + Math.random() * 60), cyc = Math.min(y0, ty) - 40 - Math.random() * 60; // curved path, not a straight line
+    const sparks = b.crit ? 3 : 1;
+    for (let k = 0; k < sparks; k++) {
+      const el = document.createElement('span');
+      el.className = 'kfly' + (b.crit ? ' kfly--crit' : ''); el.style.setProperty('--k', b.crit ? '#ffd166' : b.c);
+      document.body.appendChild(el);
+      const kf = [];
+      for (let s = 0; s <= 12; s++) {
+        const t = s / 12, u = 1 - t, X = u * u * x0 + 2 * u * t * (cx + k * 18) + t * t * tx, Y = u * u * y0 + 2 * u * t * (cyc - k * 14) + t * t * ty;
+        kf.push({ transform: `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px) scale(${(t < 0.15 ? 0.6 + t * 4 : 1.2 - t * 0.6).toFixed(2)})`, opacity: t > 0.92 ? 0.6 : 1 });
+      }
+      const a = el.animate(kf, { duration: dur, delay: delay + k * 70, easing: 'cubic-bezier(.55, 0, .75, .4)', fill: 'both' });
+      a.onfinish = () => { el.remove(); if (k === sparks - 1) { addKill(b.c, n, cb); killBox.classList.remove('is-hit'); void killBox.offsetWidth; killBox.classList.add('is-hit'); } };
+    }
+  };
   let combo = 0, lastFix = -1e9;
   // WIP (?wip) combo v2: capped at ×5 (never more than 5 bugs on screen), each step lands harder, ×5 is a finale
   const WIPX = document.documentElement.classList.contains('is-wip');
@@ -821,7 +845,8 @@
           debris.push({ x: b.x, y: b.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, ttl: 0.45 + Math.random() * 0.25, rgb });
         }
         debris.push({ label: b.crit ? `CRITICAL BUG · ${fixed}` : `BUG_${String(++bugId).padStart(3, '0')} · ${fixed}`, x: b.x, y: b.y, vx: 0, vy: 0, t: 0, ttl: 1.1, rgb: b.crit ? '255,209,102' : '61,220,151' });
-        addKill(b.c, b.crit ? 3 : 1, max ? 5 : combo); if (BUILD) BUILD.fixed++;
+        if (WIPX) flyKill(b, b.crit ? 3 : 1, max ? 5 : combo, i); else addKill(b.c, b.crit ? 3 : 1, max ? 5 : combo);
+        if (BUILD) BUILD.fixed++;
         setTimeout(() => pop(b.x / w, lv), i * 70);
         if (max) { /* finale sound: above */ }
         else if (combo === 5 && !multiFrame) setTimeout(chime, 120); // a small reward for a real streak
