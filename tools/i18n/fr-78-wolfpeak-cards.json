@@ -1,0 +1,10 @@
+{
+ "gameplay effects created by Designers with my systems": "gameplay effects créés par les Designers grâce à mes systèmes",
+ "Gameplay effects, GAS-inspired": "Des Gameplay Effects inspirés du GAS",
+ "<mark class=\"hl\">Action Objects</mark>: inspired by Unreal’s native <mark class=\"hl\">GAS</mark>, but simplified so a Designer can implement an effect easily. <mark class=\"hl\">10+ effects</mark> created by Designers.": "<mark class=\"hl\">Action Objects</mark> : inspirés du <mark class=\"hl\">GAS</mark> natif d’Unreal, mais simplifiés pour qu’un Designer implémente un effet facilement. <mark class=\"hl\">10+ effets</mark> créés par les Designers.",
+ "Watchwords: <mark class=\"hl\">modularity and reuse</mark>. One base controller, 3 main trees + 5 reusable sub-trees, 30+ custom nodes: AI systems that <mark class=\"hl\">specialise</mark> for each enemy.": "Mots d’ordre : <mark class=\"hl\">modularité et réutilisation</mark>. Un controller de base, 3 arbres principaux + 5 sous-arbres réutilisables, 30+ nœuds custom : des systèmes IA qui se <mark class=\"hl\">spécialisent</mark> selon chaque ennemi.",
+ "Defensive Blueprint, taught to the whole team": "Du Blueprint défensif, enseigné à toute l’équipe",
+ "created by Designers with my systems": "créés par les Designers grâce à mes systèmes",
+ "<span class=\"tdd-key__tag\">Key point</span>Item effects needed a programmer every time. I built <mark class=\"hl\">Action Objects</mark>: a minimal C++ base, effects built in Blueprint, and a Details panel that shows <mark class=\"hl\">only the settings of the chosen effect</mark>. <mark class=\"hl\">10+ effects</mark> created by Designers so far, without touching the C++.": "<span class=\"tdd-key__tag\">L’essentiel</span>Chaque effet d’objet demandait un programmeur. J’ai créé les <mark class=\"hl\">Action Objects</mark> : une base C++ minimale, des effets créés en Blueprint, et un panneau Details qui n’affiche <mark class=\"hl\">que les réglages de l’effet choisi</mark>. <mark class=\"hl\">10+ effets</mark> créés par les Designers à ce jour, sans toucher au C++.",
+ "<span>10</span>+ effects": "<span>10</span>+ effets"
+}

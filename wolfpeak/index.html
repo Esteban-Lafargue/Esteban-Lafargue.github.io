@@ -67,7 +67,7 @@
     <dl class="proof wp-proof reveal" aria-label="Key results">
       <div><dt><span>4</span></dt><dd>core systems rebuilt and documented</dd></div>
       <div><dt><span class="wp-proof__txt">&lt; 1 min</span></dt><dd>to create a new item, no programmer</dd></div>
-      <div><dt><span>8</span></dt><dd>item effects made in Blueprint, no C++</dd></div>
+      <div><dt><span>10+</span></dt><dd>gameplay effects created by Designers with my systems</dd></div>
       <div><dt><span>4</span></dt><dd>enemy AIs on shared, modular trees</dd></div>
       <div><dt><span>30+</span></dt><dd>custom Behavior Tree and EQS nodes</dd></div>
       <div><dt><span>5</span></dt><dd>AI debug tools Designers used daily</dd></div>
@@ -111,14 +111,14 @@
       </a>
       <a class="node tdd-keycard reveal" href="#action-objects" style="--c:var(--pc)">
         <span class="tdd-keycard__n">03</span>
-        <b>Item effects without code</b>
-        <span><mark class="hl">Action Objects</mark>: a minimal C++ base, effects built in Blueprint. <mark class="hl">8 effects</mark> so far, no C++ touched.</span>
+        <b>Gameplay effects, GAS-inspired</b>
+        <span><mark class="hl">Action Objects</mark>: inspired by Unreal’s native <mark class="hl">GAS</mark>, but simplified so a Designer can implement an effect easily. <mark class="hl">10+ effects</mark> created by Designers.</span>
         <span class="tdd-keycard__go">Action Objects ▷</span>
       </a>
       <a class="node tdd-keycard reveal" href="#ai" style="--c:var(--pc)">
         <span class="tdd-keycard__n">04</span>
         <b>4 enemy AIs, built on shared parts</b>
-        <span>One base controller, <mark class="hl">3 main trees + 5 reusable sub-trees</mark>, 30+ custom nodes. Written once, used by several enemies.</span>
+        <span>Watchwords: <mark class="hl">modularity and reuse</mark>. One base controller, 3 main trees + 5 reusable sub-trees, 30+ custom nodes: AI systems that <mark class="hl">specialise</mark> for each enemy.</span>
         <span class="tdd-keycard__go">Enemy AI ▷</span>
       </a>
       <a class="node tdd-keycard reveal" href="#debug" style="--c:var(--pc)">
@@ -129,7 +129,7 @@
       </a>
       <a class="node tdd-keycard reveal" href="#methods" style="--c:var(--pc)">
         <span class="tdd-keycard__n">06</span>
-        <b>Tools the team actually uses</b>
+        <b>Defensive Blueprint, taught to the whole team</b>
         <span>Written rules for <mark class="hl">defensive Blueprint</mark>, plus docs, videos and live sessions to <mark class="hl">train the whole team</mark>.</span>
         <span class="tdd-keycard__go">Methods &amp; team ▷</span>
       </a>
@@ -199,7 +199,7 @@
   <!-- 02 Action Objects -->
   <section id="action-objects" class="tdd-sec" aria-labelledby="ao-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="ao-title">02 · Action Objects</span><span class="stitle__rule"></span></h2>
-    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Item effects needed a programmer every time. I built <mark class="hl">Action Objects</mark>: a minimal C++ base, effects built in Blueprint, and a Details panel that shows <mark class="hl">only the settings of the chosen effect</mark>. <mark class="hl">8 effects</mark> created so far without touching the C++.</p>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Item effects needed a programmer every time. I built <mark class="hl">Action Objects</mark>: a minimal C++ base, effects built in Blueprint, and a Details panel that shows <mark class="hl">only the settings of the chosen effect</mark>. <mark class="hl">10+ effects</mark> created by Designers so far, without touching the C++.</p>
 
     <div class="wp-ao reveal">
       <figure class="details" aria-label="Illustration of the Details panel: an item with two effects, each showing only its own variables" data-wp-effect>
