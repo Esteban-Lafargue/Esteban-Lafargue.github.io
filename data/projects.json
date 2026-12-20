@@ -271,7 +271,7 @@
           "C++"
         ],
         "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers.",
-        "metric": "Gameplay Programmer, puis Technical Designer · équipe de 7",
+        "metric": "Gameplay Programmer, puis Technical Designer · équipe de 9",
         "kind": "Studio · NDA",
         "proves": [
           "Outils pour Designers",
@@ -281,7 +281,7 @@
         ]
       },
       "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built combat AI with improved stealth in C++, and data-oriented tools for Designers.",
-      "metric": "Gameplay Programmer, then Technical Designer · team of 7",
+      "metric": "Gameplay Programmer, then Technical Designer · team of 9",
       "kind": "Studio · NDA",
       "spotlight": 2,
       "proves": [
