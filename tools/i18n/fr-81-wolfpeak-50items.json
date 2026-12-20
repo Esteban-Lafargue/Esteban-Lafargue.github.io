@@ -1,0 +1,7 @@
+{
+ "Duplicate a <mark class=\"hl\">Data Asset</mark>, fill it in, place it. A new item is a data entry, <mark class=\"hl\">not new code</mark>: <mark class=\"hl\">50+ items</mark> made this way.": "Dupliquer un <mark class=\"hl\">Data Asset</mark>, le remplir, le placer. Un nouvel item est une entrée de données, <mark class=\"hl\">pas du nouveau code</mark> : <mark class=\"hl\">50+ items</mark> créés ainsi.",
+ "Decoupled: each item has its own Data Asset, read by each system only when the item’s tags ask for it.": "Découplé : chaque item a son propre Data Asset, lu par chaque système seulement quand les tags de l’item le demandent.",
+ "items, each added in under a minute, no programmer": "items, chacun ajouté en moins d’une minute, sans programmeur",
+ "each added in under a minute, without a programmer": "chacun ajouté en moins d’une minute, sans programmeur",
+ "<span>50</span>+ items": "<span>50</span>+ items"
+}

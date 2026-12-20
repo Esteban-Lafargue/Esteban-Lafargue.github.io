@@ -23,9 +23,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=158">
-  <link rel="stylesheet" href="../css/case.css?v=158">
-  <link rel="stylesheet" href="../css/da.css?v=158">
+  <link rel="stylesheet" href="../css/style.css?v=159">
+  <link rel="stylesheet" href="../css/case.css?v=159">
+  <link rel="stylesheet" href="../css/da.css?v=159">
   <link rel="stylesheet" href="../css/wolfpeak.css?v=1">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
@@ -66,8 +66,8 @@
 
     <dl class="proof wp-proof reveal" aria-label="Key results">
       <div><dt><span>4</span></dt><dd>core systems rebuilt and documented</dd></div>
-      <div><dt><span class="wp-proof__txt">&lt; 1 min</span></dt><dd>to create a new item, no programmer</dd></div>
-      <div><dt><span>10+</span></dt><dd>gameplay effects created by Designers with my systems</dd></div>
+      <div><dt><span>50+</span></dt><dd>items, each added in under a minute, no programmer</dd></div>
+      <div><dt><span>10+</span></dt><dd>Gameplay Effects created by Designers with my systems</dd></div>
       <div><dt><span>4</span></dt><dd>enemy AIs on shared, modular trees</dd></div>
       <div><dt><span>30+</span></dt><dd>custom Behavior Tree and EQS nodes</dd></div>
       <div><dt><span>5</span></dt><dd>AI debug tools Designers used daily</dd></div>
@@ -106,13 +106,13 @@
       <a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
         <span class="tdd-keycard__n">02</span>
         <b>A new item in under a minute</b>
-        <span>Duplicate a <mark class="hl">Data Asset</mark>, fill it in, place it. A new item is a data entry, <mark class="hl">not new code</mark>.</span>
+        <span>Duplicate a <mark class="hl">Data Asset</mark>, fill it in, place it. A new item is a data entry, <mark class="hl">not new code</mark>: <mark class="hl">50+ items</mark> made this way.</span>
         <span class="tdd-keycard__go">Refactor ▷</span>
       </a>
       <a class="node tdd-keycard reveal" href="#action-objects" style="--c:var(--pc)">
         <span class="tdd-keycard__n">03</span>
-        <b>Gameplay effects, GAS-inspired</b>
-        <span><mark class="hl">Action Objects</mark>: inspired by Unreal’s native <mark class="hl">GAS</mark>, but simplified so a Designer can implement an effect easily. <mark class="hl">10+ effects</mark> created by Designers.</span>
+        <b>Gameplay Effects, GAS-inspired</b>
+        <span><mark class="hl">Action Objects</mark>: inspired by Unreal’s native <mark class="hl">GAS</mark>, but simplified so a Designer can implement an effect easily. <mark class="hl">10+ Gameplay Effects</mark> created by Designers.</span>
         <span class="tdd-keycard__go">Action Objects ▷</span>
       </a>
       <a class="node tdd-keycard reveal" href="#ai" style="--c:var(--pc)">
@@ -139,7 +139,7 @@
   <!-- 01 Refactor -->
   <section id="refactor" class="tdd-sec" aria-labelledby="refactor-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="refactor-title">01 · Inventory, crafting, interaction &amp; equipment</span><span class="stitle__rule"></span></h2>
-    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Four systems built early, <mark class="hl">without architecture or docs</mark>: any change broke the others, so the team had stopped touching them. I kept the game running, marked the old code <mark class="hl">DEPRECATED</mark>, and rebuilt all four around <mark class="hl">one item Data Asset</mark>, with Designers in mind first: <mark class="hl">functionality and simplicity</mark>.</p>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Four systems built early, <mark class="hl">without architecture or docs</mark>: any change broke the others, so the team had stopped touching them. I kept the game running, marked the old code <mark class="hl">DEPRECATED</mark>, and rebuilt all four around <mark class="hl">one Data Asset per item</mark> (<mark class="hl">50+ items</mark> in the game today), with Designers in mind first: <mark class="hl">functionality and simplicity</mark>.</p>
 
     <div class="wp-ba reveal">
       <figure class="wp-ba__side wp-ba__side--before" aria-label="Before: four tightly coupled systems, every change breaks the others">
@@ -163,9 +163,9 @@
         <figcaption>Tightly coupled: a change in one system created bugs everywhere else.</figcaption>
       </figure>
       <span class="wp-ba__mid" aria-hidden="true">▷</span>
-      <figure class="wp-ba__side wp-ba__side--after" aria-label="After: the four systems all read the same item Data Asset, only when the item's tags ask for it">
+      <figure class="wp-ba__side wp-ba__side--after" aria-label="After: the four systems read each item's own Data Asset, only when the item's tags ask for it">
         <span class="wp-ba__t">After</span>
-        <svg viewBox="0 0 320 200" role="img" aria-label="One item Data Asset in the centre, read by the four systems">
+        <svg viewBox="0 0 320 200" role="img" aria-label="An item's Data Asset in the centre, read by the four systems">
           <g stroke="#3ddc97" stroke-width="1.6" fill="none">
             <path d="M110 82 L80 66"/><path d="M210 82 L240 66"/><path d="M110 118 L80 134"/><path d="M210 118 L240 134"/>
           </g>
@@ -174,10 +174,10 @@
             <rect x="190" y="34" width="100" height="32" rx="7" fill="#1a1f2b" stroke="#3ddc9788"/><text x="240" y="54">Crafting</text>
             <rect x="30" y="134" width="100" height="32" rx="7" fill="#1a1f2b" stroke="#3ddc9788"/><text x="80" y="154">Interaction</text>
             <rect x="190" y="134" width="100" height="32" rx="7" fill="#1a1f2b" stroke="#3ddc9788"/><text x="240" y="154">Equipment</text>
-            <rect x="92" y="80" width="136" height="40" rx="8" fill="#10261d" stroke="#3ddc97"/><text x="160" y="97" font-weight="600">Item Data Asset</text><text x="160" y="112" font-size="10" fill="#9fb3c8">+ Gameplay Tags</text>
+            <rect x="92" y="80" width="136" height="40" rx="8" fill="#10261d" stroke="#3ddc97"/><text x="160" y="97" font-weight="600">Item Data Asset</text><text x="160" y="112" font-size="10" fill="#9fb3c8">1 per item + Tags</text>
           </g>
         </svg>
-        <figcaption>Decoupled: one shared item data, read by each system only when the item’s tags ask for it.</figcaption>
+        <figcaption>Decoupled: each item has its own Data Asset, read by each system only when the item’s tags ask for it.</figcaption>
       </figure>
     </div>
 
@@ -663,8 +663,8 @@ UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom<
   </footer>
 </main>
 
-<script src="../js/main.js?v=158" defer></script>
-<script src="../js/tdd.js?v=158" defer></script>
+<script src="../js/main.js?v=159" defer></script>
+<script src="../js/tdd.js?v=159" defer></script>
 <script src="../js/wolfpeak.js?v=1" defer></script>
 </body>
 </html>

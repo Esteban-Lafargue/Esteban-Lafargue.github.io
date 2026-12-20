@@ -643,6 +643,7 @@
 .wp-proof > div { padding: 18px 22px; border-left: 1px solid var(--line-soft); border-top: 1px solid var(--line-soft); }
 .wp-proof > div:nth-child(3n + 1) { border-left: 0; }
 .wp-proof > div:nth-child(-n + 3) { border-top: 0; }
+.wp-proof > div:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .wp-proof dt { font-size: clamp(26px, 3vw, 36px); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
 .wp-proof dt span { color: var(--pc); display: inline-block; }
 .wp-proof dd { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
@@ -735,6 +736,8 @@
 }
 @media (max-width: 640px) {
   .wp-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-proof > div:last-child:nth-child(3n + 1) { grid-column: auto; }
+  .wp-proof > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .wp-proof > div { padding: 14px 16px; border-left: 1px solid var(--line-soft) !important; border-top: 1px solid var(--line-soft) !important; }
   .wp-proof > div:nth-child(odd) { border-left: 0 !important; }
   .wp-proof > div:nth-child(-n + 2) { border-top: 0 !important; }
