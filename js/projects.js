@@ -19,6 +19,16 @@
     wip: 'En cours'
   };
   const L = (p, k) => (FRL && p.fr && p.fr[k] != null ? p.fr[k] : p[k]);
+  // Ongoing projects ("since": "YYYY-MM"): period + time spent so far, never out of date
+  const DUR = (since) => {
+    const [y, m] = since.split('-').map(Number), now = new Date();
+    const months = Math.max(1, now.getFullYear() * 12 + now.getMonth() + 1 - (y * 12 + m) + 1);
+    const yrs = Math.floor(months / 12), mos = months % 12;
+    const Y = yrs ? (FRL ? `${yrs} an${yrs > 1 ? 's' : ''}` : `${yrs} year${yrs > 1 ? 's' : ''}`) : '';
+    const M = mos ? (FRL ? `${mos} mois` : `${mos} month${mos > 1 ? 's' : ''}`) : '';
+    return [Y, M].filter(Boolean).join(' ');
+  };
+  const PER = (p) => L(p, 'period') + (p.since ? ' · ' + DUR(p.since) : '');
   const CL = (c) => (FRL && c.label_fr ? c.label_fr : c.label);
   const CTA = {
     'case-study': 'Read the breakdown ▷',
@@ -52,7 +62,7 @@
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${p.status === 'nda' ? (FRL ? 'NDA · sans visuels' : 'NDA · no visuals') : esc(CL(cat))}</span>`;
     return `<${tag} class="node card${DS ? ' card--asset' : ''} reveal${linked ? '' : ' card--soon'}" style="--c:var(${p.color || cat.color})"${href}${ext}>
-      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'period'))}</span></div>
+      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(PER(p))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
         <div class="card__cat"><span class="chip" style="--c:var(${cat.color})">${esc(CL(cat))}</span>${known(L(p, 'team')) ? `<span class="card__team">${esc(L(p, 'team'))}</span>` : ''}</div>
@@ -73,7 +83,7 @@
       ? `<img src="${esc(abs(p.thumb, base))}" alt="" loading="lazy">${p.hover ? `<video muted loop playsinline preload="none" src="${esc(abs(p.hover, base))}"></video>` : ''}`
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
     return `<${tag} class="node card${DS ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
+      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(PER(p))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
         <p class="bento__hook">${esc(L(p, 'hook') || L(p, 'pitch'))}</p>
@@ -94,7 +104,7 @@
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
     const proves = L(p, 'proves') || [];
     return `<${tag} class="node card${DS ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
-      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(L(p, 'period'))}</span></div>
+      <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(PER(p))}</span></div>
       <div class="card__media">${media}</div>${asset(p, cat)}
       <div class="card__body">
         ${proves.length ? `<div class="proves"><span class="proves__label">${T.proves}</span>${proves.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}

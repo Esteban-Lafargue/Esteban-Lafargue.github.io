@@ -2125,11 +2125,11 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { prev = performance.now(); requestAnimationFrame(frame); } });
 })();
 
-/* 25. Career durations: ongoing roles (data-since="YYYY-MM") show the time spent so far, never out of date */
+/* 25. Durations: anything ongoing (data-since="YYYY-MM") shows the time spent so far, never out of date */
 (() => {
   const fr = document.documentElement.lang === 'fr';
   const now = new Date();
-  document.querySelectorAll('.career__dur[data-since]').forEach((el) => {
+  document.querySelectorAll('[data-since]').forEach((el) => {
     const [y, m] = el.dataset.since.split('-').map(Number);
     const months = Math.max(1, (now.getFullYear() * 12 + now.getMonth() + 1) - (y * 12 + m) + 1);
     const yrs = Math.floor(months / 12), mos = months % 12;
