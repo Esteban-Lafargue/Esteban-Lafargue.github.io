@@ -11,7 +11,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 ## Règles de contenu (non négociables)
 - **Aucun chiffre ni fait inventé.** Seulement ce qu'Esteban a confirmé. Dans le doute, demander.
 - **WolfPeak Studio est sous NDA :** nom du studio citable, jeu « multijoueur non annoncé ». Illustrations génériques, clairement signalées comme telles.
-- Vocabulaire : « refactorisation / refactorisé », jamais « refonte / refondu ». Gameplay Tags = liste UE5, pas « data-driven ».
+- Vocabulaire : « refactorisation / refactorisé », jamais « refonte / refondu ». Jamais « case study / étude de cas » : « breakdown » (FR aussi), « Next project / Projet suivant », sans numéro (20 déc. 2026). Ordre des projets par importance : Abyss, WolfPeak, Flying AI, Kläppen. Gameplay Tags = liste UE5, pas « data-driven ».
 - Chaîne YouTube : https://youtube.com/@estebanlafargue
 - Chiffres validés pour l'accueil : **50+ items** créés par les Designers via son système de Data Assets, en < 1 min chacun (20 déc. 2026) · **10+ Gameplay Effects** créés par les Designers grâce à ses systèmes · **5 outils de debug** IA · **80+ étudiants** formés au total, pas « par semaine » (Game Design, 3D et Direction Artistique, déc. 2026). Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
 - Ton : phrases courtes, concrètes ; un recruteur lit en 30 s.
