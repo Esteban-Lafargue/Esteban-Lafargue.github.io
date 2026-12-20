@@ -1,5 +1,5 @@
 {
-  "_readme": "Project list, read by js/projects.js. One entry per project, sorted by date automatically (newest first). 'featured': a number puts the project on the home page, in that order. Edit freely, like a Data Table: no code needed. Each project has a 'fr' block for the French site (same fields; missing ones fall back to English). 'spotlight': a number puts the project in the big 'Case studies' block of the projects page, in that order, with its 'proves' skills; the others go to the compact 'More work' list. 'skills': ids from the 'skills' list, used by the filters of the projects page (a project with none only shows under 'All'). 'color': optional, the project's own colour token (same as its page), used for its card instead of the category colour.",
+  "_readme": "Project list, read by js/projects.js. One entry per project, sorted by date automatically (newest first). 'featured': a number puts the project on the home page, in that order. Edit freely, like a Data Table: no code needed. Each project has a 'fr' block for the French site (same fields; missing ones fall back to English). 'spotlight': a number puts the project in the big 'Breakdowns' block of the projects page, in that order, with its 'proves' skills; the others go to the compact 'More work' list. 'skills': ids from the 'skills' list, used by the filters of the projects page (a project with none only shows under 'All'). 'color': optional, the project's own colour token (same as its page), used for its card instead of the category colour.",
   "categories": {
     "professional": {
       "label": "Professional",
@@ -89,7 +89,7 @@
       "url": "klappen/",
       "thumb": "assets/img/klappen/card-key-art.jpg",
       "hover": "assets/video/klappen/card-hover.mp4",
-      "featured": 1,
+      "featured": 4,
       "fr": {
         "period": "2025 · ~8 mois",
         "team": "Équipe de 3",
@@ -114,7 +114,7 @@
       "hook": "A building system that snaps where players expect, on terrain that stays light with HISM.",
       "metric": "Team of 3 · 8 months · Bachelor’s in Game Design",
       "kind": "Graduation project",
-      "spotlight": 2,
+      "spotlight": 4,
       "proves": [
         "Building system",
         "PCG",
@@ -145,7 +145,7 @@
       "status": "case-study",
       "url": "flying-ai/",
       "thumb": "assets/img/flying-ai/thumb.jpg",
-      "featured": 2,
+      "featured": 3,
       "hover": "assets/video/flying-ai/card-hover.mp4",
       "fr": {
         "period": "2026 · < 1 mois",
@@ -257,7 +257,7 @@
       ],
       "status": "case-study",
       "url": "wolfpeak/",
-      "featured": 3,
+      "featured": 2,
       "thumb": "assets/img/wolfpeak/wolfpeak-card.jpg",
       "fr": {
         "period": "juil. 2025 – auj.",
@@ -283,7 +283,7 @@
       "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built combat AI with improved stealth in C++, and data-oriented tools for Designers.",
       "metric": "Gameplay Programmer, then Technical Designer · team of 7",
       "kind": "Studio · NDA",
-      "spotlight": 4,
+      "spotlight": 2,
       "proves": [
         "Designer tools",
         "Refactoring",
@@ -394,7 +394,7 @@
         "Tools"
       ],
       "status": "devlog",
-      "featured": 4,
+      "featured": 1,
       "url": "abyss/",
       "thumb": "assets/img/abyss/thumb.jpg",
       "fr": {

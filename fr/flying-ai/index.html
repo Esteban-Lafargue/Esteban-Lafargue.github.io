@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Flying AI — Étude de cas · Esteban Lafargue</title>
+<title>Flying AI — Breakdown · Esteban Lafargue</title>
 <meta content="Flying AI : un ennemi volant en 3D, 100 % Blueprint, qui esquive les obstacles en temps réel grâce à l’EQS, conçu comme une IA de départ modulaire et comme le tutoriel de ma certification Unreal Authorized Instructor." name="description"/>
 <link href="https://estebanlafargue.com/fr/flying-ai/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Esteban Lafargue" property="og:site_name"/>
 <meta content="fr_FR" property="og:locale"/>
 <meta content="https://estebanlafargue.com/fr/flying-ai/" property="og:url"/>
-<meta content="Flying AI — Étude de cas · Esteban Lafargue" property="og:title"/>
+<meta content="Flying AI — Breakdown · Esteban Lafargue" property="og:title"/>
 <meta content="Flying AI : un ennemi volant en 3D, 100 % Blueprint, qui esquive les obstacles en temps réel grâce à l’EQS, conçu comme une IA de départ modulaire et comme le tutoriel de ma certification Unreal Authorized Instructor." property="og:description"/>
 <meta content="https://estebanlafargue.com/assets/img/share/flying-ai.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
@@ -24,9 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=160" rel="stylesheet"/>
-<link href="../../css/case.css?v=160" rel="stylesheet"/>
-<link href="../../css/da.css?v=160" rel="stylesheet"/>
+<link href="../../css/style.css?v=161" rel="stylesheet"/>
+<link href="../../css/case.css?v=161" rel="stylesheet"/>
+<link href="../../css/da.css?v=161" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 <!-- Gameplay loop as a darkened background (powers on like a screen, dims on scroll) -->
 <div aria-hidden="true" class="hero-media"><video data-poster="../../assets/img/flying-ai/loop-weave.jpg" data-src="../../assets/video/flying-ai/loop-weave.mp4" loop="" muted="" playsinline="" preload="none"></video></div>
 <a class="back" href="../projects/">◂ Tous les projets</a>
-<div class="eyebrow" data-stop="" style="margin-top:18px;--c:var(--ac)"><span aria-hidden="true" class="exec"></span>Étude de cas 03 · R&amp;D · Tutoriel</div>
+<div class="eyebrow" data-stop="" style="margin-top:18px;--c:var(--ac)"><span aria-hidden="true" class="exec"></span>R&amp;D · Tutoriel</div>
 <h1>Flying AI<span class="dot">.</span></h1>
 <p class="case-hero__pitch">Un ennemi volant en 3D, 100 % Blueprint, qui esquive les obstacles en temps réel au lieu d’avancer par à-coups. Conçu comme une IA de départ modulaire que chacun peut réutiliser, et comme le tutoriel de ma certification Unreal Authorized Instructor.</p>
 <div aria-label="Compétences" class="card__tags skills-row"><span class="chip">EQS</span><span class="chip">Floating Pawn Movement</span><span class="chip">Blueprint Interfaces</span><span class="chip">Enseignement</span></div>
@@ -76,7 +76,7 @@
 <div><dt><span>3</span></dt><dd>groupes de réglages pour les Designers : vol, inclinaison, évitement</dd></div>
 </dl>
 </section>
-<nav aria-label="Étude de cas" class="tdd-nav" data-tdd-nav="">
+<nav aria-label="Breakdown" class="tdd-nav" data-tdd-nav="">
 <div class="tdd-nav__inner">
 <a href="#results"><span>00</span>En 30 secondes</a>
 <a href="#why"><span>01</span>Pourquoi</a>
@@ -276,7 +276,7 @@
 </article>
 </div>
 </section>
-<!-- ===== Project details: one standard panel at the end of every case study (WIP: hidden for visitors) ===== -->
+<!-- ===== Project details: one standard panel at the end of every breakdown (WIP: hidden for visitors) ===== -->
 <section aria-labelledby="pd-title" id="details" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="pd-title">Fiche projet</span><span class="stitle__rule"></span></h2>
 <div class="node pd reveal" style="--c:var(--pc)">
@@ -300,10 +300,10 @@
 </div>
 </section>
 <section aria-labelledby="next-title" class="next-proj-wrap" style="margin-top:96px">
-<h2 class="stitle" style="--c:var(--c-projects)"><span class="stitle__tag" id="next-title">Étude de cas suivante</span><span class="stitle__rule"></span></h2>
-<a class="node next-proj reveal" href="../abyss/" style="--c:var(--c-projects)">
-<span class="next-proj__media"><img alt="" loading="lazy" src="../../assets/img/abyss/thumb.jpg"/></span>
-<span class="next-proj__body"><span class="eyebrow"><span aria-hidden="true" class="exec"></span>Devlog · En production</span><span class="next-proj__title">Project Abyss</span><span class="next-proj__pitch">Une démo technique sous-marine où l’on comprend les créatures, dans la continuité de cette IA volante.</span><span class="card__cta">Lire ▷</span></span>
+<h2 class="stitle" style="--c:var(--c-projects)"><span class="stitle__tag" id="next-title">Projet suivant</span><span class="stitle__rule"></span></h2>
+<a class="node next-proj reveal" href="../klappen/" style="--c:var(--c-projects)">
+<span class="next-proj__media"><img alt="" loading="lazy" src="../../assets/img/klappen/card-key-art.jpg"/></span>
+<span class="next-proj__body"><span class="eyebrow"><span aria-hidden="true" class="exec"></span>Projet de fin d’études</span><span class="next-proj__title">Kläppen</span><span class="next-proj__pitch">Un jeu de construction cozy : système de construction avec snapping, ressources PCG par biome, optimisation HISM.</span><span class="card__cta">Lire ▷</span></span>
 </a>
 <p style="margin:20px 0 0"><a class="btn btn--ghost" href="../projects/">Voir tous les projets ▷</a></p>
 </section>
@@ -334,7 +334,7 @@
 <button aria-label="Fermer" data-lb="close" type="button">✕</button>
 </div>
 </dialog>
-<script defer="" src="../../js/main.js?v=160"></script>
-<script defer="" src="../../js/tdd.js?v=160"></script>
+<script defer="" src="../../js/main.js?v=161"></script>
+<script defer="" src="../../js/tdd.js?v=161"></script>
 </body>
 </html>

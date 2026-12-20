@@ -8,27 +8,27 @@
 
   const FRL = document.documentElement.lang === 'fr';
   const CTA_FR = {
-    'case-study': 'Lire l’étude de cas ▷',
+    'case-study': 'Lire le breakdown ▷',
     video: 'Voir la vidéo ↗',
     external: 'Jouer sur itch.io ↗',
     nda: 'Sous NDA · voir Expériences ▷',
     devlog: 'Lire le devlog ▷',
     steam: 'Voir sur Steam ↗',
     info: 'Projet de stage',
-    soon: 'Étude de cas bientôt',
+    soon: 'Breakdown bientôt',
     wip: 'En cours'
   };
   const L = (p, k) => (FRL && p.fr && p.fr[k] != null ? p.fr[k] : p[k]);
   const CL = (c) => (FRL && c.label_fr ? c.label_fr : c.label);
   const CTA = {
-    'case-study': 'Read case study ▷',
+    'case-study': 'Read the breakdown ▷',
     video: 'Watch the video ↗',
     external: 'Play on itch.io ↗',
     nda: 'Under NDA · see Experience ▷',
     devlog: 'Read the devlog ▷',
     steam: 'View on Steam ↗',
     info: 'Internship project',
-    soon: 'Case study coming soon',
+    soon: 'Breakdown coming soon',
     wip: 'In progress'
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -163,8 +163,8 @@
     const spot = list.filter((p) => p.spotlight).sort((a, b) => a.spotlight - b.spotlight);
     const rest = list.filter((p) => !p.spotlight);
     const T = FRL
-      ? { spot: 'Études de cas', more: 'Autres projets', proves: 'Prouve' }
-      : { spot: 'Case studies', more: 'More work', proves: 'Proves' };
+      ? { spot: 'Breakdowns', more: 'Autres projets', proves: 'Prouve' }
+      : { spot: 'Breakdowns', more: 'More work', proves: 'Proves' };
     const skills = data.skills || {};
     const sCount = (k) => list.filter((p) => (p.skills || []).includes(k)).length;
     const sKeys = Object.keys(skills).filter(sCount);
