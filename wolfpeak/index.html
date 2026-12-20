@@ -206,8 +206,9 @@
     </figure>
 
     <details class="tdd-more">
-      <summary>How it works: tags, Data Table, ownership, multiplayer</summary>
+      <summary>How it works: shared data, tags, Data Table, ownership, multiplayer</summary>
       <div class="tdd-more__body">
+        <p><b>One shared item data.</b> Every copy of an item points to the same <mark class="hl">Data Asset</mark> (the <mark class="hl">Flyweight</mark> pattern), and each system reads it only when the item’s tags ask for it: features are added <mark class="hl">by composition</mark>, not by inheritance.</p>
         <p><b>Interaction driven by data.</b> Each item carries <mark class="hl">Gameplay Tags</mark> describing what can be done with it. When a player interacts, the tag tells the system which interaction to run, and a <mark class="hl">Data Table</mark> provides the text to display for that type.</p>
         <p><b>Clean ownership, ready for several players.</b> Every system knows who created what and who owns it, through proper references rather than shortcuts like <code>Get Player Character</code> with index 0 or unsafe casts. <span data-wip hidden>Today it runs in local split-screen, with one widget per player and the right Owning Player; networking</span><span data-wip-alt>Networking</span> was handled by my mentor, and I worked closely with him, producing test builds to catch programming and multiplayer issues early.</p>
         <p><b>Easy to extend.</b> New requests became simple to add, such as item-specific interactions in the inventory: hold to consume for some items, a single click for others.</p>

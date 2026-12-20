@@ -1,0 +1,4 @@
+{
+  "How it works: shared data, tags, Data Table, ownership, multiplayer": "Comment ça marche : données partagées, tags, Data Table, propriété, multijoueur",
+  "<b>One shared item data.</b> Every copy of an item points to the same <mark class=\"hl\">Data Asset</mark> (the <mark class=\"hl\">Flyweight</mark> pattern), and each system reads it only when the item’s tags ask for it: features are added <mark class=\"hl\">by composition</mark>, not by inheritance.": "<b>Une seule donnée d’item partagée.</b> Chaque exemplaire d’un item pointe vers le même <mark class=\"hl\">Data Asset</mark> (pattern <mark class=\"hl\">Flyweight</mark>), et chaque système ne le lit que si les tags de l’item le demandent : les fonctionnalités s’ajoutent <mark class=\"hl\">par composition</mark>, pas par héritage."
+}

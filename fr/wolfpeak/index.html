@@ -195,8 +195,9 @@
 <p class="wp-recipe__also">Un nouveau texte d’interaction prend <b>environ une minute</b> : ajouter une ligne pour le tag dans la Data Table des interactions, ou créer un nouveau tag si besoin.</p>
 </figure>
 <details class="tdd-more">
-<summary>Comment ça marche : tags, Data Table, propriété, multijoueur</summary>
+<summary>Comment ça marche : données partagées, tags, Data Table, propriété, multijoueur</summary>
 <div class="tdd-more__body">
+<p><b>Une seule donnée d’item partagée.</b> Chaque exemplaire d’un item pointe vers le même <mark class="hl">Data Asset</mark> (pattern <mark class="hl">Flyweight</mark>), et chaque système ne le lit que si les tags de l’item le demandent : les fonctionnalités s’ajoutent <mark class="hl">par composition</mark>, pas par héritage.</p>
 <p><b>Une interaction pilotée par les données.</b> Chaque objet porte des <mark class="hl">Gameplay Tags</mark> qui décrivent ce qu’on peut en faire. Quand un joueur interagit, le tag indique au système quelle interaction lancer, et une <mark class="hl">Data Table</mark> fournit le texte à afficher pour ce type.</p>
 <p><b>Des responsabilités claires, prêtes pour plusieurs joueurs.</b> Chaque système sait qui a créé quoi et à qui ça appartient, grâce à de vraies références plutôt qu’à des raccourcis comme <code>Get Player Character</code> à l’index 0 ou des casts hasardeux. <span data-wip="" hidden="">Aujourd’hui, le jeu tourne en écran partagé local, avec un widget par joueur et le bon Owning Player ; le réseau</span><span data-wip-alt="">Le réseau</span> était géré par mon mentor, avec qui j’ai travaillé étroitement en produisant des builds de test pour repérer tôt les erreurs de programmation et les problèmes multijoueur.</p>
 <p><b>Facile à étendre.</b> Les nouvelles demandes sont devenues simples à ajouter, comme des interactions propres à chaque objet dans l’inventaire : maintenir pour consommer certains objets, un simple clic pour d’autres.</p>
