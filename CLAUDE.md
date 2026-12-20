@@ -15,6 +15,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 - Chaîne YouTube : https://youtube.com/@estebanlafargue
 - Chiffres validés pour l'accueil : **50+ items** créés par les Designers via son système de Data Assets, en < 1 min chacun (20 déc. 2026) · **10+ Gameplay Effects** créés par les Designers grâce à ses systèmes · **5 outils de debug** IA · **80+ étudiants** formés au total, pas « par semaine » (Game Design, 3D et Direction Artistique, déc. 2026). Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
 - Ton : phrases courtes, concrètes ; un recruteur lit en 30 s.
+- Périodes (20 déc. 2026) : toujours une durée concrète à côté (« juil. 2025 – auj. · 1 an 6 mois »). En cours : `data-since="AAAA-MM"` sur un `<span>` (calcul en direct, `js/main.js` §25) ou champ `since` dans `data/projects.json`.
 
 ## Exception du 7 déc. 2026 (ponctuelle)
 Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Technical (Game) Designer. Exception au mode économie de temps, limitée à deux changements, publiés le 8 déc. : titre de l'accueil « Gameplay, AI & Technical Design — Unreal Engine 5, Blueprint & C++ » (FR : « Gameplay, IA & Technical Design… ») et deux CV téléchargeables (ramenés à un seul le 10 déc.). Le mode économie de temps reprend ensuite.
