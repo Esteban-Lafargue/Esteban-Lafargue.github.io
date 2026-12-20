@@ -1,0 +1,4 @@
+{
+ "Inventory, crafting, interaction and equipment refactored, 4 enemy AIs with Designer tools, Gameplay Effects without code and a CommonUI skill card system.": "Inventaire, craft, interaction et équipement refactorisés, 4 IA ennemies avec outils pour les Designers, Gameplay Effects sans code et système de cartes de compétences en CommonUI.",
+ "WolfPeak Studio (NDA): rebuilding the inventory, crafting, interaction and equipment systems into a scalable architecture, Action Objects for item effects, 4 enemy AIs and the debug tools Designers used daily.": "WolfPeak Studio (NDA) : refactorisation de l’inventaire, du craft, de l’interaction et de l’équipement en une architecture évolutive, Action Objects pour les effets d’items, 4 IA ennemies et outils de debug utilisés chaque jour par les Designers."
+}
