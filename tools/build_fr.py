@@ -32,6 +32,8 @@ def norm(s):
 
 def tr(key, page):
     key = norm(key)
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+\+?", key):  # 5,000+ -> 5 000+ (French thousands)
+        return key.replace(",", "\u00a0")
     if not key or not re.search(r"[A-Za-z]", key):
         return None
     if key in fr:
