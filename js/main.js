@@ -2031,6 +2031,11 @@
     if (deep) {
       ping(260, 240, 2.2, .07); ping(260, 240, 1.6, .025, .55); ping(260, 240, 1.2, .01, 1.1);
       for (let i = 0; i < 2; i++) fx.push({ k: 'sonar', x, y, t: -i * .5, life: 3 });
+      // jellyfish still drift here at mid-depth: the ring picks up the nearest one when it reaches it
+      const jvis = Math.max(0, 1 - Math.abs(depth() - .42) / .26);
+      let jt = null, jd = 300;
+      if (jvis > .15) for (const j of jellies) { const d = Math.hypot(j.x - x, j.y - y); if (d < jd) { jd = d; jt = j; } }
+      if (jt) setTimeout(() => found('jelly', jt.x, jt.y - jt.r - 30), Math.max(0, (jd - 10) / 520 * 3) * 1000);
       if (ps.state !== 'hidden' || ps.gone < 2.5) { // it is (or was just) there: the ring reaches it, a short return, then it leaves
         const dd = Math.hypot(ps.x - x, ps.y - y), when = Math.max(0, (dd - 10) / 520 * 3);
         if (dd < 540) setTimeout(() => {
@@ -2038,8 +2043,8 @@
           ps.cloud = Array.from({ length: 46 }, () => { const u = R() * 6.283, rr = Math.sqrt(R()), ox = Math.cos(u) * rr * (60 + R() * 25), oy = Math.sin(u) * rr * (22 + R() * 14); return [ps.x + ox * Math.cos(an) - oy * Math.sin(an), ps.y + ox * Math.sin(an) + oy * Math.cos(an), .25 + R() * .55]; });
           ps.reveal = 1; ping(70, 46, 2.4, .08, 0, 'sawtooth', 320); found('unknown', ps.x, ps.y - 60); setTimeout(vanish, 500);
         }, when * 1000);
-        else setTimeout(() => label(x, y - 40, T.nocontact, '160,160,180'), 1600);
-      } else setTimeout(() => label(x, y - 40, T.nocontact, '160,160,180'), 1600);
+        else if (!jt) setTimeout(() => label(x, y - 40, T.nocontact, '160,160,180'), 1600);
+      } else if (!jt) setTimeout(() => label(x, y - 40, T.nocontact, '160,160,180'), 1600);
     } else {
       ping(700, 1500, .45, .035); ping(1500, 1500, .08, .02, .4, 'triangle');
       fx.push({ k: 'scan', x, y, t: 0, life: 1.3 });
