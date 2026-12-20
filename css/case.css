@@ -468,6 +468,7 @@
 .tdd-nav { position: sticky; top: var(--tdd-top, 70px); z-index: 9; margin: 40px -12px 0; padding: 0 12px; background: #050505e6; backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
 .tdd-nav__inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
 .tdd-nav__inner::-webkit-scrollbar { display: none; }
+.tdd-nav__inner.is-more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
 .tdd-nav a { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; color: var(--text-muted); font-size: 13px; white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
 .tdd-nav a span { font: 500 12px var(--mono); color: var(--text-faint); transition: color .2s; }
 .tdd-nav a:hover { color: var(--text-strong); border-color: var(--line); }

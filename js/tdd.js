@@ -32,6 +32,10 @@
     const p = Math.min(1, Math.max(0, (scrollY - first) / Math.max(1, last - first)));
     bar.style.setProperty('--p', p.toFixed(3));
   };
+  // when the bar is wider than the screen (phones), fade its right edge while more sections are hidden there
+  const inner = bar.querySelector('.tdd-nav__inner');
+  const edge = () => { if (inner) inner.classList.toggle('is-more', inner.scrollLeft + inner.clientWidth < inner.scrollWidth - 4); };
+  if (inner) { inner.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge(); }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);

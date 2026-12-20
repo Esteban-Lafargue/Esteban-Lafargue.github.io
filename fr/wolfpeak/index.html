@@ -24,9 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=157" rel="stylesheet"/>
-<link href="../../css/case.css?v=157" rel="stylesheet"/>
-<link href="../../css/da.css?v=157" rel="stylesheet"/>
+<link href="../../css/style.css?v=158" rel="stylesheet"/>
+<link href="../../css/case.css?v=158" rel="stylesheet"/>
+<link href="../../css/da.css?v=158" rel="stylesheet"/>
 <link href="../../css/wolfpeak.css?v=1" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
@@ -77,13 +77,13 @@
 <nav aria-label="Étude de cas" class="tdd-nav" data-tdd-nav="">
 <div class="tdd-nav__inner">
 <a href="#results"><span>00</span>En 30 secondes</a>
-<a href="#refactor"><span>01</span>Refactorisation</a>
-<a href="#action-objects"><span>02</span>Action Objects</a>
-<a href="#ai"><span>03</span>IA ennemie</a>
-<a href="#debug"><span>04</span>Outils de debug</a>
+<a href="#refactor"><span>01</span>Refacto</a>
+<a href="#action-objects"><span>02</span>Effets</a>
+<a href="#ai"><span>03</span>IA</a>
+<a href="#debug"><span>04</span>Debug</a>
 <a href="#progression"><span>05</span>Vie &amp; XP</a>
-<a href="#skill-cards"><span>06</span>Cartes de compétences</a>
-<a href="#methods"><span>07</span>Méthodes &amp; équipe</a>
+<a href="#skill-cards"><span>06</span>Cartes</a>
+<a href="#methods"><span>07</span>Méthodes</a>
 </div>
 <span aria-hidden="true" class="tdd-nav__bar"></span>
 </nav>
@@ -123,16 +123,16 @@
 </a>
 <a class="node tdd-keycard reveal" href="#methods" style="--c:var(--pc)">
 <span class="tdd-keycard__n">06</span>
-<b>Du Blueprint défensif, enseigné à toute l’équipe</b>
-<span>Des règles écrites de <mark class="hl">Blueprint défensif</mark>, plus docs, vidéos et sessions en direct pour <mark class="hl">former toute l’équipe</mark>.</span>
-<span class="tdd-keycard__go">Méthodes &amp; équipe ▷</span>
+<b>Transmission de connaissances</b>
+<span>Docs, vidéos et sessions en direct pour <mark class="hl">transmettre mes connaissances</mark> et montrer comment fonctionnent les systèmes du jeu. Et des règles écrites de <mark class="hl">Blueprint défensif</mark> que je m’impose.</span>
+<span class="tdd-keycard__go">Méthodes ▷</span>
 </a>
 </div>
 </section>
 <!-- 01 Refactor -->
 <section aria-labelledby="refactor-title" class="tdd-sec" id="refactor">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="refactor-title">01 · Inventaire, craft, interaction &amp; équipement</span><span class="stitle__rule"></span></h2>
-<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Quatre systèmes construits tôt, <mark class="hl">sans architecture ni documentation</mark> : toute modification cassait les autres, si bien que l’équipe n’y touchait plus. J’ai gardé le jeu fonctionnel, marqué l’ancien code <mark class="hl">DEPRECATED</mark>, puis conçu une <mark class="hl">architecture évolutive</mark> pour chaque nouveau système et objet.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Quatre systèmes construits tôt, <mark class="hl">sans architecture ni docs</mark> : chaque modification cassait les autres, donc l’équipe n’y touchait plus. J’ai gardé le jeu fonctionnel, marqué l’ancien code <mark class="hl">DEPRECATED</mark>, et reconstruit les quatre autour d’<mark class="hl">un seul Data Asset d’item</mark>, en pensant d’abord aux Designers : <mark class="hl">fonctionnalité et simplicité</mark>.</p>
 <div class="wp-ba reveal">
 <figure aria-label="Avant : quatre systèmes très couplés, chaque modification casse les autres" class="wp-ba__side wp-ba__side--before">
 <span class="wp-ba__t">Avant</span>
@@ -155,23 +155,42 @@
 <figcaption>Très couplés : une modification dans un système créait des bugs partout ailleurs.</figcaption>
 </figure>
 <span aria-hidden="true" class="wp-ba__mid">▷</span>
-<figure aria-label="Après : le Gameplay Tag de l’objet choisit l’interaction, une Data Table donne le texte affiché" class="wp-ba__side wp-ba__side--after">
+<figure aria-label="Après : les quatre systèmes lisent le même Data Asset d’item, seulement quand les tags de l’item le demandent" class="wp-ba__side wp-ba__side--after">
 <span class="wp-ba__t">Après</span>
+<svg aria-label="Un Data Asset d’item au centre, lu par les quatre systèmes" role="img" viewbox="0 0 320 200">
+<g fill="none" stroke="#3ddc97" stroke-width="1.6">
+<path d="M110 82 L80 66"></path><path d="M210 82 L240 66"></path><path d="M110 118 L80 134"></path><path d="M210 118 L240 134"></path>
+</g>
+<g fill="#e8eef7" font-family="Poppins, sans-serif" font-size="12" text-anchor="middle">
+<rect fill="#1a1f2b" height="32" rx="7" stroke="#3ddc9788" width="100" x="30" y="34"></rect><text x="80" y="54">Inventaire</text>
+<rect fill="#1a1f2b" height="32" rx="7" stroke="#3ddc9788" width="100" x="190" y="34"></rect><text x="240" y="54">Craft</text>
+<rect fill="#1a1f2b" height="32" rx="7" stroke="#3ddc9788" width="100" x="30" y="134"></rect><text x="80" y="154">Interaction</text>
+<rect fill="#1a1f2b" height="32" rx="7" stroke="#3ddc9788" width="100" x="190" y="134"></rect><text x="240" y="154">Équipement</text>
+<rect fill="#10261d" height="40" rx="8" stroke="#3ddc97" width="136" x="92" y="80"></rect><text font-weight="600" x="160" y="97">Data Asset d’item</text><text fill="#9fb3c8" font-size="10" x="160" y="112">+ Gameplay Tags</text>
+</g>
+</svg>
+<figcaption>Découplé : une seule donnée d’item partagée, lue par chaque système seulement quand les tags de l’item le demandent.</figcaption>
+</figure>
+</div>
+<details class="tdd-more">
+<summary>Zoom : le flux d’interaction</summary>
+<div class="tdd-more__body">
 <ol class="wp-pipe">
 <li><b>Objet</b><span>Data Asset + Gameplay Tags · <code>Interact.Pickup</code></span></li>
 <li><b>Système d’interaction</b><span>Lit le tag, lance l’interaction correspondante</span></li>
 <li><b>Data Table</b><span>Tag → texte affiché · <code>« Ramasser »</code></span></li>
 <li><b>UI</b><span>Affiche le bon texte à chaque joueur</span></li>
 </ol>
-<figcaption>Un seul chemin, clair. Illustration simplifiée du flux de données.</figcaption>
-</figure>
+<p class="wp-recipe__also">Illustration simplifiée du flux de données.</p>
 </div>
+</details>
+<p>J’ai programmé chaque système en pensant d’abord aux Designers : <mark class="hl">fonctionnalité et simplicité</mark>. Ajouter un item en moins d’une minute en est la <mark class="hl">conséquence</mark>.</p>
 <figure class="node tdd-fig wp-recipe reveal" style="--c:var(--pc)">
-<div class="node__head"><span aria-hidden="true" class="node__icon">⏱</span>Un nouvel objet en moins d’une minute<span class="meta">Sans programmeur</span></div>
+<div class="node__head"><span aria-hidden="true" class="node__icon">⏱</span>Résultat : un nouvel item en moins d’une minute<span class="meta">Sans programmeur</span></div>
 <ol class="wp-steps">
-<li><b>Dupliquer</b><span>le <mark class="hl">Data Asset</mark> d’un objet existant</span></li>
+<li><b>Dupliquer</b><span>le <mark class="hl">Data Asset</mark> d’un item existant</span></li>
 <li><b>Remplir</b><span>ses données</span></li>
-<li><b>Placer</b><span>l’objet dans le monde, avec ce Data Asset dans ses Details</span></li>
+<li><b>Placer</b><span>l’item dans le monde, avec ce Data Asset dans ses Details</span></li>
 </ol>
 <p class="wp-recipe__also">Un nouveau texte d’interaction prend <b>environ une minute</b> : ajouter une ligne pour le tag dans la Data Table des interactions, ou créer un nouveau tag si besoin.</p>
 </figure>
@@ -531,8 +550,8 @@ UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom<
 </section>
 <!-- 07 Methods & team -->
 <section aria-labelledby="methods-title" class="tdd-sec" id="methods">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="methods-title">07 · Méthodes &amp; équipe</span><span class="stitle__rule"></span></h2>
-<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Des règles écrites qui gardent sain un <mark class="hl">projet d’abord en Blueprint</mark>, et une équipe formée à ce que j’ai construit : <mark class="hl">un outil n’est utile que si on s’en sert</mark>.</p>
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="methods-title">07 · Méthodes &amp; transmission de connaissances</span><span class="stitle__rule"></span></h2>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Des règles écrites qui gardent sain un <mark class="hl">projet Blueprint d’abord</mark>, et des docs, vidéos et sessions en direct qui <mark class="hl">transmettent mes connaissances</mark> et montrent comment fonctionnent les systèmes du jeu.</p>
 <ul aria-label="Méthodes" class="tdd-pills">
 <li>Actor Components plug &amp; play</li><li>6 interfaces Blueprint</li><li>Event Dispatchers</li><li>Blueprint défensif, inspiré de MISRA</li><li>Chaque système conçu avant d’être construit</li><li>Streams Perforce</li>
 </ul>
@@ -604,8 +623,8 @@ UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom<
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/main.js?v=157"></script>
-<script defer="" src="../../js/tdd.js?v=157"></script>
+<script defer="" src="../../js/main.js?v=158"></script>
+<script defer="" src="../../js/tdd.js?v=158"></script>
 <script defer="" src="../../js/wolfpeak.js?v=1"></script>
 </body>
 </html>
