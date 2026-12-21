@@ -23,8 +23,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="css/style.css?v=164">
-  <link rel="stylesheet" href="css/home.css?v=164">
+  <link rel="stylesheet" href="css/style.css?v=165">
+  <link rel="stylesheet" href="css/home.css?v=165">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -95,10 +95,19 @@
       <li><a href="https://katarn34.itch.io" target="_blank" rel="noopener" style="--c:var(--c-human)"><b>9</b><span>game jams</span><i aria-hidden="true">↗</i></a></li>
       <li><a href="#path" style="--c:var(--c-xp)"><b>3</b><span>studios I’ve already worked in</span><i aria-hidden="true">→</i></a></li>
     </ul>
-    <figure class="reco reco--home reveal" data-wip hidden>
-      <blockquote><p>“His passion for Unreal Engine is contagious and lifts everyone up.”</p></blockquote>
-      <figcaption><b>Thomas Vinadelle</b><span>Senior Gameplay &amp; UI Programmer, my Unreal teacher, then my colleague</span><a href="https://www.linkedin.com/in/esteban-lafargue/details/recommendations/" target="_blank" rel="noopener">Read the recommendation <i aria-hidden="true">↗</i></a></figcaption>
-    </figure>
+    <div class="recos recos--home reveal" data-wip hidden>
+      <figure class="reco">
+        <figcaption class="reco__who">
+          <span class="reco__avatar"><img src="assets/img/recos/thomas-vinadelle.jpg" alt="" width="56" height="56" loading="lazy" decoding="async"></span>
+          <span class="reco__id"><b>Thomas Vinadelle</b><span>Senior Gameplay &amp; UI Programmer</span></span>
+          <span class="reco__tag">My programming mentor</span>
+        </figcaption>
+        <blockquote>
+          <p>“Within the team, Esteban is a real catalyst of motivation. His passion for Unreal Engine is contagious and lifts everyone up.”</p>
+        </blockquote>
+        <p class="reco__foot"><span>My Unreal teacher, then my colleague</span><a href="https://www.linkedin.com/in/esteban-lafargue/details/recommendations/" target="_blank" rel="noopener">Read the recommendation <i aria-hidden="true">↗</i></a></p>
+      </figure>
+    </div>
   </section>
 
   <!-- ===== Watch: reel + tutorial ===== -->
@@ -241,7 +250,7 @@
   </footer>
 </main>
 
-<script src="js/projects.js?v=164" defer></script>
-<script src="js/main.js?v=164" defer></script>
+<script src="js/projects.js?v=165" defer></script>
+<script src="js/main.js?v=165" defer></script>
 </body>
 </html>
