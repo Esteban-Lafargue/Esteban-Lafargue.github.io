@@ -65,9 +65,9 @@
 <div><dt><span>19</span></dt><dd>pièces constructibles, toutes dans une seule Data Table</dd></div>
 <div><dt><span>8</span></dt><dd>étapes, de l’inventaire au remboursement</dd></div>
 <div><dt><span class="wp-proof__txt">90°</span></dt><dd>pas de rotation sur un seul axe, choisis après les playtests</dd></div>
-<div><dt><span class="wp-proof__txt">Plus de chute de FPS</span></dt><dd>sur les longues sessions, même avec beaucoup de constructions : les pièces éloignées deviennent des HISM</dd></div>
+<div><dt><span class="wp-proof__txt">HISM</span></dt><dd>les pièces éloignées deviennent des instances : moins d’acteurs lourds dans la map, aucune chute de FPS pendant la conversion</dd></div>
 <div><dt><span class="wp-proof__txt">0,2 s</span></dt><dd>par lot pour retransformer les instances en acteurs, sans popping</dd></div>
-<div><dt><span>31</span></dt><dd>graphes Blueprint à ouvrir sur cette page</dd></div>
+<div><dt><span class="wp-proof__txt">2 000 unités</span></dt><dd>autour du joueur, les pièces restent des acteurs interactifs : assez près pour rester léger, assez loin pour charger à temps</dd></div>
 </dl>
 </section>
 <nav aria-label="Breakdown" class="tdd-nav" data-tdd-nav="">
@@ -108,8 +108,8 @@
 </a>
 <a class="node tdd-keycard reveal" href="#step-6" style="--c:var(--pc)">
 <span class="tdd-keycard__n">04</span>
-<b>Les grands villages restent légers</b>
-<span>Au-delà de <mark class="hl">2 000 unités</mark>, les structures deviennent des <mark class="hl">instances HISM</mark>. La chute de FPS des longues sessions a disparu.</span>
+<b>Seules les pièces proches restent des acteurs</b>
+<span>À moins de <mark class="hl">2 000 unités</mark>, les structures restent des acteurs. Au-delà, elles deviennent des <mark class="hl">instances HISM</mark>, pour ne pas remplir la map d’acteurs chargés de données.</span>
 <span class="tdd-keycard__go">HISM ▷</span>
 </a>
 <a class="node tdd-keycard reveal" href="#step-7" style="--c:var(--pc)">
@@ -334,13 +334,13 @@
 <div class="step__grid">
 <div class="step__text">
 <h3>Au loin, les structures deviennent des instances</h3>
-<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Au-delà de <mark class="hl">2 000 unités Unreal</mark>, les structures posées deviennent des <mark class="hl">instances HISM</mark>. Sur les longues sessions, la chute de FPS a complètement disparu.</p>
-<div class="why"><b>Résultat</b>Sur les longues parties, plus les joueurs posaient de structures, plus les FPS chutaient, car chacune restait chargée et active. En ne gardant en acteurs complets que les structures à portée d’interaction (<mark class="hl">2 000 unités Unreal</mark>), le problème a totalement disparu. Les HISM ont été choisis pour regrouper les pièces semblables, ce qui réduit encore le coût de chaque structure.</div>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Seules les pièces à moins de <mark class="hl">2 000 unités Unreal</mark> restent de vrais acteurs ; les autres deviennent des <mark class="hl">instances HISM</mark>. Cette distance est <mark class="hl">assez proche</mark> pour ne pas garder d’acteurs inutiles au joueur, et <mark class="hl">assez grande</mark> pour que les pièces aient le temps de charger avant qu’il puisse interagir avec elles.</p>
+<div class="why"><b>Résultat</b>Le but : éviter de remplir la map d’<mark class="hl">acteurs qui portent trop d’informations</mark> (snap, type…). Ça marche, et <mark class="hl">Unreal Insights</mark> ne montre aucune chute de FPS pendant la conversion. Mais nous avions anticipé un problème qui <mark class="hl">n’est jamais arrivé</mark> dans notre projet : vu notre temps de production, ça a pris trop de temps pour trop peu d’utilité à ce stade du développement. La suite dans le <a href="#post-mortem">post-mortem</a>.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
-<p>La conversion des acteurs de construction en Hierarchical Instanced Static Meshes (HISM) est vite devenue une <mark class="hl">optimisation critique</mark> à mesure que le nombre de structures posées augmentait. Chaque acteur supplémentaire ajoutait un coût de rendu et de tick, ce qui pesait lourd sur les performances dans les <mark class="hl">grands environnements construits par le joueur</mark>.</p>
-<p>Pour y répondre, j’ai créé un <mark class="hl">système Blueprint « Storage »</mark> dédié, chargé de sérialiser les structures posées en <mark class="hl">données légères</mark> (données d’instance HISM : transform et type).</p>
+<p>Chaque structure posée est un acteur qui porte ses propres données : infos de snap, type, etc. Nous avons converti les plus éloignées en Hierarchical Instanced Static Meshes (HISM) <mark class="hl">par anticipation</mark>, pour que de <mark class="hl">grandes constructions de joueurs</mark> ne remplissent pas la map d’acteurs. Les pièces similaires sont aussi regroupées, ce qui réduit le coût de chacune.</p>
+<p>Pour cela, j’ai créé un <mark class="hl">système Blueprint « Storage »</mark> dédié, chargé de sérialiser les structures posées en <mark class="hl">données légères</mark> (données d’instance HISM : transform et type).</p>
 <p>Au lieu de garder tous les acteurs actifs dans le monde, le personnage utilise une <mark class="hl">détection par Sphere Overlap</mark> pour surveiller les constructions proches. Quand une structure sort de ce rayon, l’acteur d’origine est <mark class="hl">détruit</mark> et aussitôt remplacé par une <mark class="hl">instance HISM</mark> équivalente, ce qui réduit fortement les draw calls et le coût des acteurs. Ses données sont en même temps <mark class="hl">stockées</mark> dans le système Storage pour une <mark class="hl">reconstruction</mark> ultérieure.</p>
 </div>
 </details>

@@ -69,7 +69,7 @@
 <dl aria-label="Résultats clés" class="proof wp-proof reveal">
 <div><dt><span>3</span></dt><dd>personnes, ~8 mois, projet de fin d’études</dd></div>
 <div><dt><span>19</span></dt><dd>pièces constructibles que les Designers modifient dans une Data Table</dd></div>
-<div><dt><span class="wp-proof__txt">Plus de chute de FPS</span></dt><dd>sur les longues sessions, même avec beaucoup de constructions : les pièces éloignées deviennent des HISM</dd></div>
+<div><dt><span class="wp-proof__txt">HISM</span></dt><dd>les pièces éloignées deviennent des instances : moins d’acteurs lourds dans la map, aucune chute de FPS pendant la conversion</dd></div>
 <div><dt><span>8</span></dt><dd>étapes de construction, chacune avec vidéo et graphes Blueprint</dd></div>
 </dl>
 </section>
@@ -102,7 +102,7 @@
 <a class="node tdd-keycard reveal" href="#systems" style="--c:var(--pc)">
 <span class="tdd-keycard__n">03</span>
 <b>Le Building System, en 8 étapes</b>
-<span>De l’inventaire au remboursement : snapping, pipeline de placement et une <mark class="hl">conversion en HISM</mark> qui garde les grands villages légers.</span>
+<span>De l’inventaire au remboursement : snapping, pipeline de placement et une <mark class="hl">conversion HISM</mark> qui ne garde en acteurs que les pièces proches.</span>
 <span class="tdd-keycard__go">Ouvrir l’analyse ▷</span>
 </a>
 <a class="node tdd-keycard reveal" href="#lessons" style="--c:var(--pc)">
@@ -170,12 +170,12 @@
 <div class="sys__body">
 <div class="eyebrow"><span aria-hidden="true" class="exec"></span>Système 01 · 8 étapes · post-mortem</div>
 <h3>Système de construction</h3>
-<p>Du choix d’une pièce dans l’inventaire jusqu’à sa destruction avec remboursement : snapping, grille mathématique de secours, pipeline de placement en deux étapes, et une conversion HISM qui garde les grands villages légers.</p>
+<p>Du choix d’une pièce dans l’inventaire à sa suppression avec remboursement : snapping, grille mathématique de secours, pipeline de placement en deux étapes et conversion HISM qui ne garde en acteurs que les pièces proches.</p>
 <ul class="sys__points">
 <li><span class="pin is-live" style="--c:var(--pc)"></span>19 pièces, modifiables par les Designers dans une Data Table</li>
 <li><span class="pin is-live" style="--c:var(--pc)"></span>Points de snapping + grille mathématique virtuelle</li>
 <li><span class="pin is-live" style="--c:var(--pc)"></span>Acteurs → HISM au-delà de 2 000 unités</li>
-<li><span class="pin is-live" style="--c:var(--pc)"></span>20+ graphes Blueprint, profilés avec Unreal Insights</li>
+<li><span class="pin is-live" style="--c:var(--pc)"></span>Conversion HISM vérifiée dans Unreal Insights</li>
 </ul>
 <span class="btn btn--primary sys__cta">Ouvrir l’analyse ▷</span>
 </div>

@@ -71,7 +71,7 @@
     <dl class="proof wp-proof reveal" aria-label="Key results">
       <div><dt><span>3</span></dt><dd>people, ~8 months, graduation project</dd></div>
       <div><dt><span>19</span></dt><dd>buildable pieces Designers edit in a Data Table</dd></div>
-      <div><dt><span class="wp-proof__txt">No FPS drop</span></dt><dd>on long sessions, however much players build: distant pieces become HISM</dd></div>
+      <div><dt><span class="wp-proof__txt">HISM</span></dt><dd>distant pieces become instances: fewer heavy actors in the map, no FPS drop during the conversion</dd></div>
       <div><dt><span>8</span></dt><dd>building steps, each with video and Blueprint graphs</dd></div>
     </dl>
 
@@ -107,7 +107,7 @@
       <a class="node tdd-keycard reveal" href="#systems" style="--c:var(--pc)">
         <span class="tdd-keycard__n">03</span>
         <b>Building System, in 8 steps</b>
-        <span>From inventory to refund: snapping, placement pipeline and an <mark class="hl">HISM conversion</mark> that keeps large villages cheap.</span>
+        <span>From inventory to refund: snapping, placement pipeline and an <mark class="hl">HISM conversion</mark> that keeps only nearby pieces as full actors.</span>
         <span class="tdd-keycard__go">Open the breakdown ▷</span>
       </a>
       <a class="node tdd-keycard reveal" href="#lessons" style="--c:var(--pc)">
@@ -179,12 +179,12 @@
       <div class="sys__body">
         <div class="eyebrow"><span class="exec" aria-hidden="true"></span>System 01 · 8 steps · post-mortem</div>
         <h3>Building System</h3>
-        <p>From picking a piece in the inventory to removing it with a refund: snapping, a math grid fallback, a two-stage placement pipeline, and an HISM conversion that keeps large villages cheap.</p>
+        <p>From picking a piece in the inventory to removing it with a refund: snapping, a math grid fallback, a two-stage placement pipeline, and an HISM conversion that keeps only nearby pieces as full actors.</p>
         <ul class="sys__points">
           <li><span class="pin is-live" style="--c:var(--pc)"></span>19 pieces, editable by Designers in a Data Table</li>
           <li><span class="pin is-live" style="--c:var(--pc)"></span>Snapping points + virtual math grid</li>
           <li><span class="pin is-live" style="--c:var(--pc)"></span>Actors → HISM beyond 2,000 units</li>
-          <li><span class="pin is-live" style="--c:var(--pc)"></span>20+ Blueprint graphs, profiled in Unreal Insights</li>
+          <li><span class="pin is-live" style="--c:var(--pc)"></span>HISM conversion checked in Unreal Insights</li>
         </ul>
         <span class="btn btn--primary sys__cta">Open the breakdown ▷</span>
       </div>
