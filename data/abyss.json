@@ -78,8 +78,8 @@
         "Planning"
       ],
       "text": [
-        "Before any code: a Technical Design Document and a production plan. 16 weeks at 6 to 8 hours a week, every task between 2 and 4 hours with a clear **“done when”** criterion, and every milestone ending playable.",
-        "The plan is honest about scope: the minimum viable demo fits in about 113 hours, the target version needs about 21 more. **Cut lines** and a **freeze rule** decide what gets dropped, not the deadline."
+        "Before any code: a Technical Design Document and a production plan. Every task is small, with a clear **“done when”** criterion, and every milestone ending playable.",
+        "The plan is honest about scope: a minimum viable demo first, then a target version. **Cut lines** and a **freeze rule** decide what gets dropped, not the deadline."
       ],
       "learned": [
         "Cut lines written **before** the crunch decide what drops, not the deadline."
@@ -90,8 +90,8 @@
           "Planification"
         ],
         "text": [
-          "Avant la moindre ligne de code : un Technical Design Document et un plan de production. 16 semaines à 6 à 8 heures par semaine, chaque tâche entre 2 et 4 heures avec un critère **« terminé quand »** clair, et chaque jalon qui se termine par une version jouable.",
-          "Le plan est honnête sur le périmètre : la démo minimale tient en 113 heures environ, la version cible en demande 21 de plus. Ce sont des **seuils de coupe** et une **règle de gel** qui décident de ce qu’on abandonne, pas la date limite."
+          "Avant la moindre ligne de code : un Technical Design Document et un plan de production. Chaque tâche est courte, avec un critère **« terminé quand »** clair, et chaque jalon qui se termine par une version jouable.",
+          "Le plan est honnête sur le périmètre : une démo minimale d’abord, puis une version cible. Ce sont des **seuils de coupe** et une **règle de gel** qui décident de ce qu’on abandonne, pas la date limite."
         ],
         "learned": [
           "Des seuils de coupe écrits **avant** le rush décident de ce qui saute, pas la date limite."
@@ -224,7 +224,7 @@
         },
         {
           "id": "2.6",
-          "title": "C++ port of the hot path (only if 2.2 exceeds the budget)",
+          "title": "Boids in C++",
           "done": false
         }
       ]

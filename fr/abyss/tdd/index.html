@@ -108,7 +108,7 @@
 <a class="node tdd-keycard reveal" href="#risks" style="--c:var(--pc)">
 <span class="tdd-keycard__n">06</span>
 <b>Un budget, et un plan B</b>
-<span><mark class="hl">IA ≤ 2 ms</mark> par image, du C++ seulement si c’est mesuré. Chaque risque majeur a sa solution de repli.</span>
+<span><mark class="hl">IA ≤ 2 ms</mark> par image, du C++ là où un système en a besoin. Chaque risque majeur a sa solution de repli.</span>
 <span class="tdd-keycard__go">Risques ▷</span>
 </a>
 </div>
@@ -129,7 +129,7 @@
 <li><span class="tdd-tiers__name">Version 2</span><p>Un petit submersible pilotable, après la sortie.</p></li>
 </ol>
 <ul aria-label="Contraintes" class="tdd-pills">
-<li>Blueprint d’abord</li><li>C++ seulement si mesuré</li><li>60 fps · 1080p</li><li>IA ≤ 2 ms / image</li><li>Git, sans LFS</li><li>Primitives + assets Fab gratuits</li>
+<li>Blueprint d’abord</li><li>C++ là où il faut</li><li>60 fps · 1080p</li><li>IA ≤ 2 ms / image</li><li>Git, sans LFS</li><li>Primitives + assets Fab gratuits</li>
 </ul>
 <details class="tdd-more">
 <summary>Objectifs pour le portfolio et contraintes en détail</summary>
@@ -140,7 +140,7 @@
 <li>Montrer que je travaille <b>dans les frameworks d’Unreal</b> (AI Perception, Behavior Trees, State Tree, EQS, Gameplay Tags, Editor Utility Widgets) au lieu de les réinventer.</li>
 </ol>
 <ul class="tdd-list">
-<li>Blueprint d’abord. Du C++ seulement si un problème de performance mesuré l’exige, toujours proposé et justifié avant.</li>
+<li>Blueprint d’abord. C++ pour les systèmes qui en ont vraiment besoin, comme les boids du banc.</li>
 <li>Machine milieu de gamme, textures 1K max. Objectif : 60 fps en 1080p, <b>budget IA ≤ 2 ms</b> sur le game thread.</li>
 <li>Git sans LFS, petits pushs réguliers. Tout en anglais.</li>
 <li>Graphismes : primitives et assets Fab gratuits uniquement. Pas de modélisation, pas de matériaux complexes.</li>
@@ -369,7 +369,7 @@ no progress for a while → OnStuck</code></pre>
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="risks-title">08 · Risques et debug</span><span class="stitle__rule"></span></h2>
 <p class="tdd-key"><span class="tdd-key__tag">Point clé</span><mark class="hl">Chaque risque majeur a sa solution de repli</mark>, écrite avant qu’il arrive. Les trois qui comptent le plus :</p>
 <div class="tdd-risks">
-<article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Performance</span><b>30 boids en Blueprint</b><p>≈ 435 paires de voisins par mise à jour.</p><p class="tdd-risk__fix"><span>Plan B</span>Mise à jour à 30 Hz, un tiers des poissons par image, profilage. <mark class="hl">Le seul cas valable pour du C++</mark>, si les mesures dépassent le budget.</p></article>
+<article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Performance</span><b>30 boids par banc</b><p>≈ 435 paires de voisins par mise à jour.</p><p class="tdd-risk__fix"><span>Plan</span>Mise à jour à 30 Hz, un tiers des poissons par image, profilage, et <mark class="hl">boids en C++</mark>.</p></article>
 <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Pièce maîtresse</span><b>Communication éditeur ↔ jeu</b><p>Pourrait bloquer le Creature Tuner.</p><p class="tdd-risk__fix"><span>Plan B</span>Un prototype tôt. Repli : <mark class="hl">régler dans l’éditeur, faire apparaître avec une touche de debug</mark>.</p></article>
 <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Système récent</span><b>Prise en main du State Tree</b><p>Son API change encore d’une version à l’autre.</p><p class="tdd-risk__fix"><span>Plan B</span>Banc limité à 3 états, temps borné. Repli : <mark class="hl">une machine à états par Enum</mark>, même logique.</p></article>
 </div>

@@ -92,7 +92,7 @@
     <div class="card__tags skills-row" aria-label="Skills"><span class="chip">EQS</span><span class="chip">State Tree</span><span class="chip">Behavior Trees</span><span class="chip">Steering</span><span class="chip">Editor Utility Widgets</span></div>
     <dl class="facts">
       <div><dt>Started</dt><dd>Oct 2026 · <span data-since="2026-10">3 months</span></dd></div>
-      <div><dt>Plan</dt><dd>~16 weeks · 6–8 h / week</dd></div>
+      <div><dt>Progress</dt><dd>By milestones, no set date</dd></div>
       <div><dt>Team</dt><dd>Solo</dd></div>
       <div><dt>Engine</dt><dd>UE5 · Blueprint first</dd></div>
     </dl>
@@ -116,6 +116,16 @@
     </div>
     <span class="tdd-nav__bar" aria-hidden="true"></span>
   </nav>
+
+  <section id="goal" class="tdd-sec tdd-sec--first" aria-labelledby="goal-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Why this project</span><span class="stitle__rule"></span></h2>
+    <p class="lead prose" style="margin:0 0 24px">Abyss is my R&amp;D project: I use it to learn, and to show what my other projects don’t show yet. Three priorities, set as goals, not results yet:</p>
+    <div class="lessons">
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Attacking fish AI<span class="meta">Online</span></div><div class="node__body">A well-developed fish that attacks, designed to work in online multiplayer.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>AI tuning<span class="meta">Editor Utility Widget</span></div><div class="node__body">Tune an AI’s behaviour and iterate on it easily, from the editor.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Targeted C++<span class="meta">Boids · State Tree</span></div><div class="node__body">For systems that really need it, like a shoal of fish mixing boids with a State Tree.</div></div>
+    </div>
+  </section>
 
   <section id="now" class="tdd-sec tdd-sec--first" aria-labelledby="now-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="now-title">Where it’s at</span><span class="stitle__rule"></span></h2>
@@ -162,7 +172,7 @@
       <a class="node tdd-keycard reveal" href="tdd/#risks" style="--c:var(--pc)">
         <span class="tdd-keycard__n">04</span>
         <b>A budget, and a plan B</b>
-        <span><mark class="hl">AI ≤ 2 ms</mark> per frame, C++ only if measured. Every major risk comes with its fallback.</span>
+        <span><mark class="hl">AI ≤ 2 ms</mark> per frame, C++ where a system needs it. Every major risk comes with its fallback.</span>
         <span class="tdd-keycard__go">Risks ▷</span>
       </a>
     </div>
@@ -176,7 +186,7 @@
       <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Readability<span class="meta">“I always understand.”</span></div><div class="node__body">Every observable behaviour emits a signal (posture, light, sound), with debug tools to check it.</div></div>
     </div>
 
-    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>No weapons: the player progresses by <mark class="hl">understanding</mark> creatures, so their AI has to be <mark class="hl">readable</mark> first.</p>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Some creatures attack, and you have no weapons: you <mark class="hl">read their signals and avoid them</mark>, you never kill them. So their AI has to be <mark class="hl">readable</mark> first.</p>
     <details class="tdd-more">
           <summary>The three technical bets, in full</summary>
           <div class="tdd-more__body">
@@ -208,7 +218,7 @@
 
   <section id="roadmap" class="tdd-sec" aria-labelledby="roadmap-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="roadmap-title">Roadmap</span><span class="stitle__rule"></span></h2>
-    <p class="lead prose" style="margin:0 0 24px">Synced from the project’s production plan. Every milestone ends playable.</p>
+    <p class="lead prose" style="margin:0 0 24px">What each milestone is expected to deliver, and where development stands today. No dates: every milestone ends playable.</p>
     <div class="road" data-abyss-roadmap data-base="../"><noscript><p>The roadmap needs JavaScript.</p></noscript></div>
   </section>
 

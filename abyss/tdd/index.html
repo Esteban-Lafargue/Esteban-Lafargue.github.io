@@ -112,7 +112,7 @@
       <a class="node tdd-keycard reveal" href="#risks" style="--c:var(--pc)">
         <span class="tdd-keycard__n">06</span>
         <b>A budget, and a plan B</b>
-        <span><mark class="hl">AI ≤ 2 ms</mark> per frame, C++ only if measured. Every major risk comes with its fallback.</span>
+        <span><mark class="hl">AI ≤ 2 ms</mark> per frame, C++ where a system needs it. Every major risk comes with its fallback.</span>
         <span class="tdd-keycard__go">Risks ▷</span>
       </a>
     </div>
@@ -134,7 +134,7 @@
       <li><span class="tdd-tiers__name">Version 2</span><p>A small pilotable submersible, after release.</p></li>
     </ol>
     <ul class="tdd-pills" aria-label="Constraints">
-      <li>Blueprint first</li><li>C++ only if measured</li><li>60 fps · 1080p</li><li>AI ≤ 2 ms / frame</li><li>Git, no LFS</li><li>Primitives + free Fab assets</li>
+      <li>Blueprint first</li><li>C++ where needed</li><li>60 fps · 1080p</li><li>AI ≤ 2 ms / frame</li><li>Git, no LFS</li><li>Primitives + free Fab assets</li>
     </ul>
     <details class="tdd-more">
       <summary>Portfolio goals and constraints in full</summary>
@@ -145,7 +145,7 @@
           <li>Show that I work <b>inside Unreal’s frameworks</b> (AI Perception, Behavior Trees, State Tree, EQS, Gameplay Tags, Editor Utility Widgets) instead of reinventing them.</li>
         </ol>
         <ul class="tdd-list">
-          <li>Blueprint first. C++ only if a measured performance problem requires it, always proposed and justified first.</li>
+          <li>Blueprint first. C++ for the systems that really need it, such as the shoal’s boids.</li>
           <li>Mid-range machine, 1K textures max. Target: 60 fps at 1080p, <b>AI budget ≤ 2 ms</b> on the game thread.</li>
           <li>Git without LFS, small incremental pushes. Everything in English.</li>
           <li>Art: primitives and free Fab assets only. No modelling, no complex materials.</li>
@@ -388,7 +388,7 @@ no progress for a while → OnStuck</code></pre>
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="risks-title">08 · Risks &amp; debug</span><span class="stitle__rule"></span></h2>
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span><mark class="hl">Every major risk has a fallback</mark> written before it happens. The three that matter most:</p>
     <div class="tdd-risks">
-      <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Performance</span><b>30 boids in Blueprint</b><p>≈ 435 neighbour pairs per update.</p><p class="tdd-risk__fix"><span>Plan B</span>30 Hz update, a third of the fish per frame, profiling. <mark class="hl">The only valid case for C++</mark>, if measured over budget.</p></article>
+      <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Performance</span><b>30 boids per shoal</b><p>≈ 435 neighbour pairs per update.</p><p class="tdd-risk__fix"><span>Plan</span>30 Hz update, a third of the fish per frame, profiling, and <mark class="hl">boids in C++</mark>.</p></article>
       <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">Centrepiece</span><b>Editor ↔ play communication</b><p>Could block the Creature Tuner.</p><p class="tdd-risk__fix"><span>Plan B</span>An early spike. Fallback: <mark class="hl">tune in the editor, spawn with a debug key</mark>.</p></article>
       <article class="node tdd-risk reveal" style="--c:var(--pc)"><span class="tdd-risk__lvl">New system</span><b>State Tree learning curve</b><p>Its API still changes between versions.</p><p class="tdd-risk__fix"><span>Plan B</span>Shoal kept to 3 states, timeboxed. Fallback: <mark class="hl">an Enum state machine</mark>, same logic.</p></article>
     </div>

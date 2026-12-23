@@ -90,7 +90,7 @@
 <div aria-label="Compétences" class="card__tags skills-row"><span class="chip">EQS</span><span class="chip">State Tree</span><span class="chip">Behavior Trees</span><span class="chip">Steering</span><span class="chip">Editor Utility Widgets</span></div>
 <dl class="facts">
 <div><dt>Début</dt><dd>oct. 2026 · <span data-since="2026-10">3 mois</span></dd></div>
-<div><dt>Plan</dt><dd>~16 semaines · 6–8 h / semaine</dd></div>
+<div><dt>Avancement</dt><dd>Par jalons, sans date</dd></div>
 <div><dt>Équipe</dt><dd>Solo</dd></div>
 <div><dt>Moteur</dt><dd>UE5 · Blueprint d’abord</dd></div>
 </dl>
@@ -113,6 +113,15 @@
 </div>
 <span aria-hidden="true" class="tdd-nav__bar"></span>
 </nav>
+<section aria-labelledby="goal-title" class="tdd-sec tdd-sec--first" id="goal">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Pourquoi ce projet</span><span class="stitle__rule"></span></h2>
+<p class="lead prose" style="margin:0 0 24px">Abyss est mon projet R&amp;D : j’y apprends et j’y démontre ce que mes autres projets ne montrent pas encore. Trois priorités, des objectifs et pas encore des résultats :</p>
+<div class="lessons">
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>IA de poisson qui attaque<span class="meta">En ligne</span></div><div class="node__body">Un poisson bien développé qui attaque, conçu pour fonctionner en multijoueur en ligne.</div></div>
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Réglage de l’IA<span class="meta">Editor Utility Widget</span></div><div class="node__body">Régler le comportement d’une IA et itérer dessus facilement, depuis l’éditeur.</div></div>
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>C++ ciblé<span class="meta">Boids · State Tree</span></div><div class="node__body">Pour les systèmes qui en ont vraiment besoin, comme un banc de poissons en boids combiné à un State Tree.</div></div>
+</div>
+</section>
 <section aria-labelledby="now-title" class="tdd-sec tdd-sec--first" id="now">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="now-title">Où en est le projet</span><span class="stitle__rule"></span></h2>
 <div class="ab-now" data-ab-now="" data-base="../../">
@@ -157,7 +166,7 @@
 <a class="node tdd-keycard reveal" href="tdd/#risks" style="--c:var(--pc)">
 <span class="tdd-keycard__n">04</span>
 <b>Un budget, et un plan B</b>
-<span><mark class="hl">IA ≤ 2 ms</mark> par image, du C++ seulement si c’est mesuré. Chaque risque majeur a sa solution de repli.</span>
+<span><mark class="hl">IA ≤ 2 ms</mark> par image, du C++ là où un système en a besoin. Chaque risque majeur a sa solution de repli.</span>
 <span class="tdd-keycard__go">Risques ▷</span>
 </a>
 </div>
@@ -169,7 +178,7 @@
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Tension<span class="meta">« Il prévient avant d’agir. »</span></div><div class="node__body">Un prédateur à la vigilance progressive, avec des paliers explicites et des charges télégraphiées, le tout en données.</div></div>
 <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Lisibilité<span class="meta">« Je comprends toujours. »</span></div><div class="node__body">Chaque comportement observable émet un signal (posture, lumière, son), avec des outils de debug pour le vérifier.</div></div>
 </div>
-<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Pas d’armes : le joueur progresse en <mark class="hl">comprenant</mark> les créatures, donc leur IA doit d’abord être <mark class="hl">lisible</mark>.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Certaines créatures attaquent, et vous n’avez aucune arme : vous <mark class="hl">lisez leurs signaux et vous les évitez</mark>, vous ne les tuez jamais. Leur IA doit donc d’abord être <mark class="hl">lisible</mark>.</p>
 <details class="tdd-more">
 <summary>Les trois paris techniques, en détail</summary>
 <div class="tdd-more__body">
@@ -200,7 +209,7 @@
 </section>
 <section aria-labelledby="roadmap-title" class="tdd-sec" id="roadmap">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="roadmap-title">Feuille de route</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Synchronisée avec le plan de production du projet. Chaque jalon se termine par une version jouable.</p>
+<p class="lead prose" style="margin:0 0 24px">Ce qui est attendu à chaque jalon, et où en est le développement aujourd’hui. Pas de dates : chaque jalon se termine par une version jouable.</p>
 <div class="road" data-abyss-roadmap="" data-base="../../"><noscript><p>The roadmap needs JavaScript.</p></noscript></div>
 </section>
 <section aria-labelledby="devlog-title" class="tdd-sec" id="devlog">

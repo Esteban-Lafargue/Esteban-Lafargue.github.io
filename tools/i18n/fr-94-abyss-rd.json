@@ -1,0 +1,19 @@
+{
+ "Progress": "Avancement",
+ "By milestones, no set date": "Par jalons, sans date",
+ "Why this project": "Pourquoi ce projet",
+ "Abyss is my R&amp;D project: I use it to learn, and to show what my other projects don’t show yet. Three priorities, set as goals, not results yet:": "Abyss est mon projet R&amp;D : j’y apprends et j’y démontre ce que mes autres projets ne montrent pas encore. Trois priorités, des objectifs et pas encore des résultats :",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>Attacking fish AI<span class=\"meta\">Online</span>": "<span aria-hidden=\"true\" class=\"pin\"></span>IA de poisson qui attaque<span class=\"meta\">En ligne</span>",
+ "A well-developed fish that attacks, designed to work in online multiplayer.": "Un poisson bien développé qui attaque, conçu pour fonctionner en multijoueur en ligne.",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>AI tuning<span class=\"meta\">Editor Utility Widget</span>": "<span aria-hidden=\"true\" class=\"pin\"></span>Réglage de l’IA<span class=\"meta\">Editor Utility Widget</span>",
+ "Tune an AI’s behaviour and iterate on it easily, from the editor.": "Régler le comportement d’une IA et itérer dessus facilement, depuis l’éditeur.",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>Targeted C++<span class=\"meta\">Boids · State Tree</span>": "<span aria-hidden=\"true\" class=\"pin\"></span>C++ ciblé<span class=\"meta\">Boids · State Tree</span>",
+ "For systems that really need it, like a shoal of fish mixing boids with a State Tree.": "Pour les systèmes qui en ont vraiment besoin, comme un banc de poissons en boids combiné à un State Tree.",
+ "<mark class=\"hl\">AI ≤ 2 ms</mark> per frame, C++ where a system needs it. Every major risk comes with its fallback.": "<mark class=\"hl\">IA ≤ 2 ms</mark> par image, du C++ là où un système en a besoin. Chaque risque majeur a sa solution de repli.",
+ "<span class=\"tdd-key__tag\">Key point</span>Some creatures attack, and you have no weapons: you <mark class=\"hl\">read their signals and avoid them</mark>, you never kill them. So their AI has to be <mark class=\"hl\">readable</mark> first.": "<span class=\"tdd-key__tag\">L’essentiel</span>Certaines créatures attaquent, et vous n’avez aucune arme : vous <mark class=\"hl\">lisez leurs signaux et vous les évitez</mark>, vous ne les tuez jamais. Leur IA doit donc d’abord être <mark class=\"hl\">lisible</mark>.",
+ "What each milestone is expected to deliver, and where development stands today. No dates: every milestone ends playable.": "Ce qui est attendu à chaque jalon, et où en est le développement aujourd’hui. Pas de dates : chaque jalon se termine par une version jouable.",
+ "C++ where needed": "C++ là où il faut",
+ "Blueprint first. C++ for the systems that really need it, such as the shoal’s boids.": "Blueprint d’abord. C++ pour les systèmes qui en ont vraiment besoin, comme les boids du banc.",
+ "30 boids per shoal": "30 boids par banc",
+ "<span>Plan</span>30 Hz update, a third of the fish per frame, profiling, and <mark class=\"hl\">boids in C++</mark>.": "<span>Plan</span>Mise à jour à 30 Hz, un tiers des poissons par image, profilage, et <mark class=\"hl\">boids en C++</mark>."
+}
