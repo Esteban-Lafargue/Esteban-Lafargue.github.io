@@ -327,27 +327,33 @@
     },
     {
       "id": "splashdown",
-      "title": "Splashdown",
+      "title": "SplashDown",
+      "thumb": "assets/img/splashdown/thumb.jpg",
       "category": "student",
-      "date": "2025-01",
-      "period": "2025 · 3 months",
-      "team": "[Team size]",
-      "role": "[Role]",
-      "pitch": "A party game made at school for a city event.",
+      "date": "2024-11",
+      "period": "2024 · 3 months",
+      "team": "Team of 5 · 3 months",
+      "role": "Lead Game Designer · all the programming",
+      "pitch": "A two-player grappling hook duel, commissioned for Montpellier’s “Cœur de Ville en Lumières 2024”. Projected in the city and played live by 100+ visitors over three evenings.",
       "tags": [
-        "Party game"
+        "Two-player",
+        "Live event"
       ],
-      "status": "soon",
-      "hidden": true,
+      "status": "external",
+      "url": "https://katarn34.itch.io/splashdown",
       "fr": {
-        "period": "2025 · 3 mois",
-        "team": "[Taille de l’équipe]",
-        "role": "[Rôle]",
-        "pitch": "Un party game réalisé à l’école pour un événement de la ville.",
+        "period": "2024 · 3 mois",
+        "team": "Équipe de 5 · 3 mois",
+        "role": "Lead Game Designer · toute la programmation",
+        "pitch": "Un duel de grappins à deux joueurs, commandé pour « Cœur de Ville en Lumières 2024 » à Montpellier. Projeté en ville et joué en direct par 100+ visiteurs pendant trois soirées.",
         "tags": [
-          "Party game"
+          "Deux joueurs",
+          "Événement"
         ]
-      }
+      },
+      "skills": [
+        "gameplay"
+      ]
     },
     {
       "id": "project-defender",
