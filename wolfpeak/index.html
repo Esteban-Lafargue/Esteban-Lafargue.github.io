@@ -210,9 +210,8 @@
       <div class="tdd-more__body">
         <p><b>One shared item data.</b> Every copy of an item points to the same <mark class="hl">Data Asset</mark> (the <mark class="hl">Flyweight</mark> pattern), and each system reads it only when the item’s tags ask for it: features are added <mark class="hl">by composition</mark>, not by inheritance.</p>
         <p><b>Interaction driven by data.</b> Each item carries <mark class="hl">Gameplay Tags</mark> describing what can be done with it. When a player interacts, the tag tells the system which interaction to run, and a <mark class="hl">Data Table</mark> provides the text to display for that type.</p>
-        <p><b>Clean ownership, ready for several players.</b> Every system knows who created what and who owns it, through proper references rather than shortcuts like <code>Get Player Character</code> with index 0 or unsafe casts. <span data-wip hidden>Today it runs in local split-screen, with one widget per player and the right Owning Player; networking</span><span data-wip-alt>Networking</span> was handled by my mentor, and I worked closely with him, producing test builds to catch programming and multiplayer issues early.</p>
+        <p><b>Clean ownership, ready for several players.</b> Every system knows who created what and who owns it, through proper references rather than shortcuts like <code>Get Player Character</code> with index 0 or unsafe casts. Networking was handled by my mentor, and I worked closely with him, producing test builds to catch programming and multiplayer issues early.</p>
         <p><b>Easy to extend.</b> New requests became simple to add, such as item-specific interactions in the inventory: hold to consume for some items, a single click for others.</p>
-        <p data-wip hidden><b>No more bugs:</b> the systems stay stable whatever tests the Designers run.</p>
       </div>
     </details>
   </section>
@@ -289,25 +288,6 @@
 TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
             <figcaption>Written for this page to show the technique, not WolfPeak’s code.</figcaption>
           </figure>
-          <figure class="code" aria-label="Simplified C++ example: GetWorld override and template instancing" data-wip hidden>
-            <div class="code__bar"><span>ItemEffect.cpp</span><span>simplified example</span></div>
-<pre><code><span class="c">// Unlocks latent nodes (Delay, timers, spawn, traces) in a Blueprint UObject</span>
-UWorld* UItemEffect::<span class="h">GetWorld</span>() <span class="k">const</span>
-{
-    <span class="k">if</span> (HasAnyFlags(RF_ClassDefaultObject)) <span class="k">return</span> <span class="k">nullptr</span>;
-    <span class="k">const</span> AActor* Owner = GetTypedOuter&lt;AActor&gt;();
-    <span class="k">return</span> Owner ? Owner-&gt;GetWorld() : <span class="k">nullptr</span>;
-}
-
-<span class="c">// Function library: a live copy of the Designer’s template,</span>
-<span class="c">// owned by the actor, with every value already set</span>
-UItemEffect* UItemEffectLibrary::CreateEffect(AActor* Owner, UItemEffect* Template)
-{
-    <span class="k">return</span> <span class="h">NewObject</span>&lt;UItemEffect&gt;(Owner, Template-&gt;GetClass(),
-        NAME_None, RF_NoFlags, <span class="h">Template</span>);
-}</code></pre>
-            <figcaption>Written for this page to show the technique, not WolfPeak’s code.</figcaption>
-          </figure>
         </div>
       </div>
     </details>
@@ -380,85 +360,7 @@ UItemEffect* UItemEffectLibrary::CreateEffect(AActor* Owner, UItemEffect* Templa
 
     <p class="tdd-callout reveal"><b>Always a sensible behaviour.</b> Level Designers can place <mark class="hl">Target Points</mark> for the AI to move to. Without them, it moves freely; if it comes from a spawner, it <mark class="hl">roams the spawner’s territory</mark> to guard it.</p>
 
-    <article class="node wp-sight reveal" style="--c:var(--pc)" data-wip hidden>
-      <div class="node__head"><span class="node__icon" aria-hidden="true">◉</span>Custom sight<span class="meta">C++ · CanBeSeenFrom</span></div>
-      <div class="node__body">
-        <p>By default, AI Perception’s sight traces to the <mark class="hl">centre of the target’s capsule</mark>: around obstacles, enemies could see or miss the player in ways that didn’t match what the player could see. I implemented <mark class="hl">IAISightTargetInterface::CanBeSeenFrom</mark> on the base character class shared by players and enemies. The trace aims at a <mark class="hl">skeleton socket set in Blueprint</mark>, the neck by default, on a <mark class="hl">dedicated perception channel</mark>, and ignores held items. <b>Result:</b> detection the player can read, tuned by Designers without a programmer.</p>
-        <div class="ao wp-code">
-          <figure class="sight" aria-label="Side view: the default trace to the capsule centre hits a low wall, the trace to the neck socket reaches the player">
-            <svg viewBox="0 0 420 250" role="img" aria-label="Two sight traces from an AI to a player behind a low wall">
-              <line x1="20" y1="215" x2="400" y2="215" stroke="#2a3140" stroke-width="2"/>
-              <rect x="210" y="140" width="34" height="75" fill="#1c2230" stroke="#2a3140"/>
-              <circle cx="60" cy="88" r="12" fill="#ff5f6d"/>
-              <rect x="48" y="100" width="24" height="115" rx="8" fill="#ff5f6d55"/>
-              <rect x="330" y="96" width="30" height="119" rx="12" fill="none" stroke="#3ddc9766" stroke-dasharray="4 4"/>
-              <circle cx="345" cy="84" r="11" fill="#3ddc97"/>
-              <rect x="337" y="98" width="16" height="117" rx="6" fill="#3ddc9755"/>
-              <line x1="60" y1="88" x2="227" y2="148" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <path d="M220 141 l14 14 M234 141 l-14 14" stroke="#ff5f6d" stroke-width="2.5"/>
-              <circle cx="345" cy="156" r="4" fill="none" stroke="#a3a3a3" stroke-width="1.5"/>
-              <line x1="60" y1="88" x2="345" y2="99" stroke="#4da3ff" stroke-width="2"/>
-              <circle cx="345" cy="99" r="4" fill="#4da3ff"/>
-              <text x="150" y="232" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="11">default: capsule centre</text>
-              <text x="150" y="246" fill="#ff5f6d" font-family="JetBrains Mono, monospace" font-size="11">blocked by the wall</text>
-              <text x="120" y="70" fill="#4da3ff" font-family="JetBrains Mono, monospace" font-size="11">neck socket: seen</text>
-            </svg>
-            <figcaption>Side view: the default trace stops on a low wall, the trace to the neck socket reaches the player. Illustration.</figcaption>
-          </figure>
-        </div>
-        <details class="tdd-more">
-          <summary>CanBeSeenFrom, simplified</summary>
-          <div class="tdd-more__body">
-            <p>It runs on a dedicated collision channel for perception, also set as the engine’s default sight channel, and ignores the items the character holds (weapons, shield). Every output the engine expects is filled: seen location, sight strength and number of line-of-sight checks.</p>
-            <figure class="code" aria-label="Simplified C++ example: CanBeSeenFrom">
-              <div class="code__bar"><span>CharacterBase.cpp</span><span>simplified example</span></div>
-<pre><code><span class="c">// Base character shared by players and enemies</span>
-UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom</span>(
-    <span class="k">const</span> FCanBeSeenFromContext&amp; Context,
-    FVector&amp; OutSeenLocation,
-    int32&amp; OutNumberOfLoSChecksPerformed, ...,
-    <span class="k">float</span>&amp; OutSightStrength, ...) <span class="k">const</span>
-{
-    <span class="c">// Socket picked in Blueprint, neck by default</span>
-    <span class="k">const</span> FVector Target =
-        GetMesh()-&gt;GetSocketLocation(SightSocket);
 
-    FCollisionQueryParams Params(SCENE_QUERY_STAT(AISight),
-        <span class="k">true</span>, Context.IgnoreActor);
-    Params.AddIgnoredActor(<span class="k">this</span>);
-    TArray&lt;AActor*&gt; Held;  GetAttachedActors(Held);
-    Params.AddIgnoredActors(Held);  <span class="c">// weapons, shield</span>
-
-    OutNumberOfLoSChecksPerformed = 1;
-    FHitResult Hit;
-    <span class="c">// Dedicated perception channel</span>
-    <span class="k">if</span> (GetWorld()-&gt;LineTraceSingleByChannel(Hit,
-            Context.ObserverLocation, Target, <span class="h">ECC_AISight</span>, Params))
-    {
-        OutSightStrength = 0.f;
-        <span class="k">return</span> UAISense_Sight::EVisibilityResult::NotVisible;
-    }
-    OutSeenLocation = Target;
-    OutSightStrength = 1.f;
-    <span class="k">return</span> UAISense_Sight::EVisibilityResult::Visible;
-}</code></pre>
-              <figcaption>Written for this page to show the technique, not WolfPeak’s code.</figcaption>
-            </figure>
-          </div>
-        </details>
-      </div>
-    </article>
-
-    <details class="tdd-more" data-wip hidden>
-      <summary>The enemies in detail</summary>
-      <div class="tdd-more__body">
-        <ul class="enemies">
-          <li><b>Melee duelist</b>Built for close combat: dodges hits, picks different attacks depending on how the player behaves, kicks, draws its sword, jump attacks. Strong anticipation and feedback so the player can read every action.</li>
-          <li><b>Archer</b>Always keeps the right distance from the player while shooting, and moves through vertical spaces. Clear anticipation before each shot.</li>
-          <li><b>Swarm variants</b>Small, weak melee enemies that charge in a straight line and get in the player’s way: some apply debuffs, some leave a debuff effect when they die, some hinder movement, one self-destructs.</li>
-        </ul>
-      </div>
-    </details>
   </section>
 
   <!-- 04 Debug tools -->
@@ -538,7 +440,7 @@ UAISense_Sight::EVisibilityResult ACharacterBase::<span class="h">CanBeSeenFrom<
         <div class="node__head"><span class="node__icon" aria-hidden="true">♥</span>Health<span class="meta">Plug &amp; play</span></div>
         <div class="node__body">
           <p>Added to any actor, the component hooks into <mark class="hl">Unreal’s native damage system</mark> and notifies the other systems through dispatchers.</p>
-          <p>Enemies show a <mark class="hl">health bar above their head</mark>, the player doesn’t. It’s a dedicated Widget Component class that <mark class="hl">initialises itself</mark>, so nobody wires it by hand<span data-wip hidden>, and it handles the split-screen constraint: a Widget Component in Screen space only renders in player 1’s viewport. It works with several players</span>.</p>
+          <p>Enemies show a <mark class="hl">health bar above their head</mark>, the player doesn’t. It’s a dedicated Widget Component class that <mark class="hl">initialises itself</mark>, so nobody wires it by hand.</p>
         </div>
       </article>
     </div>
