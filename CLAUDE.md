@@ -11,7 +11,7 @@ le site est en **anglais d'abord**, puis traduit en français dans `/fr/` (gén�
 ## Règles de contenu (non négociables)
 - **Aucun chiffre ni fait inventé.** Seulement ce qu'Esteban a confirmé. Dans le doute, demander.
 - **WolfPeak Studio est sous NDA :** nom du studio citable, jeu « multijoueur non annoncé ». Illustrations génériques, clairement signalées comme telles.
-- Vocabulaire : « refactorisation / refactorisé », jamais « refonte / refondu ». Jamais « case study / étude de cas » : « breakdown » (FR aussi), « Next project / Projet suivant », sans numéro (20 déc. 2026). Ordre des projets par importance : Abyss, WolfPeak, Flying AI, Kläppen. Gameplay Tags = liste UE5, pas « data-driven ».
+- Vocabulaire : « refactorisation / refactorisé », jamais « refonte / refondu ». Jamais « case study / étude de cas » : « breakdown » (FR aussi), « Next project / Projet suivant », sans numéro (20 déc. 2026). Ordre des projets (23 déc. 2026, provisoire) : WolfPeak, Flying AI, Abyss, Kläppen ; Abyss repasse en tête quand une première créature sera convaincante. Gameplay Tags = liste UE5, pas « data-driven ».
 - Chaîne YouTube : https://youtube.com/@estebanlafargue
 - Chiffres validés pour l'accueil : **50+ items** créés par les Designers via son système de Data Assets, en < 1 min chacun (20 déc. 2026) · **10+ Gameplay Effects** créés par les Designers grâce à ses systèmes · **5 outils de debug** IA · **80+ étudiants** formés au total, pas « par semaine » (Game Design, 3D et Direction Artistique, déc. 2026). Pitch : « I build gameplay & AI systems Designers can tune without waiting for code. »
 - Ton : phrases courtes, concrètes ; un recruteur lit en 30 s.
@@ -33,7 +33,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=165' --include=*.html . | xargs sed -i 's/v=165/v=165/g'`). Version actuelle : **v=165**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=166' --include=*.html . | xargs sed -i 's/v=166/v=167/g'`). Version actuelle : **v=166**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.

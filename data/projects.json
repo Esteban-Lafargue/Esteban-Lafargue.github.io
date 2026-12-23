@@ -145,7 +145,7 @@
       "status": "case-study",
       "url": "flying-ai/",
       "thumb": "assets/img/flying-ai/thumb.jpg",
-      "featured": 3,
+      "featured": 2,
       "hover": "assets/video/flying-ai/card-hover.mp4",
       "fr": {
         "period": "2026 · < 1 mois",
@@ -170,7 +170,7 @@
       "hook": "A 3D flying AI in Blueprint only that dodges obstacles in real time.",
       "metric": "Earned the Unreal Authorized Instructor (Silver) certification",
       "kind": "R&D · Tutorial",
-      "spotlight": 3,
+      "spotlight": 2,
       "proves": [
         "3D AI",
         "EQS",
@@ -258,7 +258,7 @@
       ],
       "status": "case-study",
       "url": "wolfpeak/",
-      "featured": 2,
+      "featured": 1,
       "thumb": "assets/img/wolfpeak/wolfpeak-card.jpg",
       "fr": {
         "period": "juil. 2025 – auj.",
@@ -284,7 +284,7 @@
       "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built 4 combat AIs with improved Stealth in C++, and data-oriented tools for Designers.",
       "metric": "Gameplay Programmer, then Technical Designer · team of 9",
       "kind": "Studio · NDA",
-      "spotlight": 2,
+      "spotlight": 1,
       "proves": [
         "Designer tools",
         "Refactoring",
@@ -402,7 +402,7 @@
         "Tools"
       ],
       "status": "devlog",
-      "featured": 1,
+      "featured": 3,
       "url": "abyss/",
       "thumb": "assets/img/abyss/thumb.jpg",
       "fr": {
@@ -417,7 +417,7 @@
           "Outils"
         ],
         "hook": "Des créatures qu’on comprend au lieu de les combattre : navigation 3D sans NavMesh et un Creature Tuner pour les Designers.",
-        "metric": "En production · budget IA ≤ 2 ms",
+        "metric": "En production · objectif : IA ≤ 2 ms par image",
         "kind": "Projet personnel",
         "proves": [
           "IA de créatures",
@@ -426,9 +426,9 @@
         ]
       },
       "hook": "Creatures you read, not fight: 3D navigation without NavMesh and a Creature Tuner for Designers.",
-      "metric": "In production · AI budget ≤ 2 ms",
+      "metric": "In production · target: AI ≤ 2 ms per frame",
       "kind": "Personal project",
-      "spotlight": 1,
+      "spotlight": 3,
       "proves": [
         "Creature AI",
         "3D navigation",
