@@ -24,9 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=171" rel="stylesheet"/>
-<link href="../../css/case.css?v=171" rel="stylesheet"/>
-<link href="../../css/da.css?v=171" rel="stylesheet"/>
+<link href="../../css/style.css?v=172" rel="stylesheet"/>
+<link href="../../css/case.css?v=172" rel="stylesheet"/>
+<link href="../../css/da.css?v=172" rel="stylesheet"/>
 <link href="../../css/wolfpeak.css?v=1" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
@@ -390,8 +390,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 </div>
 </section>
 <!-- 05 Health & XP -->
-<section aria-labelledby="prog-title" class="tdd-sec" id="progression">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="prog-title">05 · Vie &amp; progression</span><span class="stitle__rule"></span></h2>
+<section aria-labelledby="also-title" class="tdd-sec" id="also">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="also-title">Aussi réalisé</span><span class="stitle__rule"></span></h2>
+<details class="tdd-more wp-fold" id="progression">
+<summary><span class="wp-fold__txt"><b>05 · Vie &amp; progression</b><span>Un composant de vie plug &amp; play, et une courbe d’XP réglable par les Designers.</span></span></summary>
+<div class="tdd-more__body">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Un <mark class="hl">composant de vie plug &amp; play</mark> utilisable par n’importe quel acteur, et une <mark class="hl">courbe d’XP</mark> que les Designers règlent avec des paramètres nommés, qui fonctionne <mark class="hl">à n’importe quel niveau</mark>.</p>
 <div class="tdd-split">
 <figure class="node tdd-fig wp-xp reveal" style="--c:var(--pc)">
@@ -425,10 +428,12 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <p><b>Pourquoi une formule et pas une Curve Float ?</b> L’extrapolation d’une courbe ne prolonge pas une progression quadratique au-delà de sa dernière clé : les niveaux suivants seraient faux. Une formule fonctionne à n’importe quel niveau.</p>
 </div>
 </details>
-</section>
+</div>
+</details>
 <!-- 06 Skill cards -->
-<section aria-labelledby="cards-title" class="tdd-sec" id="skill-cards">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="cards-title">06 · Système de cartes de compétences</span><span class="stitle__rule"></span></h2>
+<details class="tdd-more wp-fold" id="skill-cards">
+<summary><span class="wp-fold__txt"><b>06 · Système de cartes de compétences</b><span>Un système complet en CommonUI, jouable à la manette ou au clavier-souris.</span></span></summary>
+<div class="tdd-more__body">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Un système complet de cartes de compétences en <mark class="hl">CommonUI</mark>, jouable à la <mark class="hl">manette ou au clavier-souris</mark>, piloté par <mark class="hl">une seule machine à états</mark> pour qu’aucune entrée ne casse une séquence en cours.</p>
 <figure class="node tdd-fig reveal" style="--c:var(--pc)">
 <div class="node__head"><span aria-hidden="true" class="node__icon">⇢</span>Flux de sélection des cartes<span class="meta">Enum + fonction d’entrée unique</span></div>
@@ -450,10 +455,12 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <p><b>Finitions.</b> Des animations de focus manette et souris réversibles sans saut visuel, plus la gestion du bouton retour et du focus par défaut avec les Activatable Widgets.</p>
 </div>
 </details>
-</section>
+</div>
+</details>
 <!-- 07 Methods & team -->
-<section aria-labelledby="methods-title" class="tdd-sec" id="methods">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="methods-title">07 · Méthodes &amp; transmission de connaissances</span><span class="stitle__rule"></span></h2>
+<details class="tdd-more wp-fold" id="methods">
+<summary><span class="wp-fold__txt"><b>07 · Méthodes &amp; transmission de connaissances</b><span>Règles d’équipe, docs, vidéos et sessions en direct.</span></span></summary>
+<div class="tdd-more__body">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Des règles écrites qui gardent sain un <mark class="hl">projet Blueprint d’abord</mark>, et des docs, vidéos et sessions en direct qui <mark class="hl">transmettent mes connaissances</mark> et montrent comment fonctionnent les systèmes du jeu.</p>
 <ul aria-label="Méthodes" class="tdd-pills">
 <li>Actor Components plug &amp; play</li><li>6 interfaces Blueprint</li><li>Event Dispatchers</li><li>Blueprint défensif, inspiré de MISRA</li><li>Chaque système conçu avant d’être construit</li><li>Streams Perforce</li>
@@ -473,6 +480,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <li><b>Conventions écrites :</b> préfixes de nommage, dispatchers préfixés « On », pas de graphes repliés, et un code couleur des commentaires (rouge = déprécié, orange = en cours, vert = terminé). Chaque système est conçu et discuté avant d’être construit.</li>
 <li><b>Pensé pour les Designers :</b> variables exposées regroupées dans une catégorie dédiée, Data Assets, noms lisibles. Versionné avec des streams <mark class="hl">Perforce</mark>.</li>
 </ul>
+</div>
+</details>
 </div>
 </details>
 </section>
@@ -526,8 +535,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/main.js?v=171"></script>
-<script defer="" src="../../js/tdd.js?v=171"></script>
+<script defer="" src="../../js/main.js?v=172"></script>
+<script defer="" src="../../js/tdd.js?v=172"></script>
 <script defer="" src="../../js/wolfpeak.js?v=1"></script>
 </body>
 </html>

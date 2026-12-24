@@ -23,9 +23,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=171">
-  <link rel="stylesheet" href="../css/case.css?v=171">
-  <link rel="stylesheet" href="../css/da.css?v=171">
+  <link rel="stylesheet" href="../css/style.css?v=172">
+  <link rel="stylesheet" href="../css/case.css?v=172">
+  <link rel="stylesheet" href="../css/da.css?v=172">
   <link rel="stylesheet" href="../css/wolfpeak.css?v=1">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
@@ -415,8 +415,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
   </section>
 
   <!-- 05 Health & XP -->
-  <section id="progression" class="tdd-sec" aria-labelledby="prog-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="prog-title">05 · Health &amp; progression</span><span class="stitle__rule"></span></h2>
+  <section id="also" class="tdd-sec" aria-labelledby="also-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="also-title">Also delivered</span><span class="stitle__rule"></span></h2>
+  <details class="tdd-more wp-fold" id="progression">
+    <summary><span class="wp-fold__txt"><b>05 · Health &amp; progression</b><span>A plug &amp; play health component, and an XP curve Designers tune.</span></span></summary>
+    <div class="tdd-more__body">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>A <mark class="hl">plug &amp; play health component</mark> any actor can use, and an <mark class="hl">XP curve</mark> Designers tune with named parameters, that keeps working <mark class="hl">at any level</mark>.</p>
 
     <div class="tdd-split">
@@ -452,11 +455,13 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
         <p><b>Why a formula and not a Curve Float?</b> A curve’s extrapolation doesn’t extend a quadratic progression past its last key, so levels beyond it would break. A formula scales to any level.</p>
       </div>
     </details>
-  </section>
+    </div>
+  </details>
 
   <!-- 06 Skill cards -->
-  <section id="skill-cards" class="tdd-sec" aria-labelledby="cards-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="cards-title">06 · Skill card system</span><span class="stitle__rule"></span></h2>
+  <details class="tdd-more wp-fold" id="skill-cards">
+    <summary><span class="wp-fold__txt"><b>06 · Skill card system</b><span>A complete CommonUI system, for gamepad or keyboard and mouse.</span></span></summary>
+    <div class="tdd-more__body">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>A complete skill card system in <mark class="hl">CommonUI</mark>, playable with a <mark class="hl">gamepad or keyboard and mouse</mark>, driven by <mark class="hl">one state machine</mark> so no input can break a sequence halfway.</p>
 
     <figure class="node tdd-fig reveal" style="--c:var(--pc)">
@@ -480,11 +485,13 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
         <p><b>Polish.</b> Focus animations for gamepad and mouse that reverse without visual jumps, plus back-button handling and default focus through Activatable Widgets.</p>
       </div>
     </details>
-  </section>
+    </div>
+  </details>
 
   <!-- 07 Methods & team -->
-  <section id="methods" class="tdd-sec" aria-labelledby="methods-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="methods-title">07 · Methods &amp; knowledge sharing</span><span class="stitle__rule"></span></h2>
+  <details class="tdd-more wp-fold" id="methods">
+    <summary><span class="wp-fold__txt"><b>07 · Methods &amp; knowledge sharing</b><span>Team rules, docs, videos and live sessions.</span></span></summary>
+    <div class="tdd-more__body">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Written rules that keep a <mark class="hl">Blueprint-first project</mark> healthy, and docs, videos and live sessions that <mark class="hl">pass on my knowledge</mark> and show how the game’s systems work.</p>
 
     <ul class="tdd-pills" aria-label="Methods">
@@ -509,6 +516,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
         </ul>
       </div>
     </details>
+    </div>
+  </details>
   </section>
 
   <!-- ===== Project details ===== -->
@@ -565,8 +574,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
   </footer>
 </main>
 
-<script src="../js/main.js?v=171" defer></script>
-<script src="../js/tdd.js?v=171" defer></script>
+<script src="../js/main.js?v=172" defer></script>
+<script src="../js/tdd.js?v=172" defer></script>
 <script src="../js/wolfpeak.js?v=1" defer></script>
 </body>
 </html>

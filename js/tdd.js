@@ -1,5 +1,5 @@
 /* Project Abyss TDD page: the document bar sticks under the site menu, lights up the section being read
-   and fills a progress line; following a link to a section opens nothing else, details stay as the reader left them. */
+   and fills a progress line; following a link to a folded section opens it, other details stay as the reader left them. */
 (() => {
   const bar = document.querySelector('[data-tdd-nav]');
   if (!bar) return;
@@ -14,10 +14,11 @@
     root.style.setProperty('--tdd-top', top + 'px');
     const line = top + bar.offsetHeight + 24;
     let cur = 0;
-    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= line + 40) cur = i; });
+    secs.forEach((s, i) => { const at = s.matches('section > h2 + details') ? s.parentNode : s; if (at.getBoundingClientRect().top <= line + 60) cur = i; }); // first folded line: count from its section title
     // the last section is short: the page ends before its title reaches the line, so light it once it is fully on screen
     const lastSec = secs[secs.length - 1].getBoundingClientRect();
-    if (lastSec.top < innerHeight && (lastSec.bottom <= innerHeight || scrollY + innerHeight >= root.scrollHeight - 4)) cur = secs.length - 1;
+    const folded = secs[secs.length - 1].matches('details:not([open])'); // folded lines sit together: no early light for the last one
+    if (!folded && lastSec.top < innerHeight && (lastSec.bottom <= innerHeight || scrollY + innerHeight >= root.scrollHeight - 4)) cur = secs.length - 1;
     links.forEach((a, i) => {
       const on = i === cur;
       if (on !== a.classList.contains('is-active')) {
@@ -40,5 +41,10 @@
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
   document.addEventListener('toggle', req, true);
+  // a link (or the address bar) pointing at a folded section unfolds it
+  const unfold = (hash) => { const d = hash.length > 1 && document.getElementById(hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) unfold(a.getAttribute('href')); });
+  addEventListener('hashchange', () => unfold(location.hash));
   update();
+  unfold(location.hash);
 })();
