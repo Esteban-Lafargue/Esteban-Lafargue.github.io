@@ -32,15 +32,13 @@
  "Integrated the tool into the <strong>main map</strong>.": "Intégrer l’outil à la <strong>map principale</strong>.",
  "<strong>Trained our Level Designer</strong>: Data Assets, density and position settings, generation in the map.": "<strong>Former notre Level Designer</strong> : Data Assets, paramètres de densité et de position, génération dans la map.",
  "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>What it enabled<span class=\"meta\">Level Design</span>": "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>Ce que ça a permis<span class=\"meta\">Level Design</span>",
- "<strong>Roni Poggioli</strong>, Level Designer, was then fully autonomous with the system.": "<strong>Roni Poggioli</strong>, Level Designer, a ensuite été totalement autonome sur ce système.",
  "Zones could be set up quickly, then <strong>iterated on</strong> for gameplay or level design.": "Des zones mises en place rapidement, puis <strong>itérées</strong> pour le gameplay ou le level design.",
- "The biome framework itself is Epic’s <a href=\"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine\">PCG Biome Core plugin ↗</a>": "Le framework de biomes est le <a href=\"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine\">plugin PCG Biome Core d’Epic ↗</a>",
- "View the PCG Graph": "Voir le PCG Graph",
- "Enlarge the PCG Graph": "Agrandir le PCG Graph",
  "The map in the editor: the turquoise and pink outlines are biome splines": "La map dans l’éditeur : les contours turquoise et roses sont les splines des biomes",
- "Light PCG Graph work: the <strong>rocks and trees generators</strong>, so biomes spawn Actors.": "Un peu de PCG Graph : les <strong>générateurs de rochers et d’arbres</strong>, pour que les biomes fassent spawn des Actors.",
- "My rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform": "Mon générateur de rochers : échantillonne le landscape dans la forme du biome, puis ajuste la transform de chaque point",
  "<span>04</span>PCG biomes": "<span>04</span>Biomes PCG",
  "<span>05</span>Lessons": "<span>05</span>Leçons",
- "<span>06</span>Details": "<span>06</span>Détails"
+ "<span>06</span>Details": "<span>06</span>Détails",
+ "The biome framework and its graphs come from Epic’s <a href=\"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine\">PCG Biome Core plugin ↗</a>": "Le framework de biomes et ses graphes viennent du <a href=\"https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine\">plugin PCG Biome Core d’Epic ↗</a>",
+ "Programmed the <strong>rocks and trees</strong> the biomes spawn.": "Programmer les <strong>rochers et les arbres</strong> que les biomes font spawn.",
+ "Light PCG Graph work on top of the plugin’s graphs, to spawn these <strong>Actors</strong>.": "Un peu de PCG Graph, à partir des graphes du plugin, pour faire spawn ces <strong>Actors</strong>.",
+ "<strong>Roni Poggioli</strong>, Level Designer, made the biome <strong>Data Assets</strong> and was fully autonomous with the system.": "<strong>Roni Poggioli</strong>, Level Designer, a réalisé les <strong>Data Assets</strong> des biomes et a été totalement autonome sur ce système."
 }
