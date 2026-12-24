@@ -278,6 +278,31 @@
 .entry__reel .reel__play { cursor: pointer; border-radius: 8px; }
 .entry__fig { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .entry__fig figcaption { font: 12px var(--mono); color: var(--text-faint); }
+/* foldable devlog (js/abyss.js, WIP test): older entries fold to one line, with a thumbnail and a teaser */
+.entry--fold summary { list-style: none; cursor: pointer; gap: 16px; min-height: 84px; }
+.entry--fold summary::-webkit-details-marker { display: none; }
+.entry--fold summary:focus-visible { outline: 2px solid var(--c); outline-offset: -3px; border-radius: inherit; }
+.entry__thumb { flex: none; display: grid; place-items: center; width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-soft); background: color-mix(in srgb, var(--c) 14%, #04080c); color: var(--c); font-size: 20px; }
+.entry__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.entry__sum { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.entry__teaser { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--font); font-size: 14px; font-weight: 400; line-height: 1.45; color: var(--text-muted); }
+.entry--fold .meta { flex: none; }
+.entry__chev { flex: none; width: 9px; height: 9px; margin: 0 6px 4px 2px; border: solid var(--c); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s; }
+.entry--fold.is-open .entry__chev { transform: translateY(4px) rotate(225deg); }
+.entry--fold.is-open summary { min-height: 52px; }
+.entry--fold.is-open .entry__thumb, .entry--fold.is-open .entry__teaser { display: none; }
+@media (hover: hover) { .entry--fold:not(.is-open):hover { border-color: color-mix(in srgb, var(--c) 70%, var(--line)); } }
+/* room kept for the media before it loads, so an opening card never jumps */
+.entry--fold .entry__media, .entry--fold .entry__fig img { height: auto; aspect-ratio: auto 16 / 9; }
+.devlog__more { align-self: center; }
+@media (max-width: 640px) {
+  .entry--fold summary { flex-wrap: wrap; position: relative; gap: 12px; padding-right: 40px; }
+  .entry--fold .entry__thumb { width: 84px; align-self: flex-start; }
+  .entry--fold .entry__sum { flex-basis: calc(100% - 96px); }
+  .entry--fold .entry__teaser { -webkit-line-clamp: 3; }
+  .entry--fold .meta { order: -1; flex-basis: 100%; margin: 0; }
+  .entry__chev { position: absolute; right: 12px; top: 50%; margin-top: -8px; }
+}
 
 /* ---------- Skills row, next case study ---------- */
 .skills-row { margin-top: 18px; }

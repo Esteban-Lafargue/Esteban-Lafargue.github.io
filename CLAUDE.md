@@ -33,7 +33,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=174' --include=*.html . | xargs sed -i 's/v=174/v=175/g'`). Version actuelle : **v=174**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=175' --include=*.html . | xargs sed -i 's/v=175/v=176/g'`). Version actuelle : **v=175**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -66,6 +66,7 @@ Home · Projects · Tutorials · About · Contact · FR · CV.
 Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de nouvelles pages ni améliorations. Rien n'est supprimé, tout est réversible.
 - **Mode WIP** : ajouter `?wip` à n'importe quelle URL réaffiche tout ce qui est masqué (contour pointillé orange + badge en bas à gauche) ; reste actif dans l'onglet ; `?wip=0` ou le badge pour sortir. Les visiteurs ne voient rien.
 - **Masquer** : attribut `data-wip hidden` sur l'élément (texte de remplacement éventuel : `data-wip-alt`, caché en mode WIP). Projets : `"hidden": true` dans `data/projects.json`. **Réafficher pour de bon** : retirer `hidden` / `"hidden": true`, puis `build_fr.py`.
+- Abyss : **devlog repliable** (24 déc. 2026, WIP, à valider par Esteban) : dernière entrée ouverte, plus anciennes repliées sur une ligne (vignette, titre, première phrase du texte, date), bouton « entrées plus anciennes » au-delà de 5 ; les médias ne se chargent qu'à l'ouverture. Publier = dans `js/abyss.js`, `fold = true` et retirer `log.dataset.wip`.
 - Kläppen (`klappen/`) : bloc des systèmes « soon » (Inventory & UI, Cabin validation). Bloc « Resource harvesting » avec clip de récolte (section Systems) publié le 24 déc. 2026, validé par Esteban. Tuile « HISM forest » supprimée : arbres et rochers étaient des Actors.
 - **Kläppen, relecture du 24 déc. 2026** (publiée pour les visiteurs le 24 déc., accord d’Esteban) : rôle en en-tête (`.case-hero__role`), 4 tuiles, cartes « En 30 secondes » en 2 × 2, trailer YouTube à côté de la vidéo de construction, domaines au lieu des étiquettes de métiers, plan PCG replié.
 - **Kläppen, section « PCG biomes »** (`#pcg`) publiée pour les visiteurs le 24 déc. 2026 (validée par Esteban) : styles `.pcg-` en fin de `css/case.css`, plugin Biome Core et ses graphes crédités à Epic, Data Assets des biomes faits par Roni, programmation des rochers et arbres par Esteban ; ne jamais écrire « mon générateur ».
