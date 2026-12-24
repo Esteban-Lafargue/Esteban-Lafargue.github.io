@@ -54,7 +54,7 @@
 <div class="eyebrow" data-stop="" style="margin-top:18px;--c:var(--ac)"><span aria-hidden="true" class="exec"></span>Projet de fin d’études</div>
 <h1>Kläppen<span class="dot">.</span></h1>
 <p class="case-hero__pitch">Un jeu de construction cozy et bienveillant, avec des éléments de bac à sable. Le joueur incarne un esprit de la forêt qui construit des cabanes pour abriter les animaux, en respectant les besoins propres à chacun.</p>
-<p class="case-hero__role" data-wip="" hidden=""><b>Mon rôle</b>J’ai conçu et programmé le système de construction et toute l’UI du jeu, et mis en place l’outil de biomes de notre Level Designer.</p>
+<p class="case-hero__role"><b>Mon rôle</b>J’ai conçu et programmé le système de construction et toute l’UI du jeu, et mis en place l’outil de biomes de notre Level Designer.</p>
 <div aria-label="Compétences" class="card__tags skills-row"><span class="chip">Blueprint</span><span class="chip">Data Tables</span><span class="chip">HISM</span><span class="chip">PCG</span><span class="chip">UMG</span><span class="chip">UX</span></div>
 <div class="case-hero__row">
 <a class="btn btn--primary" href="#systems">Découvrir les systèmes ↓</a>
@@ -67,14 +67,7 @@
 <div><dt>Moteur</dt><dd>Unreal Engine 5</dd></div>
 <div><dt>Contexte</dt><dd>Brassart · fin d’études</dd></div>
 </dl>
-<dl aria-label="Résultats clés" class="proof wp-proof reveal" data-wip-alt="">
-<div><dt><span>3</span></dt><dd>personnes, ~8 mois, projet de fin d’études</dd></div>
-<div><dt><span>19</span></dt><dd>pièces constructibles que les Designers modifient dans une Data Table</dd></div>
-<div><dt><span class="wp-proof__txt">HISM</span></dt><dd>les pièces éloignées deviennent des instances : moins d’acteurs lourds dans la map, aucune chute de FPS pendant la conversion</dd></div>
-<div><dt><span>8</span></dt><dd>étapes de construction, chacune avec vidéo et graphes Blueprint</dd></div>
-</dl>
-<!-- WIP 24 Dec 2026: new version, compare with ?wip. To publish: drop the [data-wip-alt] twin, remove data-wip hidden -->
-<dl aria-label="Résultats clés" class="proof wp-proof wp-proof--4 reveal" data-wip="" hidden="">
+<dl aria-label="Résultats clés" class="proof wp-proof wp-proof--4 reveal">
 <div><dt><span>19</span></dt><dd>pièces constructibles que les Designers modifient dans une Data Table</dd></div>
 <div><dt><span class="wp-proof__txt">UI</span></dt><dd>toute l’interface du jeu, affinée par les playtests</dd></div>
 <div><dt><span class="wp-proof__txt">PCG</span></dt><dd>des biomes que notre Level Designer a façonnés en autonomie</dd></div>
@@ -95,33 +88,7 @@
 </nav>
 <section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce que j’ai fait</span><span class="stitle__rule"></span></h2>
-<div class="tdd-keys" data-wip-alt="">
-<a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
-<span class="tdd-keycard__n">01</span>
-<b>Technical design</b>
-<span>Le <mark class="hl">système de construction</mark>, une <mark class="hl">Data Table</mark> de 19 pièces, le snapping avec une grille mathématique en secours, et la logique d’UI.</span>
-<span class="tdd-keycard__go">Mon rôle ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#role" style="--c:var(--pc)">
-<span class="tdd-keycard__n">02</span>
-<b>Gameplay / UX design</b>
-<span>Des interfaces affinées par les <mark class="hl">playtests</mark>, et une rotation réduite à des <mark class="hl">pas de 90°</mark> pour garder la construction confortable.</span>
-<span class="tdd-keycard__go">Mon rôle ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#systems" style="--c:var(--pc)">
-<span class="tdd-keycard__n">03</span>
-<b>Le Building System, en 8 étapes</b>
-<span>De l’inventaire au remboursement : snapping, pipeline de placement et une <mark class="hl">conversion HISM</mark> qui ne garde en acteurs que les pièces proches.</span>
-<span class="tdd-keycard__go">Ouvrir l’analyse ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#lessons" style="--c:var(--pc)">
-<span class="tdd-keycard__n">04</span>
-<b>Des leçons honnêtes</b>
-<span><mark class="hl">La liberté n’est pas la créativité</mark>, et <mark class="hl">optimiser pour le vrai besoin</mark>.</span>
-<span class="tdd-keycard__go">Leçons ▷</span>
-</a>
-</div>
-<div class="tdd-keys tdd-keys--2" data-wip="" hidden="">
+<div class="tdd-keys tdd-keys--2">
 <a class="node tdd-keycard reveal" href="building/" style="--c:var(--pc)">
 <span class="tdd-keycard__n">01</span>
 <b>Système de construction</b>
@@ -150,13 +117,7 @@
 </section>
 <!-- ===== Gameplay ===== -->
 <section aria-labelledby="trailer-title" class="tdd-sec" data-stop="" id="trailer-title-sec" style="--c:var(--pc);margin-top:72px">
-<div class="node reveal" data-wip-alt="" style="--c:var(--pc)">
-<div class="node__head"><span aria-hidden="true" class="node__icon">▶</span><span id="trailer-title">Gameplay · construction d’une cabane</span><span class="meta">38 s</span></div>
-<video class="demo" controls="" playsinline="" poster="../../assets/img/klappen/building-demo.jpg" preload="metadata">
-<source src="../../assets/video/klappen/building-demo.mp4" type="video/mp4"/>
-</video>
-</div>
-<div class="kl-videos" data-wip="" hidden="">
+<div class="kl-videos">
 <div class="node reveal" style="--c:var(--pc)">
 <div class="node__head"><span aria-hidden="true" class="node__icon">▶</span>Trailer · la boucle de jeu<span class="meta">YouTube</span></div>
 <div class="yt" data-poster="../../assets/img/klappen/card-key-art.jpg" data-title="Kläppen trailer" data-yt="Zq86D520lhQ">
@@ -173,26 +134,12 @@
 </section>
 <section aria-labelledby="role-title" id="role" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="role-title">Mon rôle</span><span class="stitle__rule"></span></h2>
-<div class="card__tags" data-wip-alt="" style="margin-bottom:24px">
-<span class="chip" style="--c:var(--pc)">Gameplay Programmer</span>
-<span class="chip" style="--c:var(--pc)">Technical Game Designer</span>
-<span class="chip" style="--c:var(--pc)">UI Programmer</span>
-<span class="chip" style="--c:var(--pc)">UX Designer</span>
-<span class="chip" style="--c:var(--pc)">Game Designer</span>
-</div>
-<p class="tdd-key" data-wip="" hidden=""><span class="tdd-key__tag">L’essentiel</span>Dans une équipe de 3, j’ai travaillé sur le <mark class="hl">technical design</mark>, le <mark class="hl">game design</mark> et l’<mark class="hl">UI / UX</mark>.</p>
-<!-- WIP: the same role, split into Technical design and Gameplay / UX design (replaces the block below in ?wip mode) -->
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Dans une équipe de 3, j’ai travaillé sur le <mark class="hl">technical design</mark>, le <mark class="hl">game design</mark> et l’<mark class="hl">UI / UX</mark>.</p>
 <div class="roles roles--split">
 <div class="node reveal role-side" style="--c:var(--pc)">
 <div class="node__head"><span aria-hidden="true" class="node__icon">⚙</span>Technical design<span class="meta">Systèmes · logique d’UI</span></div>
 <div class="node__body">
-<ul class="role-side__list" data-wip-alt="">
-<li>Les systèmes et mécaniques de gameplay principaux, à commencer par le <strong>système de construction</strong> : des intentions de design traduites en solutions techniques robustes et évolutives.</li>
-<li>19 pièces de construction dans une seule <strong>Data Table</strong>, modifiables par les Designers.</li>
-<li>Des points d’accroche, avec une <strong>grille mathématique virtuelle</strong> en secours, et des acteurs convertis en <strong>HISM</strong> au-delà de 2 000 unités.</li>
-<li>La structure de la logique d’UI, et son intégration aux systèmes de gameplay comme l’<strong>Inventory Menu</strong>.</li>
-</ul>
-<ul class="role-side__list" data-wip="" hidden="">
+<ul class="role-side__list">
 <li>Le <strong>système de construction</strong>, de l’inventaire au remboursement.</li>
 <li>La <strong>programmation de l’UI</strong>, reliée aux systèmes de gameplay comme l’Inventory Menu.</li>
 <li>La <strong>validation des cabanes des animaux</strong> : des line traces vérifient murs, sol, toit et décorations à proximité.</li>
@@ -205,16 +152,9 @@
 </div>
 </div>
 <div class="node reveal role-side" style="--c:var(--pc)">
-<div class="node__head" data-wip-alt=""><span aria-hidden="true" class="node__icon">◎</span>Gameplay / UX design<span class="meta">Joueur · playtests</span></div>
-<div class="node__head" data-wip="" hidden=""><span aria-hidden="true" class="node__icon">◎</span>Game design et UI / UX<span class="meta">Joueur · playtests</span></div>
+<div class="node__head"><span aria-hidden="true" class="node__icon">◎</span>Game design et UI / UX<span class="meta">Joueur · playtests</span></div>
 <div class="node__body">
-<ul class="role-side__list" data-wip-alt="">
-<li>Les décisions de Game Design : prototyper des fonctionnalités, itérer sur les mécaniques, garder chaque interaction du joueur fidèle à la vision et au ton du projet.</li>
-<li>Des interfaces pensées pour la <strong>clarté, l’accessibilité et le confort du joueur</strong>, affinées par les playtests.</li>
-<li>La rotation limitée à des <strong>pas de 90° sur un seul axe</strong> après les playtests, avec des variantes prédéfinies pour garder de la diversité visuelle.</li>
-<li>Un travail étroit avec les Designers et les Artistes, entre contraintes techniques, objectifs de design et expérience du joueur.</li>
-</ul>
-<ul class="role-side__list" data-wip="" hidden="">
+<ul class="role-side__list">
 <li>Le <strong>game design</strong> : prototyper des fonctionnalités et itérer sur les mécaniques.</li>
 <li><strong>Toute l’UI du jeu</strong>, pensée pour la clarté et le confort, puis affinée par les playtests.</li>
 <li>La rotation limitée à des <strong>pas de 90° sur un seul axe</strong> après les playtests, avec des variantes prédéfinies pour garder de la diversité visuelle.</li>
@@ -284,28 +224,7 @@
 <p>On nettoie, on ajuste, on régénère : le résultat se voit directement dans le niveau.</p>
 </li>
 </ol>
-<div class="node reveal pcg-map" data-wip-alt="" style="--c:var(--pc)">
-<div class="node__head"><span aria-hidden="true" class="node__icon">◎</span>Du plan à la map<span class="meta">Level Design</span></div>
-<div class="bp__list pcg-map__grid">
-<figure>
-<button aria-label="Agrandir le plan" class="bp__thumb" data-caption="Le plan : biomes forêt et rocheux, chemins, rivières et landmarks" data-full="../../assets/img/klappen/pcg/map-plan.jpg" type="button"><img alt="Le plan : biomes forêt et rocheux, chemins, rivières et landmarks" height="335" loading="lazy" src="../../assets/img/klappen/pcg/map-plan.jpg" width="338"/><span aria-hidden="true" class="bp__zoom">⤢ Agrandir</span></button>
-<figcaption>
-<ul class="pcg-legend">
-<li style="--k:#6a00ff">Biome forêt</li>
-<li style="--k:#ffd500">Biome rocheux</li>
-<li style="--k:#00fff0">Chemins</li>
-<li style="--k:#ff00ff">Rivières</li>
-<li class="is-dot" style="--k:#ff0000">Landmarks</li>
-</ul>
-</figcaption>
-</figure>
-<figure>
-<button aria-label="Agrandir la map dans l’éditeur" class="bp__thumb" data-caption="La map dans l’éditeur : les contours turquoise et roses sont les splines des biomes" data-full="../../assets/img/klappen/pcg/map-editor.jpg" type="button"><img alt="La map dans l’éditeur : les contours turquoise et roses sont les splines des biomes" height="1107" loading="lazy" src="../../assets/img/klappen/pcg/map-editor.jpg" width="1478"/><span aria-hidden="true" class="bp__zoom">⤢ Agrandir</span></button>
-<figcaption>La map dans l’éditeur : les contours turquoise et roses sont les splines des biomes</figcaption>
-</figure>
-</div>
-</div>
-<details class="tdd-more pcg-map" data-wip="" hidden="">
+<details class="tdd-more pcg-map">
 <summary>Du plan à la map</summary>
 <div class="bp__list pcg-map__grid">
 <figure>
