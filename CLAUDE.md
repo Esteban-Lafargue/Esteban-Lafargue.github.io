@@ -33,7 +33,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=169' --include=*.html . | xargs sed -i 's/v=169/v=170/g'`). Version actuelle : **v=169**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=170' --include=*.html . | xargs sed -i 's/v=170/v=171/g'`). Version actuelle : **v=170**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -67,6 +67,7 @@ Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de n
 - **Mode WIP** : ajouter `?wip` à n'importe quelle URL réaffiche tout ce qui est masqué (contour pointillé orange + badge en bas à gauche) ; reste actif dans l'onglet ; `?wip=0` ou le badge pour sortir. Les visiteurs ne voient rien.
 - **Masquer** : attribut `data-wip hidden` sur l'élément (texte de remplacement éventuel : `data-wip-alt`, caché en mode WIP). Projets : `"hidden": true` dans `data/projects.json`. **Réafficher pour de bon** : retirer `hidden` / `"hidden": true`, puis `build_fr.py`.
 - Kläppen (`klappen/`) : bloc des 4 systèmes « soon ».
+- Kläppen, relecture du 24 déc. 2026 (WIP, à valider par Esteban) : rôle en en-tête, tuiles, cartes « En 30 secondes », trailer YouTube, listes de rôles, plan PCG replié. Nouvelles versions en `data-wip hidden`, anciennes à côté en `data-wip-alt`. À la publication : supprimer les blocs `data-wip-alt` et retirer `data-wip hidden` des nouveaux (pas du bloc « soon »).
 - **Kläppen, section « PCG biomes »** (`#pcg`) publiée pour les visiteurs le 24 déc. 2026 (validée par Esteban) : styles `.pcg-` en fin de `css/case.css`, plugin Biome Core et ses graphes crédités à Epic, Data Assets des biomes faits par Roni, programmation des rochers et arbres par Esteban ; ne jamais écrire « mon générateur ».
 - Kläppen › Building (`klappen/building/`) : titre « Other systems in Kläppen » + les 4 systèmes « soon ».
 - Tutorials : section **« Course samples »** (`#courses`, 13 déc. 2026, **publiée pour les visiteurs le 13 déc.**, validée par Esteban ; la carte « Tiered Blueprint workshops · coming soon » a été supprimée) : 3 cours tirés de l'artefact « Unreal Course Studio » (Actor Components, Gamefeel, Event Dispatchers), slides rendues en images par le moteur de l'artefact (`assets/img/courses/<cours>/<en|fr>/NN.jpg`, vignettes `NN-t.jpg`), ouvertes dans la lightbox (§5, boutons `data-lb-open`) ; atelier Stamina + évaluations Dash & Charges et Jetpack & Fuel en PDF (`assets/docs/courses/<en|fr>/`, EN refaits dans le style des originaux). `build_fr.py` remplace `/en/` par `/fr/` dans tout chemin contenant `/courses/`.
