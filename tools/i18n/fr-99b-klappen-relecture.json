@@ -21,5 +21,8 @@
  "<strong>Game design</strong>: prototyping features and iterating on mechanics.": "Le <strong>game design</strong> : prototyper des fonctionnalités et itérer sur les mécaniques.",
  "<strong>All of the game’s UI</strong>, designed for clarity and comfort, then refined through playtests.": "<strong>Toute l’UI du jeu</strong>, pensée pour la clarté et le confort, puis affinée par les playtests.",
  "From the plan to the map": "Du plan à la map",
- "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>Game design and UI / UX<span class=\"meta\">Player · playtests</span>": "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>Game design et UI / UX<span class=\"meta\">Joueur · playtests</span>"
+ "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>Game design and UI / UX<span class=\"meta\">Player · playtests</span>": "<span aria-hidden=\"true\" class=\"node__icon\">◎</span>Game design et UI / UX<span class=\"meta\">Joueur · playtests</span>",
+ "<span class=\"pin\" aria-hidden=\"true\"></span>Actors only when they matter": "<span class=\"pin\" aria-hidden=\"true\"></span>Un Actor seulement quand il le faut",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>Actors only when they matter": "<span aria-hidden=\"true\" class=\"pin\"></span>Un Actor seulement quand il le faut",
+ "Our trees and rocks were all Actors: we got the result we wanted in little time. Today I would make them instances, and turn one into an Actor only when the player interacts with it, like my building pieces.<span class=\"lesson__more\">See the PCG biomes ▷</span>": "Nos arbres et nos rochers étaient tous des Actors : on a eu le résultat voulu en peu de temps. Aujourd’hui, j’en ferais des instances, converties en Actor une par une, seulement quand le joueur interagit avec, comme mes pièces de construction.<span class=\"lesson__more\">Voir les biomes PCG ▷</span>"
 }
