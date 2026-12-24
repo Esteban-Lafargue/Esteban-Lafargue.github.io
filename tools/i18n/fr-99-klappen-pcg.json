@@ -1,5 +1,4 @@
 {
- "<span>03+</span>PCG biomes": "<span>03+</span>Biomes PCG",
  "PCG biomes · zones we can iterate on": "Biomes PCG · des zones faciles à itérer",
  "<span class=\"tdd-key__tag\">Key point</span>We needed to set up zones fast and keep changing them, for <mark class=\"hl\">gameplay</mark> and for <mark class=\"hl\">level design</mark>. I learned Unreal’s PCG Biome Core plugin, integrated it into the main map and showed our Level Designer how to use it. He then worked with it <mark class=\"hl\">fully on his own</mark>.": "<span class=\"tdd-key__tag\">Point clé</span>On voulait mettre en place des zones rapidement et pouvoir les itérer, côté <mark class=\"hl\">gameplay</mark> comme côté <mark class=\"hl\">level design</mark>. J’ai appris le plugin PCG Biome Core d’Unreal, je l’ai intégré à la map principale et j’ai montré à notre Level Designer comment s’en servir. Il a ensuite été <mark class=\"hl\">totalement autonome</mark> dessus.",
  "<span aria-hidden=\"true\" class=\"node__icon\">▶</span>One field changed, one zone updated<span class=\"meta\">DA_River_Asset</span>": "<span aria-hidden=\"true\" class=\"node__icon\">▶</span>Un champ modifié, une zone mise à jour<span class=\"meta\">DA_River_Asset</span>",
@@ -40,5 +39,8 @@
  "Enlarge the PCG Graph": "Agrandir le PCG Graph",
  "The map in the editor: the turquoise and pink outlines are biome splines": "La map dans l’éditeur : les contours turquoise et roses sont les splines des biomes",
  "Light PCG Graph work: the <strong>rocks and trees generators</strong>, so biomes spawn Actors.": "Un peu de PCG Graph : les <strong>générateurs de rochers et d’arbres</strong>, pour que les biomes fassent spawn des Actors.",
- "My rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform": "Mon générateur de rochers : échantillonne le landscape dans la forme du biome, puis ajuste la transform de chaque point"
+ "My rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform": "Mon générateur de rochers : échantillonne le landscape dans la forme du biome, puis ajuste la transform de chaque point",
+ "<span>04</span>PCG biomes": "<span>04</span>Biomes PCG",
+ "<span>05</span>Lessons": "<span>05</span>Leçons",
+ "<span>06</span>Details": "<span>06</span>Détails"
 }
