@@ -11,5 +11,8 @@
  "The goal is above the slab. Same recovery, this time <mark class=\"hl\">vertically</mark>: it backs out from underneath, then goes up.": "Le but est au-dessus de la dalle. Même solution, cette fois <mark class=\"hl\">à la verticale</mark> : elle se dégage par-dessous, puis remonte.",
  "It goes <mark class=\"hl\">around the edge</mark> instead of swimming into it.": "Elle <mark class=\"hl\">contourne le bord</mark> au lieu de foncer dedans.",
  "The small one is too narrow for its body: it picks <mark class=\"hl\">the wide one</mark>.": "Le petit est trop étroit pour son corps : elle choisit <mark class=\"hl\">le large</mark>.",
- "It <mark class=\"hl\">weaves between the poles</mark> to reach its goal.": "Elle <mark class=\"hl\">slalome entre les poteaux</mark> jusqu’à son but."
+ "It <mark class=\"hl\">weaves between the poles</mark> to reach its goal.": "Elle <mark class=\"hl\">slalome entre les poteaux</mark> jusqu’à son but.",
+ "Previous test": "Test précédent",
+ "Next test": "Test suivant",
+ "Choose a test": "Choisir un test"
 }

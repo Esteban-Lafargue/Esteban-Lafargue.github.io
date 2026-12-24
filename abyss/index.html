@@ -52,21 +52,38 @@
     .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
     .ab-doc__body b { font-size: 20px; }
     .ab-doc__body > span:not(.tdd-keycard__go) { color: var(--text-muted); }
-    .ab-tests { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-    .ab-test { grid-column: span 2; margin: 0; overflow: hidden; }
-    .ab-test--main { grid-column: span 3; }
+    .ab-tests { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+    .ab-stage { overflow: hidden; touch-action: pan-y; }
+    .ab-test { margin: 0; }
+    .js .ab-test:not(.is-on) { display: none; }
     .ab-test .reel__wrap, .ab-test video { display: block; width: 100%; }
     .ab-test video { aspect-ratio: 1280 / 806; background: #04101c; object-fit: cover; }
     .ab-test .reel__play { background: none; }
-    .ab-test .reel__play .yt__play { transform: scale(.72); }
-    .ab-test .reel__play:hover .yt__play, .ab-test .reel__play:focus-visible .yt__play { transform: scale(.85); }
+    .ab-test .reel__play .yt__play { transform: scale(.9); }
+    .ab-test .reel__play:hover .yt__play, .ab-test .reel__play:focus-visible .yt__play { transform: scale(1.05); }
     .ab-test .reel__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .ab-test figcaption { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 18px; }
-    .ab-test figcaption b { font-size: 17px; line-height: 1.35; }
-    .ab-test figcaption span { font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    .ab-test figcaption { display: flex; flex-direction: column; gap: 6px; padding: 16px 140px 18px 20px; min-height: 96px; box-sizing: border-box; }
+    .ab-test figcaption b { font-size: 18px; line-height: 1.35; }
+    .ab-test figcaption span { font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+    .ab-stage { position: relative; }
+    .ab-arrows { position: absolute; right: 16px; bottom: 26px; display: flex; gap: 8px; }
+    .no-js .ab-arrows, .no-js .ab-picks { display: none; }
+    .ab-arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); background: color-mix(in srgb, var(--pc) 10%, transparent); color: var(--pc); font-size: 18px; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+    .ab-arrows button:hover, .ab-arrows button:focus-visible { background: var(--pc); color: #050505; }
+    .ab-picks { display: flex; flex-direction: column; gap: 10px; }
+    .ab-pick { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 1px solid var(--line-soft); border-radius: 10px; background: color-mix(in srgb, var(--pc) 4%, #070a14); color: var(--text); font: 500 15px/1.3 inherit; font-family: inherit; text-align: left; cursor: pointer; transition: border-color .2s, background .2s; }
+    .ab-pick img { flex: 0 0 104px; width: 104px; aspect-ratio: 1280 / 806; object-fit: cover; border-radius: 6px; opacity: .7; transition: opacity .2s; }
+    .ab-pick:hover, .ab-pick:focus-visible { border-color: var(--pc); }
+    .ab-pick:hover img, .ab-pick[aria-current] img { opacity: 1; }
+    .ab-pick[aria-current] { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 14%, #070a14); color: var(--text-strong); }
     @media (max-width: 760px) {
-      .ab-tests { grid-template-columns: 1fr; }
-      .ab-test, .ab-test--main { grid-column: auto; }
+      .ab-tests { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .ab-test figcaption { padding: 14px 16px 74px; min-height: 196px; }
+      .ab-arrows { right: 14px; bottom: 14px; }
+      .ab-picks { flex-direction: row; gap: 6px; }
+      .ab-pick { flex: 1 1 0; min-width: 0; padding: 3px; }
+      .ab-pick img { flex: 1 1 auto; width: 100%; height: 46px; aspect-ratio: auto; }
+      .ab-pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       .ab-now { grid-template-columns: 1fr; }
       .ab-now__card--log { flex-direction: column; }
       .ab-now__media { flex: none; width: 100%; }
@@ -167,27 +184,37 @@
   <section id="tests" class="tdd-sec tdd-sec--first" aria-labelledby="tests-title" data-wip hidden>
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tests-title">Navigation tests</span><span class="stitle__rule"></span></h2>
     <p class="lead prose" style="margin:0 0 24px">One test creature, five obstacles, no NavMesh. The panel shows what its AI is doing: its state, its distance to the goal and the dead ends it remembers.</p>
-    <div class="ab-tests">
-      <figure class="node ab-test ab-test--main reveal" style="--c:var(--pc)">
-        <video controls playsinline preload="none" data-poster="../assets/img/abyss/2026-12-24.jpg" aria-label="U-shaped trap"><source src="../assets/video/abyss/2026-12-24.mp4" type="video/mp4"></video>
-        <figcaption><b>U-shaped trap</b><span>It gets stuck, <mark class="hl">hesitates</mark>, remembers the dead end, then swims back out and around.</span></figcaption>
-      </figure>
-      <figure class="node ab-test ab-test--main reveal" style="--c:var(--pc)">
-        <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-slab.jpg" aria-label="Slab overhead"><source src="../assets/video/abyss/nav-slab.mp4" type="video/mp4"></video>
-        <figcaption><b>Slab overhead</b><span>The goal is above the slab. Same recovery, this time <mark class="hl">vertically</mark>: it backs out from underneath, then goes up.</span></figcaption>
-      </figure>
-      <figure class="node ab-test reveal" style="--c:var(--pc)">
-        <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-wall.jpg" aria-label="Wall"><source src="../assets/video/abyss/nav-wall.mp4" type="video/mp4"></video>
-        <figcaption><b>Wall</b><span>It goes <mark class="hl">around the edge</mark> instead of swimming into it.</span></figcaption>
-      </figure>
-      <figure class="node ab-test reveal" style="--c:var(--pc)">
-        <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-holes.jpg" aria-label="Two holes"><source src="../assets/video/abyss/nav-holes.mp4" type="video/mp4"></video>
-        <figcaption><b>Two holes</b><span>The small one is too narrow for its body: it picks <mark class="hl">the wide one</mark>.</span></figcaption>
-      </figure>
-      <figure class="node ab-test reveal" style="--c:var(--pc)">
-        <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-forest.jpg" aria-label="Pole forest"><source src="../assets/video/abyss/nav-forest.mp4" type="video/mp4"></video>
-        <figcaption><b>Pole forest</b><span>It <mark class="hl">weaves between the poles</mark> to reach its goal.</span></figcaption>
-      </figure>
+    <div class="ab-tests reveal" data-ab-tests>
+      <div class="node ab-stage" style="--c:var(--pc)">
+        <figure class="ab-test is-on">
+          <video controls playsinline preload="none" data-poster="../assets/img/abyss/2026-12-24.jpg" aria-label="U-shaped trap"><source src="../assets/video/abyss/2026-12-24.mp4" type="video/mp4"></video>
+          <figcaption><b>U-shaped trap</b><span>It gets stuck, <mark class="hl">hesitates</mark>, remembers the dead end, then swims back out and around.</span></figcaption>
+        </figure>
+        <figure class="ab-test">
+          <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-slab.jpg" aria-label="Slab overhead"><source src="../assets/video/abyss/nav-slab.mp4" type="video/mp4"></video>
+          <figcaption><b>Slab overhead</b><span>The goal is above the slab. Same recovery, this time <mark class="hl">vertically</mark>: it backs out from underneath, then goes up.</span></figcaption>
+        </figure>
+        <figure class="ab-test">
+          <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-wall.jpg" aria-label="Wall"><source src="../assets/video/abyss/nav-wall.mp4" type="video/mp4"></video>
+          <figcaption><b>Wall</b><span>It goes <mark class="hl">around the edge</mark> instead of swimming into it.</span></figcaption>
+        </figure>
+        <figure class="ab-test">
+          <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-holes.jpg" aria-label="Two holes"><source src="../assets/video/abyss/nav-holes.mp4" type="video/mp4"></video>
+          <figcaption><b>Two holes</b><span>The small one is too narrow for its body: it picks <mark class="hl">the wide one</mark>.</span></figcaption>
+        </figure>
+        <figure class="ab-test">
+          <video controls playsinline preload="none" data-poster="../assets/img/abyss/nav-forest.jpg" aria-label="Pole forest"><source src="../assets/video/abyss/nav-forest.mp4" type="video/mp4"></video>
+          <figcaption><b>Pole forest</b><span>It <mark class="hl">weaves between the poles</mark> to reach its goal.</span></figcaption>
+        </figure>
+        <div class="ab-arrows"><button type="button" data-ab-step="-1" aria-label="Previous test">◂</button><button type="button" data-ab-step="1" aria-label="Next test">▸</button></div>
+      </div>
+      <div class="ab-picks" role="group" aria-label="Choose a test">
+        <button type="button" class="ab-pick" aria-current="true"><img src="../assets/img/abyss/2026-12-24.jpg" alt="" loading="lazy"><span>U-shaped trap</span></button>
+        <button type="button" class="ab-pick"><img src="../assets/img/abyss/nav-slab.jpg" alt="" loading="lazy"><span>Slab overhead</span></button>
+        <button type="button" class="ab-pick"><img src="../assets/img/abyss/nav-wall.jpg" alt="" loading="lazy"><span>Wall</span></button>
+        <button type="button" class="ab-pick"><img src="../assets/img/abyss/nav-holes.jpg" alt="" loading="lazy"><span>Two holes</span></button>
+        <button type="button" class="ab-pick"><img src="../assets/img/abyss/nav-forest.jpg" alt="" loading="lazy"><span>Pole forest</span></button>
+      </div>
     </div>
   </section>
 
@@ -316,6 +343,40 @@
     io.unobserve(e.target); e.target.poster = e.target.dataset.poster;
   }), { rootMargin: '600px 0px' });
   document.querySelectorAll('.ab-test video[data-poster]').forEach((v) => io.observe(v));
+})();
+/* navigation tests: one player, pick a test in the list, use the arrows or swipe.
+   Picking a test plays it; arrows and swipes keep playing only if a video was already playing. */
+(() => {
+  const box = document.querySelector('[data-ab-tests]'); if (!box) return;
+  const stage = box.querySelector('.ab-stage');
+  const slides = [...box.querySelectorAll('.ab-test')], picks = [...box.querySelectorAll('.ab-pick')];
+  let cur = 0;
+  const go = (n, play) => {
+    n = (n + slides.length) % slides.length;
+    const old = slides[cur].querySelector('video'), v = slides[n].querySelector('video');
+    const was = !old.paused && !old.ended;
+    if (n !== cur) {
+      old.pause();
+      slides[cur].classList.remove('is-on'); slides[n].classList.add('is-on');
+      picks[cur].removeAttribute('aria-current'); picks[n].setAttribute('aria-current', 'true');
+      cur = n;
+    }
+    if (play || was) { v.controls = true; v.currentTime = 0; v.play().catch(() => {}); }
+  };
+  picks.forEach((b, i) => b.addEventListener('click', () => go(i, true)));
+  box.querySelectorAll('[data-ab-step]').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.abStep))));
+  let x0 = null, y0 = 0;
+  stage.addEventListener('touchstart', (e) => {
+    const t = e.touches[0], r = slides[cur].querySelector('video').getBoundingClientRect();
+    // the bottom of a playing video is its seek bar: dragging there must not change test
+    const seek = slides[cur].querySelector('video').controls && t.clientY > r.bottom - 60 && t.clientY < r.bottom;
+    x0 = e.touches.length === 1 && !seek ? t.clientX : null; y0 = t.clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 })();
 /* abyss v2 test: "Where it's at" panel, from data/abyss.json */
 (() => {
