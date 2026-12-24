@@ -1389,7 +1389,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { prev = performance.now(); requestAnimationFrame(draw); } });
 })();
 
-/* 20. Immersion (published 25 Nov 2026): optional ambient sound, on by default since 18 Dec 2026 (starts at the first gesture), made by the browser (no audio file).
+/* 20. Immersion (published 25 Nov 2026): optional ambient sound, off by default since 24 Dec 2026 (the button turns it on; the choice is remembered), made by the browser (no audio file).
        Kläppen forest (leaves + birds), Flying AI wind, Abyss underwater (muffled, deeper as you scroll, bubbles),
        WolfPeak cold wind, other pages a soft pad. The choice follows you from page to page (localStorage).
        Seamless pages: while the sound plays, a click on an internal link opens the next page in a full-screen frame
@@ -1578,9 +1578,9 @@
   // leaving the site or reloading: a short fade instead of a hard cut
   addEventListener('pagehide', () => { if (ctx && on) master.gain.setTargetAtTime(0, ctx.currentTime, .09); });
   addEventListener('pageshow', (e) => { if (e.persisted && on && ctx) ctx.resume().then(fadeIn); });
-  // on by default since 18 Dec 2026 (Esteban's choice), unless the visitor switched it off ('0' saved):
-  // start right away if the browser allows it, otherwise on the first click, tap or key
-  let was = true; try { was = localStorage.getItem('amb') !== '0'; } catch (err) { /* private mode */ }
+  // off by default since 24 Dec 2026 (Esteban's choice: no surprise sound for a recruiter); a visitor who switched it on
+  // ('1' saved) gets it back: start right away if the browser allows it, otherwise on the first click, tap or key
+  let was = false; try { was = localStorage.getItem('amb') === '1'; } catch (err) { /* private mode */ }
   label(false);
   if (was) {
     on = true; ensure(); crossfade(currentTheme());
