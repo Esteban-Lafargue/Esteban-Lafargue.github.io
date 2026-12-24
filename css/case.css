@@ -786,7 +786,7 @@
 .step__text .why b { margin-bottom: 6px; }
 @media (max-width: 640px) { .wp-eqs .lb { font-size: 17px; } .wp-eqs .lb--r { display: none; } }
 
-/* ---------- Kläppen: PCG biomes section (WIP, 24 Dec 2026) ---------- */
+/* ---------- Kläppen: PCG biomes section (24 Dec 2026) ---------- */
 .pcg-main { padding: 18px 22px 20px; }
 .pcg-main p { margin: 14px 0 0; }
 .pcg-main code { font: 14px var(--mono); color: var(--text-strong); background: #ffffff0f; padding: 1px 6px; border-radius: 4px; }
