@@ -53,7 +53,21 @@
     .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
     .ab-doc__body b { font-size: 20px; }
     .ab-doc__body > span:not(.tdd-keycard__go) { color: var(--text-muted); }
+    .ab-tests { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .ab-test { grid-column: span 2; margin: 0; overflow: hidden; }
+    .ab-test--main { grid-column: span 3; }
+    .ab-test .reel__wrap, .ab-test video { display: block; width: 100%; }
+    .ab-test video { aspect-ratio: 1280 / 806; background: #04101c; object-fit: cover; }
+    .ab-test .reel__play { background: none; }
+    .ab-test .reel__play .yt__play { transform: scale(.72); }
+    .ab-test .reel__play:hover .yt__play, .ab-test .reel__play:focus-visible .yt__play { transform: scale(.85); }
+    .ab-test .reel__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ab-test figcaption { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 18px; }
+    .ab-test figcaption b { font-size: 17px; line-height: 1.35; }
+    .ab-test figcaption span { font-size: 14px; line-height: 1.6; color: var(--text-muted); }
     @media (max-width: 760px) {
+      .ab-tests { grid-template-columns: 1fr; }
+      .ab-test, .ab-test--main { grid-column: auto; }
       .ab-now { grid-template-columns: 1fr; }
       .ab-now__card--log { flex-direction: column; }
       .ab-now__media { flex: none; width: 100%; }
@@ -105,6 +119,7 @@
 <nav aria-label="Breakdown" class="tdd-nav" data-tdd-nav="">
 <div class="tdd-nav__inner">
 <a href="#now"><span>00</span>Où en est le projet</a>
+<a data-wip="" hidden="" href="#tests"><span aria-hidden="true">▶</span>Tests de navigation</a>
 <a href="#results"><span>01</span>En 30 secondes</a>
 <a href="#plan"><span>02</span>Expérience</a>
 <a href="#roadmap"><span>03</span>Feuille de route</a>
@@ -140,6 +155,33 @@
 <span class="tdd-keycard__go">Lire et regarder ▷</span>
 </span>
 </a>
+</div>
+</section>
+<!-- WIP (24 Dec 2026): waiting for Esteban's go before it shows to visitors -->
+<section aria-labelledby="tests-title" class="tdd-sec tdd-sec--first" data-wip="" hidden="" id="tests">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tests-title">Tests de navigation</span><span class="stitle__rule"></span></h2>
+<p class="lead prose" style="margin:0 0 24px">Une créature de test, cinq obstacles, pas de NavMesh. Le panneau montre ce que fait son IA : son état, sa distance au but et les culs-de-sac qu’elle a mémorisés.</p>
+<div class="ab-tests">
+<figure class="node ab-test ab-test--main reveal" style="--c:var(--pc)">
+<video aria-label="Piège en U" controls="" data-poster="../../assets/img/abyss/2026-12-24.jpg" playsinline="" preload="none"><source src="../../assets/video/abyss/2026-12-24.mp4" type="video/mp4"/></video>
+<figcaption><b>Piège en U</b><span>Elle se bloque, <mark class="hl">hésite</mark>, mémorise le cul-de-sac, puis ressort et fait le tour.</span></figcaption>
+</figure>
+<figure class="node ab-test ab-test--main reveal" style="--c:var(--pc)">
+<video aria-label="Dalle au-dessus" controls="" data-poster="../../assets/img/abyss/nav-slab.jpg" playsinline="" preload="none"><source src="../../assets/video/abyss/nav-slab.mp4" type="video/mp4"/></video>
+<figcaption><b>Dalle au-dessus</b><span>Le but est au-dessus de la dalle. Même solution, cette fois <mark class="hl">à la verticale</mark> : elle se dégage par-dessous, puis remonte.</span></figcaption>
+</figure>
+<figure class="node ab-test reveal" style="--c:var(--pc)">
+<video aria-label="Mur" controls="" data-poster="../../assets/img/abyss/nav-wall.jpg" playsinline="" preload="none"><source src="../../assets/video/abyss/nav-wall.mp4" type="video/mp4"/></video>
+<figcaption><b>Mur</b><span>Elle <mark class="hl">contourne le bord</mark> au lieu de foncer dedans.</span></figcaption>
+</figure>
+<figure class="node ab-test reveal" style="--c:var(--pc)">
+<video aria-label="Deux trous" controls="" data-poster="../../assets/img/abyss/nav-holes.jpg" playsinline="" preload="none"><source src="../../assets/video/abyss/nav-holes.mp4" type="video/mp4"/></video>
+<figcaption><b>Deux trous</b><span>Le petit est trop étroit pour son corps : elle choisit <mark class="hl">le large</mark>.</span></figcaption>
+</figure>
+<figure class="node ab-test reveal" style="--c:var(--pc)">
+<video aria-label="Forêt de poteaux" controls="" data-poster="../../assets/img/abyss/nav-forest.jpg" playsinline="" preload="none"><source src="../../assets/video/abyss/nav-forest.mp4" type="video/mp4"/></video>
+<figcaption><b>Forêt de poteaux</b><span>Elle <mark class="hl">slalome entre les poteaux</mark> jusqu’à son but.</span></figcaption>
+</figure>
 </div>
 </section>
 <section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
@@ -251,6 +293,14 @@
 <script defer="" src="../../js/main.js?v=174"></script>
 <script defer="" src="../../js/tdd.js?v=174"></script>
 <script>
+/* navigation tests: posters load only when the block comes near the screen (never while it is hidden) */
+(() => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target); e.target.poster = e.target.dataset.poster;
+  }), { rootMargin: '600px 0px' });
+  document.querySelectorAll('.ab-test video[data-poster]').forEach((v) => io.observe(v));
+})();
 /* abyss v2 test: "Where it's at" panel, from data/abyss.json */
 (() => {
   const box = document.querySelector('[data-ab-now]'); if (!box) return;
