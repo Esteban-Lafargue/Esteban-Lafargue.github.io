@@ -2,7 +2,7 @@
  "<b>My part</b>I designed and programmed the building system and the whole game UI, and set up the biome tool our Level Designer used.": "<b>Mon rôle</b>J’ai conçu et programmé le système de construction et toute l’UI du jeu, et mis en place l’outil de biomes de notre Level Designer.",
  "all of the game’s interface, refined through playtests": "toute l’interface du jeu, affinée par les playtests",
  "biomes our Level Designer shaped on his own": "des biomes que notre Level Designer a façonnés en autonomie",
- "distant pieces become instances, with no FPS drop during the conversion": "les pièces éloignées deviennent des instances, sans chute de FPS pendant la conversion",
+ "distant pieces become instances, then actors again when the player comes close": "les pièces éloignées deviennent des instances, puis redeviennent des acteurs quand le joueur approche",
  "Snapping, placement pipeline and refund: the core of the game, explained in <mark class=\"hl\">8 steps</mark>.": "Snapping, pipeline de placement et remboursement : le cœur du jeu, expliqué en <mark class=\"hl\">8 étapes</mark>.",
  "Game design and UI / UX": "Game design et UI / UX",
  "The whole interface, and rotation cut to <mark class=\"hl\">90° steps</mark> after playtests to keep building comfortable.": "Toute l’interface, et une rotation réduite à des <mark class=\"hl\">pas de 90°</mark> après les playtests pour garder la construction confortable.",

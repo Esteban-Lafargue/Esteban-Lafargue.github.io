@@ -1,5 +1,5 @@
 {
- "distant pieces become instances: fewer heavy actors in the map, no FPS drop during the conversion": "les pièces éloignées deviennent des instances : moins d’acteurs lourds dans la map, aucune chute de FPS pendant la conversion",
+ "distant pieces become instances: fewer heavy actors in the map": "les pièces éloignées deviennent des instances : moins d’acteurs lourds dans la map",
  "From inventory to refund: snapping, placement pipeline and an <mark class=\"hl\">HISM conversion</mark> that keeps only nearby pieces as full actors.": "De l’inventaire au remboursement : snapping, pipeline de placement et une <mark class=\"hl\">conversion HISM</mark> qui ne garde en acteurs que les pièces proches.",
  "From picking a piece in the inventory to removing it with a refund: snapping, a math grid fallback, a two-stage placement pipeline, and an HISM conversion that keeps only nearby pieces as full actors.": "Du choix d’une pièce dans l’inventaire à sa suppression avec remboursement : snapping, grille mathématique de secours, pipeline de placement en deux étapes et conversion HISM qui ne garde en acteurs que les pièces proches.",
  "<span class=\"pin is-live\" style=\"--c:var(--pc)\"></span>HISM conversion checked in Unreal Insights": "<span class=\"pin is-live\" style=\"--c:var(--pc)\"></span>Conversion HISM vérifiée dans Unreal Insights",
