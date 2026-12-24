@@ -4,7 +4,7 @@
   const bar = document.querySelector('[data-tdd-nav]');
   if (!bar) return;
   const nav = document.querySelector('.nav');
-  const links = [...bar.querySelectorAll('a[href^="#"]')];
+  const links = [...bar.querySelectorAll('a[href^="#"]')].filter((a) => !a.hidden); // hidden = WIP section, not on the page for visitors
   const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const root = document.documentElement;
   let ticking = false;

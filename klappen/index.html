@@ -23,9 +23,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=166">
-  <link rel="stylesheet" href="../css/case.css?v=166">
-  <link rel="stylesheet" href="../css/da.css?v=166">
+  <link rel="stylesheet" href="../css/style.css?v=167">
+  <link rel="stylesheet" href="../css/case.css?v=167">
+  <link rel="stylesheet" href="../css/da.css?v=167">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}if(!s.getItem('booted')&&!h.classList.contains('is-arriving'))h.classList.add('fx-preboot')}catch(e){}</script>
 </head>
 <body>
@@ -83,6 +83,7 @@
       <a href="#trailer-title-sec"><span>01</span>Gameplay</a>
       <a href="#role"><span>02</span>My role</a>
       <a href="#systems"><span>03</span>Systems</a>
+      <a href="#pcg" data-wip hidden><span>03+</span>PCG biomes</a>
       <a href="#lessons"><span>04</span>Lessons</a>
       <a href="#details"><span>05</span>Details</a>
     </div>
@@ -191,12 +192,103 @@
     </a>
 
     <div class="sys__grid" data-wip hidden>
-        <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>PCG per biome<span class="meta">soon</span></div><div class="node__body">Procedural resources placed per biome.</div></div>
         <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>HISM forest<span class="meta">soon</span></div><div class="node__body">Interactive trees and rocks rendered as instances.</div></div>
         <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Inventory &amp; UI<span class="meta">soon</span></div><div class="node__body">Construction inventory, menus and resource feedback.</div></div>
         <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Resource harvesting<span class="meta">soon</span></div><div class="node__body">Collecting wood and stone to fund each build.</div></div>
         <div class="sys sys--soon node" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Cabin validation<span class="meta">soon</span></div><div class="node__body">Line traces on every side tell each animal whether its cabin has walls, a floor, a roof and decorations nearby.</div></div>
     </div>
+  </section>
+
+  <!-- ===== PCG biomes (WIP, 24 Dec 2026: hidden for visitors until Esteban validates it) ===== -->
+  <section id="pcg" aria-labelledby="pcg-title" style="margin-top:96px" data-wip hidden>
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="pcg-title">PCG biomes · zones we can iterate on</span><span class="stitle__rule"></span></h2>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>We needed to set up zones fast and keep changing them, for <mark class="hl">gameplay</mark> and for <mark class="hl">level design</mark>. I learned Unreal’s PCG Biome Core plugin, integrated it into the main map and showed our Level Designer how to use it. He then worked with it <mark class="hl">fully on his own</mark>.</p>
+
+    <article class="node step reveal" style="--c:var(--pc)">
+      <div class="node__head"><span class="node__icon" aria-hidden="true">▶</span>One field changed, one zone updated<span class="meta">DA_River_Asset</span></div>
+      <div class="pcg-main">
+        <div class="media"><video class="loop" muted loop playsinline preload="none" poster="../assets/img/klappen/pcg/pcg-swap.jpg" aria-label="In the biome Data Asset, BP_Rock is replaced with BP_Tree and the whole zone turns from rocks to trees"><source src="../assets/video/klappen/pcg-swap.mp4" type="video/mp4"></video></div>
+        <p>In the biome’s Data Asset, <code>BP_Rock</code> becomes <code>BP_Tree</code>: the whole zone regenerates, with no manual placement.</p>
+      </div>
+    </article>
+
+    <ol class="pcg-flow">
+      <li class="node reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="pcg-n">1</span>Draw the zone<span class="meta">Spline</span></div>
+        <div class="media"><video class="loop" muted loop playsinline preload="none" poster="../assets/img/klappen/pcg/pcg-spline.jpg" aria-label="Moving the biome spline: the rocks follow the zone"><source src="../assets/video/klappen/pcg-spline.mp4" type="video/mp4"></video></div>
+        <p>A spline sets the biome’s outline. Move it and the content follows.</p>
+      </li>
+      <li class="node reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="pcg-n">2</span>Choose what fills it<span class="meta">Data Asset</span></div>
+        <dl class="pcg-da" aria-label="DA_River_Asset">
+          <div><dt>Weight</dt><dd>1.0</dd></div>
+          <div><dt>Generator</dt><dd>Shared_Trees</dd></div>
+          <div class="is-key"><dt>Actor</dt><dd>BP_Rock → BP_Tree</dd></div>
+        </dl>
+        <p>A Data Asset lists what the biome spawns, and which generator spreads it.</p>
+      </li>
+      <li class="node reveal" style="--c:var(--pc)">
+        <div class="node__head"><span class="pcg-n">3</span>Generate in the map<span class="meta">Editor</span></div>
+        <div class="media"><video class="loop" muted loop playsinline preload="none" poster="../assets/img/klappen/pcg/pcg-generate.jpg" aria-label="Cleaning up the zone, then generating it again in the editor"><source src="../assets/video/klappen/pcg-generate.mp4" type="video/mp4"></video></div>
+        <p>Clean up, adjust, generate again: the result shows right in the level.</p>
+      </li>
+    </ol>
+
+    <div class="node reveal pcg-map" style="--c:var(--pc)">
+      <div class="node__head"><span class="node__icon" aria-hidden="true">◎</span>From the plan to the map<span class="meta">Level Design</span></div>
+      <div class="bp__list pcg-map__grid">
+        <figure>
+          <button type="button" class="bp__thumb" data-full="../assets/img/klappen/pcg/map-plan.jpg" data-caption="The plan: forest and rocky biomes, paths, rivers and landmarks" aria-label="Enlarge the plan"><img src="../assets/img/klappen/pcg/map-plan.jpg" alt="The plan: forest and rocky biomes, paths, rivers and landmarks" width="338" height="335" loading="lazy"><span class="bp__zoom" aria-hidden="true">⤢ Enlarge</span></button>
+          <figcaption>
+            <ul class="pcg-legend">
+              <li style="--k:#6a00ff">Forest biome</li>
+              <li style="--k:#ffd500">Rocky biome</li>
+              <li style="--k:#00fff0">Paths</li>
+              <li style="--k:#ff00ff">Rivers</li>
+              <li style="--k:#ff0000" class="is-dot">Landmarks</li>
+            </ul>
+          </figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="bp__thumb" data-full="../assets/img/klappen/pcg/map-editor.jpg" data-caption="The map in the editor: the turquoise and pink outlines are biome splines" aria-label="Enlarge the map in the editor"><img src="../assets/img/klappen/pcg/map-editor.jpg" alt="The map in the editor: the turquoise and pink outlines are biome splines" width="1478" height="1107" loading="lazy"><span class="bp__zoom" aria-hidden="true">⤢ Enlarge</span></button>
+          <figcaption>The map in the editor: the turquoise and pink outlines are biome splines</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="roles roles--split pcg-roles">
+      <div class="node reveal role-side" style="--c:var(--pc)">
+        <div class="node__head"><span class="node__icon" aria-hidden="true">⚙</span>What I did<span class="meta">Technical design</span></div>
+        <div class="node__body">
+          <ul class="role-side__list">
+            <li>Researched and <strong>learned the plugin</strong> for the team.</li>
+            <li>Light PCG Graph work, so biomes spawn <strong>Actors</strong>.</li>
+            <li>Integrated the tool into the <strong>main map</strong>.</li>
+            <li><strong>Trained our Level Designer</strong>: Data Assets, density and position settings, generation in the map.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="node reveal role-side" style="--c:var(--pc)">
+        <div class="node__head"><span class="node__icon" aria-hidden="true">◎</span>What it enabled<span class="meta">Level Design</span></div>
+        <div class="node__body">
+          <ul class="role-side__list">
+            <li><strong>Roni Poggioli</strong>, Level Designer, was then fully autonomous with the system.</li>
+            <li>Zones could be set up quickly, then <strong>iterated on</strong> for gameplay or level design.</li>
+          </ul>
+          <p class="pcg-credit">The biome framework itself is Epic’s <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine">PCG Biome Core plugin ↗</a></p>
+        </div>
+      </div>
+    </div>
+
+    <details class="bp pcg-bp">
+      <summary><span class="bp__icon" aria-hidden="true">ƒ</span><span class="bp__label">View the PCG Graph</span><span class="bp__toggle" aria-hidden="true"></span></summary>
+      <div class="bp__list">
+        <figure>
+          <button type="button" class="bp__thumb" data-full="../assets/img/klappen/pcg/graph-rocks.png" data-caption="Rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform" aria-label="Enlarge the PCG Graph"><img src="../assets/img/klappen/pcg/graph-rocks.png" alt="Rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform" width="1470" height="370" loading="lazy"><span class="bp__zoom" aria-hidden="true">⤢ Enlarge</span></button>
+          <figcaption>Rocks generator: samples the landscape inside the biome’s shape, then adjusts each point’s transform</figcaption>
+        </figure>
+      </div>
+    </details>
   </section>
 
   <!-- ===== Lessons teaser ===== -->
@@ -273,7 +365,18 @@
   </footer>
 </main>
 
-<script src="../js/main.js?v=166" defer></script>
-<script src="../js/tdd.js?v=166" defer></script>
+<dialog class="lightbox" aria-label="Blueprint viewer">
+  <div class="lightbox__stage"><img alt=""></div>
+  <p class="lightbox__cap"></p>
+  <div class="lightbox__bar">
+    <span class="lightbox__hint">Click the graph to zoom · ← → to browse</span>
+    <button type="button" data-lb="prev" aria-label="Previous graph">◂</button>
+    <span class="lightbox__n mono"></span>
+    <button type="button" data-lb="next" aria-label="Next graph">▸</button>
+    <button type="button" data-lb="close" aria-label="Close">✕</button>
+  </div>
+</dialog>
+<script src="../js/main.js?v=167" defer></script>
+<script src="../js/tdd.js?v=167" defer></script>
 </body>
 </html>

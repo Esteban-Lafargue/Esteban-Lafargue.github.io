@@ -33,7 +33,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=166' --include=*.html . | xargs sed -i 's/v=166/v=167/g'`). Version actuelle : **v=166**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=167' --include=*.html . | xargs sed -i 's/v=167/v=168/g'`). Version actuelle : **v=167**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -66,7 +66,7 @@ Home · Projects · Tutorials · About · Contact · FR · CV.
 Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de nouvelles pages ni améliorations. Rien n'est supprimé, tout est réversible.
 - **Mode WIP** : ajouter `?wip` à n'importe quelle URL réaffiche tout ce qui est masqué (contour pointillé orange + badge en bas à gauche) ; reste actif dans l'onglet ; `?wip=0` ou le badge pour sortir. Les visiteurs ne voient rien.
 - **Masquer** : attribut `data-wip hidden` sur l'élément (texte de remplacement éventuel : `data-wip-alt`, caché en mode WIP). Projets : `"hidden": true` dans `data/projects.json`. **Réafficher pour de bon** : retirer `hidden` / `"hidden": true`, puis `build_fr.py`.
-- Kläppen (`klappen/`) : bloc des 5 systèmes « soon ».
+- Kläppen (`klappen/`) : bloc des 4 systèmes « soon » ; section **« PCG biomes »** (`#pcg`, WIP depuis le 24 déc. 2026, à valider par Esteban ; styles `.pcg-` en fin de `css/case.css`, plugin Biome Core d’Epic crédité, autonomie de Roni citée). À la publication : retirer `data-wip hidden` (section + lien de la barre), renuméroter la barre, retirer la tuile « PCG per biome · soon » de `klappen/building/`.
 - Kläppen › Building (`klappen/building/`) : titre « Other systems in Kläppen » + les 5 systèmes « soon ».
 - Tutorials : section **« Course samples »** (`#courses`, 13 déc. 2026, **publiée pour les visiteurs le 13 déc.**, validée par Esteban ; la carte « Tiered Blueprint workshops · coming soon » a été supprimée) : 3 cours tirés de l'artefact « Unreal Course Studio » (Actor Components, Gamefeel, Event Dispatchers), slides rendues en images par le moteur de l'artefact (`assets/img/courses/<cours>/<en|fr>/NN.jpg`, vignettes `NN-t.jpg`), ouvertes dans la lightbox (§5, boutons `data-lb-open`) ; atelier Stamina + évaluations Dash & Charges et Jetpack & Fuel en PDF (`assets/docs/courses/<en|fr>/`, EN refaits dans le style des originaux). `build_fr.py` remplace `/en/` par `/fr/` dans tout chemin contenant `/courses/`.
 - Flying AI : le **bac à sable EQS** (`js/eqs-sandbox.js`, styles `.eqsbox`) n’est plus sur la page depuis le 18 déc. 2026 (jugé pas assez réaliste par Esteban) ; fichiers gardés. Idée d’Esteban : des outils dans le portfolio pour que le lecteur « s’amuse » avec ses systèmes (pistes : créateur d’objet < 1 min, snapping Kläppen).
