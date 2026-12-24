@@ -986,3 +986,12 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 .reco__foot a:hover, .reco__foot a:focus-visible { background: color-mix(in srgb, var(--c-human) 12%, var(--node)); border-color: var(--c-human); }
 .reco__foot a:hover i, .reco__foot a:focus-visible i { transform: translate(2px, -2px); }
 @media (max-width: 760px) { .reco { padding: 16px 18px; } .reco__avatar { width: 48px; height: 48px; font-size: 16px; } }
+
+/* Ambience button, sound off: a soft glow once on arrival on a page (24 Dec 2026), in the page's colour */
+.amb.is-invite { animation: amb-invite 1.25s ease-in-out 2; }
+@keyframes amb-invite {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; border-color: var(--line); color: var(--text-muted); }
+  45% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pc, var(--ac)) 22%, transparent), 0 0 22px color-mix(in srgb, var(--pc, var(--ac)) 55%, transparent); border-color: var(--pc, var(--ac)); color: var(--text-strong); transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { .amb.is-invite { animation: amb-invite-soft 2.4s ease-in-out 1; } }
+@keyframes amb-invite-soft { 0%, 100% { box-shadow: none; border-color: var(--line); } 50% { box-shadow: 0 0 18px color-mix(in srgb, var(--pc, var(--ac)) 45%, transparent); border-color: var(--pc, var(--ac)); } }

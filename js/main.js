@@ -1590,6 +1590,10 @@
       const go = (e) => { if (e && e.target && e.target.closest && e.target.closest('.amb')) return; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => removeEventListener(t, go, true)); if (on) ctx.resume().then(fadeIn); };
       ['pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, go, true));
     } else label(true);
+  } else {
+    // sound off: on arrival the button glows once (twice, softly), so the page's ambience is not forgotten. No sound plays by itself.
+    setTimeout(() => { if (on) return; btn.classList.add('is-invite'); setTimeout(() => btn.classList.remove('is-invite'), 2600); }, 900);
+    btn.addEventListener('click', () => btn.classList.remove('is-invite'));
   }
 })();
 
