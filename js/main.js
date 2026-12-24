@@ -1710,7 +1710,7 @@
   };
 })();
 
-/* 23. Entrance (public since 25 Nov 2026): the site "boots" on the first visit of the session (a wire draws out of the
+/* 23. Entrance (public since 25 Nov 2026): the home page "boots" when a visit starts there (a wire draws out of the
    logo, then the screen opens), the first screen of every page arrives in a cascade (the title word by word), and
    content revealed on scroll lands with a little weight (rise, unblur, slight overshoot), staggered when several
    items come in together. */
@@ -1725,6 +1725,7 @@
   const first = [...document.querySelectorAll(SEL)].filter((el, i, a) => a.indexOf(el) === i && el.getBoundingClientRect().top - mainTop < innerHeight - 70 && !el.closest('[hidden]')).slice(0, 14);
   let booted = false;
   try { booted = sessionStorage.getItem('booted') === '1'; sessionStorage.setItem('booted', '1'); } catch (err) { booted = true; }
+  if (!document.querySelector('.hero2')) booted = true; // boot screen on the home page only: a direct link to a project shows its content at once
   const arriving = root.classList.contains('is-arriving') || document.querySelector('.wipe.is-covered, .wipe.is-in');
   const startDelay = !booted && !calm && !arriving ? 900 : root.classList.contains('fx-vt') ? 160 : 120;
   const GAP = 95, WGAP = 55; // ms between blocks, between words of the title
@@ -1768,7 +1769,7 @@
     first.forEach((el) => { if (el.tagName === 'H1') el.normalize(); });
   }, d + 1400);
 
-  // boot screen, once per session: logo, a wire drawing out of it, then the screen opens
+  // boot screen, once per session and only when landing on the home page: logo, a wire drawing out of it, then the screen opens
   if (!booted && !calm && !arriving) {
     const boot = document.createElement('div');
     boot.className = 'fx-boot'; boot.setAttribute('aria-hidden', 'true');
