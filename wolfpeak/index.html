@@ -23,9 +23,9 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=173">
-  <link rel="stylesheet" href="../css/case.css?v=173">
-  <link rel="stylesheet" href="../css/da.css?v=173">
+  <link rel="stylesheet" href="../css/style.css?v=174">
+  <link rel="stylesheet" href="../css/case.css?v=174">
+  <link rel="stylesheet" href="../css/da.css?v=174">
   <link rel="stylesheet" href="../css/wolfpeak.css?v=1">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
@@ -319,6 +319,37 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
       </div>
     </figure>
 
+    <article class="node wp-sight reveal" style="--c:var(--pc)">
+      <div class="node__head"><span class="node__icon" aria-hidden="true">◉</span>AI sight<span class="meta">C++ · CanBeSeenFrom</span></div>
+      <div class="node__body wp-sight__body">
+        <div class="wp-sight__txt">
+        <p>By default, AI Perception aims at the <mark class="hl">centre of the target</mark>. Around obstacles, what an enemy detected didn’t always match what the player could see. I overrode <mark class="hl">CanBeSeenFrom</mark> in C++ on the base character class, so the trace aims at a <mark class="hl">skeleton socket picked in Blueprint</mark>, such as the neck.</p>
+        <p>The trace runs on its own collision channel and ignores the items a character holds. <b>Result:</b> detection the player can read, tuned with the Game and Level Designers.</p>
+        </div>
+
+          <figure class="sight" aria-label="Side view: the default trace to the centre stops on a low wall, the trace to the neck socket reaches the player">
+            <svg viewBox="20 46 380 216" role="img" aria-label="Two sight traces from an AI to a player behind a low wall">
+              <line x1="20" y1="215" x2="400" y2="215" stroke="#2a3140" stroke-width="2"/>
+              <rect x="210" y="140" width="34" height="75" fill="#1c2230" stroke="#2a3140"/>
+              <circle cx="60" cy="88" r="12" fill="#ff5f6d"/>
+              <rect x="48" y="100" width="24" height="115" rx="8" fill="#ff5f6d55"/>
+              <rect x="330" y="96" width="30" height="119" rx="12" fill="none" stroke="#3ddc9766" stroke-dasharray="4 4"/>
+              <circle cx="345" cy="84" r="11" fill="#3ddc97"/>
+              <rect x="337" y="98" width="16" height="117" rx="6" fill="#3ddc9755"/>
+              <line x1="60" y1="88" x2="227" y2="148" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <path d="M220 141 l14 14 M234 141 l-14 14" stroke="#ff5f6d" stroke-width="2.5"/>
+              <circle cx="345" cy="156" r="4" fill="none" stroke="#a3a3a3" stroke-width="1.5"/>
+              <line x1="60" y1="88" x2="345" y2="99" stroke="#4da3ff" stroke-width="2"/>
+              <circle cx="345" cy="99" r="4" fill="#4da3ff"/>
+              <text x="210" y="236" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="16">default: capsule centre</text>
+              <text x="210" y="256" text-anchor="middle" fill="#ff5f6d" font-family="JetBrains Mono, monospace" font-size="16">blocked by the wall</text>
+              <text x="205" y="72" text-anchor="middle" fill="#4da3ff" font-family="JetBrains Mono, monospace" font-size="16">neck socket: seen</text>
+            </svg>
+            <figcaption>Side view: the default trace stops on a low wall, the trace to the neck socket reaches the player. Generic illustration, not project footage.</figcaption>
+          </figure>
+      </div>
+    </article>
+
     <div class="tdd-split">
       <article class="node reveal" style="--c:var(--pc)">
         <div class="node__head"><span class="node__icon" aria-hidden="true">⟲</span>Patrol System<span class="meta">For Level Designers</span></div>
@@ -574,8 +605,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
   </footer>
 </main>
 
-<script src="../js/main.js?v=173" defer></script>
-<script src="../js/tdd.js?v=173" defer></script>
+<script src="../js/main.js?v=174" defer></script>
+<script src="../js/tdd.js?v=174" defer></script>
 <script src="../js/wolfpeak.js?v=1" defer></script>
 </body>
 </html>

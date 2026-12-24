@@ -839,3 +839,11 @@
 .wp-fold > .tdd-more__body { gap: 20px; }
 .wp-fold > .tdd-more__body > * { margin-top: 0; margin-bottom: 0; }
 @media (max-width: 640px) { html { --tdd-top: 109px; } } /* two-line site menu on phones: right from the start, for direct links */
+
+/* WolfPeak: AI sight, text beside the diagram */
+.wp-sight__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.wp-sight__txt p + p { margin-top: 14px; }
+@media (max-width: 860px) {
+  .wp-sight__body { grid-template-columns: minmax(0, 1fr); }
+  .wp-sight svg text { font-size: 18px; }
+}

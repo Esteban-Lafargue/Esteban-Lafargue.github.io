@@ -24,9 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=173" rel="stylesheet"/>
-<link href="../../css/case.css?v=173" rel="stylesheet"/>
-<link href="../../css/da.css?v=173" rel="stylesheet"/>
+<link href="../../css/style.css?v=174" rel="stylesheet"/>
+<link href="../../css/case.css?v=174" rel="stylesheet"/>
+<link href="../../css/da.css?v=174" rel="stylesheet"/>
 <link href="../../css/wolfpeak.css?v=1" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
@@ -301,6 +301,35 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 </div>
 </div>
 </figure>
+<article class="node wp-sight reveal" style="--c:var(--pc)">
+<div class="node__head"><span aria-hidden="true" class="node__icon">◉</span>Vision de l’IA<span class="meta">C++ · CanBeSeenFrom</span></div>
+<div class="node__body wp-sight__body">
+<div class="wp-sight__txt">
+<p>Par défaut, AI Perception vise le <mark class="hl">centre de la cible</mark>. Près des obstacles, ce qu’un ennemi détectait ne correspondait pas toujours à ce que le joueur pouvait voir. J’ai surchargé <mark class="hl">CanBeSeenFrom</mark> en C++ sur la classe de base des personnages : le trace vise un <mark class="hl">socket du squelette choisi en Blueprint</mark>, par exemple le cou.</p>
+<p>Le trace utilise son propre canal de collision et ignore les items que le personnage tient. <b>Résultat :</b> une détection lisible pour le joueur, réglée avec les Game et Level Designers.</p>
+</div>
+<figure aria-label="Vue de côté : le trace par défaut vers le centre s’arrête sur un muret, le trace vers le socket du cou atteint le joueur" class="sight">
+<svg aria-label="Deux traces de vision d’une IA vers un joueur derrière un muret" role="img" viewbox="20 46 380 216">
+<line stroke="#2a3140" stroke-width="2" x1="20" x2="400" y1="215" y2="215"></line>
+<rect fill="#1c2230" height="75" stroke="#2a3140" width="34" x="210" y="140"></rect>
+<circle cx="60" cy="88" fill="#ff5f6d" r="12"></circle>
+<rect fill="#ff5f6d55" height="115" rx="8" width="24" x="48" y="100"></rect>
+<rect fill="none" height="119" rx="12" stroke="#3ddc9766" stroke-dasharray="4 4" width="30" x="330" y="96"></rect>
+<circle cx="345" cy="84" fill="#3ddc97" r="11"></circle>
+<rect fill="#3ddc9755" height="117" rx="6" width="16" x="337" y="98"></rect>
+<line stroke="#a3a3a3" stroke-dasharray="5 4" stroke-width="1.5" x1="60" x2="227" y1="88" y2="148"></line>
+<path d="M220 141 l14 14 M234 141 l-14 14" stroke="#ff5f6d" stroke-width="2.5"></path>
+<circle cx="345" cy="156" fill="none" r="4" stroke="#a3a3a3" stroke-width="1.5"></circle>
+<line stroke="#4da3ff" stroke-width="2" x1="60" x2="345" y1="88" y2="99"></line>
+<circle cx="345" cy="99" fill="#4da3ff" r="4"></circle>
+<text fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle" x="210" y="236">défaut : centre de la capsule</text>
+<text fill="#ff5f6d" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle" x="210" y="256">bloqué par le muret</text>
+<text fill="#4da3ff" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle" x="205" y="72">socket du cou : vu</text>
+</svg>
+<figcaption>Vue de côté : le trace par défaut s’arrête sur un muret, le trace vers le socket du cou atteint le joueur. Illustration générique, pas une image du projet.</figcaption>
+</figure>
+</div>
+</article>
 <div class="tdd-split">
 <article class="node reveal" style="--c:var(--pc)">
 <div class="node__head"><span aria-hidden="true" class="node__icon">⟲</span>Patrol System<span class="meta">Pour les Level Designers</span></div>
@@ -535,8 +564,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/main.js?v=173"></script>
-<script defer="" src="../../js/tdd.js?v=173"></script>
+<script defer="" src="../../js/main.js?v=174"></script>
+<script defer="" src="../../js/tdd.js?v=174"></script>
 <script defer="" src="../../js/wolfpeak.js?v=1"></script>
 </body>
 </html>

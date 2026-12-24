@@ -1,0 +1,11 @@
+{
+ "<span aria-hidden=\"true\" class=\"node__icon\">◉</span>AI sight<span class=\"meta\">C++ · CanBeSeenFrom</span>": "<span aria-hidden=\"true\" class=\"node__icon\">◉</span>Vision de l’IA<span class=\"meta\">C++ · CanBeSeenFrom</span>",
+ "By default, AI Perception aims at the <mark class=\"hl\">centre of the target</mark>. Around obstacles, what an enemy detected didn’t always match what the player could see. I overrode <mark class=\"hl\">CanBeSeenFrom</mark> in C++ on the base character class, so the trace aims at a <mark class=\"hl\">skeleton socket picked in Blueprint</mark>, such as the neck.": "Par défaut, AI Perception vise le <mark class=\"hl\">centre de la cible</mark>. Près des obstacles, ce qu’un ennemi détectait ne correspondait pas toujours à ce que le joueur pouvait voir. J’ai surchargé <mark class=\"hl\">CanBeSeenFrom</mark> en C++ sur la classe de base des personnages : le trace vise un <mark class=\"hl\">socket du squelette choisi en Blueprint</mark>, par exemple le cou.",
+ "Side view: the default trace to the centre stops on a low wall, the trace to the neck socket reaches the player": "Vue de côté : le trace par défaut vers le centre s’arrête sur un muret, le trace vers le socket du cou atteint le joueur",
+ "Two sight traces from an AI to a player behind a low wall": "Deux traces de vision d’une IA vers un joueur derrière un muret",
+ "default: capsule centre": "défaut : centre de la capsule",
+ "blocked by the wall": "bloqué par le muret",
+ "neck socket: seen": "socket du cou : vu",
+ "Side view: the default trace stops on a low wall, the trace to the neck socket reaches the player. Generic illustration, not project footage.": "Vue de côté : le trace par défaut s’arrête sur un muret, le trace vers le socket du cou atteint le joueur. Illustration générique, pas une image du projet.",
+ "The trace runs on its own collision channel and ignores the items a character holds. <b>Result:</b> detection the player can read, tuned with the Game and Level Designers.": "Le trace utilise son propre canal de collision et ignore les items que le personnage tient. <b>Résultat :</b> une détection lisible pour le joueur, réglée avec les Game et Level Designers."
+}
