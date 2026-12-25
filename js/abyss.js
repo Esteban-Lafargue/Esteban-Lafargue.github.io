@@ -123,7 +123,7 @@
           if (anim) anim.cancel();
           if (!open) body.querySelectorAll('video').forEach((v) => v.pause());
           show(open);
-          if (open && document.documentElement.classList.contains('is-wip')) glow(card); // WIP only, to be validated
+          if (open) glow(card); // validated by Esteban on 25 Dec 2026
           if (!open) box.open = false;
           const to = card.offsetHeight;
           if (calm || !card.animate) { relayout(); return; }
