@@ -46,8 +46,8 @@
       // a link marked "wip" (unfinished page) only shows in WIP mode (?wip), like [data-wip][hidden] elements
       const isWip = () => { const q = new URLSearchParams(location.search); if (q.has('wip')) return q.get('wip') !== '0'; try { return document.documentElement.classList.contains('is-wip') || sessionStorage.getItem('wip') === '1'; } catch (err) { return false; } };
       const isFresh = (d) => (Date.now() - new Date(d + 'T12:00:00')) / 864e5 < 14;
-      // foldable devlog (WIP test): the newest entry stays open, older ones fold to one line, and past SHOWN entries a button brings the rest
-      const fold = isWip(), SHOWN = 5;
+      // foldable devlog: the newest entry stays open, older ones fold to one line, and past SHOWN entries a button brings the rest
+      const SHOWN = 5;
       const list = data.devlog || [];
       // teaser of a folded entry: the first sentence of its text, without the ** marks
       const teaser = (e) => { const p = String((e.text || [])[0] || '').replace(/\*\*/g, ''); return (p.match(/^.*?[.!?…](?=\s|$)/) || [p])[0]; };
@@ -62,7 +62,7 @@
         const media = `
             ${e.video ? `<div class="reel__wrap entry__reel"><video class="entry__media" preload="none" playsinline ${e.poster ? `poster="${base}${esc(e.poster)}"` : ''}><source src="${base}${esc(e.video)}" type="video/mp4"></video><button type="button" class="reel__play"><span class="yt__play" aria-hidden="true"></span><span class="reel__label">${T.play}</span></button></div>` : ''}
             ${(e.images || []).map((i) => `<figure class="entry__fig"><img src="${base}${esc(i.src)}" alt="${esc(i.alt || '')}" loading="lazy"><figcaption>${esc(i.caption || '')}</figcaption></figure>`).join('')}`;
-        if (fold && i > 0) {
+        if (i > 0) {
           const thumb = e.poster || ((e.images || [])[0] || {}).src;
           return `
         <article class="node entry entry--fold reveal is-live" style="--c:var(--pc, var(--ac))"${i >= SHOWN ? ' hidden' : ''}>
@@ -82,10 +82,7 @@
           <div class="node__body">${text}${media}
           </div>
         </article>`; }).join('');
-      if (fold) {
-        log.dataset.wip = '';
-        if (list.length > SHOWN) log.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn--ghost devlog__more">${T.older(list.length - SHOWN)}</button>`);
-      }
+      if (list.length > SHOWN) log.insertAdjacentHTML('beforeend', `<button type="button" class="btn btn--ghost devlog__more">${T.older(list.length - SHOWN)}</button>`);
     }
     // devlog videos: a big play button over the poster, like the demo reel (main.js §8); controls come back once it plays
     const wireReels = (root) => root.querySelectorAll('.entry__reel').forEach((wrap) => {
