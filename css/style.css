@@ -1000,3 +1000,32 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 }
 @media (prefers-reduced-motion: reduce) { .amb.is-invite { animation: amb-invite-soft 2.4s ease-in-out 1; } }
 @keyframes amb-invite-soft { 0%, 100% { box-shadow: none; border-color: var(--line); } 50% { box-shadow: 0 0 18px color-mix(in srgb, var(--pc, var(--ac)) 45%, transparent); border-color: var(--pc, var(--ac)); } }
+
+/* ---------- About: teamwork situations (#teamwork, Dec 2026) ---------- */
+.stories { scroll-margin-top: 110px; margin-top: 40px; display: grid; gap: 16px; }
+.stories[hidden] { display: none; }
+.stories .with__intro { margin: 0; }
+.story { padding: 24px 26px; border-radius: 12px; border: 1px solid var(--line); background: var(--node); }
+.story__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 20px; }
+.story__head h3 { margin: 0; font-size: 21px; line-height: 1.3; color: var(--text-strong); }
+.story__head p { margin: 0; font-size: 14px; color: var(--text-muted); }
+.story__flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.story__flow li { position: relative; padding: 22px 24px 0 0; }
+.story__flow li::before { content: ''; position: absolute; top: 5px; left: 0; right: 0; height: 2px; background: color-mix(in srgb, var(--c-human) 40%, transparent); }
+.story__flow li:last-child::before { right: auto; width: 12px; }
+.story__flow li::after { content: ''; position: absolute; top: 0; left: 0; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--c-human); background: var(--node); }
+.story__flow li:last-child::after { background: var(--c-human); }
+.story__flow b { display: block; margin-bottom: 4px; font-size: 14px; color: var(--c-human); }
+.story__flow p { margin: 0; font-size: 16px; line-height: 1.55; }
+.story mark { background: none; color: var(--text-strong); font-weight: 600; }
+.story__also { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line-soft); font-size: 15px; color: var(--text-muted); }
+@media (max-width: 760px) {
+  .story { padding: 20px 18px; }
+  .story__flow { grid-template-columns: 1fr; }
+  .story__flow li { padding: 0 0 18px 26px; }
+  .story__flow li:last-child { padding-bottom: 0; }
+  .story__flow li::before, .story__flow li:last-child::before { top: 6px; bottom: -6px; left: 5px; right: auto; width: 2px; height: auto; }
+  .story__flow li:last-child::before { display: none; }
+  .story__flow li::after { top: 5px; }
+  .story__also a { display: inline-block; padding: 10px 0; }
+}
