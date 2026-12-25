@@ -29,6 +29,12 @@
     return [Y, M].filter(Boolean).join(' ');
   };
   const PER = (p) => L(p, 'period') + (p.since ? ' · ' + DUR(p.since) : '');
+  // Line under the title of the big cards: role (and team size), then dates with the time spent in brackets
+  const who = (p) => {
+    const role = [L(p, 'role'), L(p, 'crew')].filter(known).join(', ');
+    const [when, spent] = p.since ? [L(p, 'period'), DUR(p.since)] : String(L(p, 'period') || '').split(' · ');
+    return `<p class="card__who">${role ? `<span class="card__who-role">${esc(role)}</span>` : ''}<span class="card__who-when">${esc(when)}${spent ? ` (${esc(spent)})` : ''}</span></p>`;
+  };
   const CL = (c) => (FRL && c.label_fr ? c.label_fr : c.label);
   const CTA = {
     'case-study': 'Read the breakdown ▷',
@@ -73,7 +79,7 @@
     </${tag}>`;
   }
 
-  /* Bento card (home): one-line hook + proof metric, no role line */
+  /* Bento card (home): role and dates, one-line hook, proof metric */
   function bento(p, cats, base, linkBase, i) {
     const cat = cats[p.category] || { label: p.category, color: '--c-projects' };
     const linked = p.url && !['soon', 'wip', 'info'].includes(p.status);
@@ -84,7 +90,7 @@
       : `<span class="card__ph card__ph--${esc(p.status)}">${esc(L(p, 'title'))}</span>`;
     return `<${tag} class="node card${DS ? ' card--asset' : ''} bento__item bento__item--${i} reveal" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(PER(p))}</span></div>
-      <div class="card__media">${media}</div>${asset(p, cat)}
+      <div class="card__media">${media}</div>${asset(p, cat)}${who(p)}
       <div class="card__body">
         <p class="bento__hook">${esc(L(p, 'hook') || L(p, 'pitch'))}</p>
         ${p.metric ? `<p class="bento__metric">${esc(L(p, 'metric'))}</p>` : ''}
@@ -93,7 +99,7 @@
     </${tag}>`;
   }
 
-  /* Case-study card (projects page): the skills it proves come first, then the hook */
+  /* Case-study card (projects page): role and dates, the skills it proves, then the hook */
   function spotCard(p, cats, base, linkBase, T) {
     const cat = cats[p.category] || { label: p.category, color: '--c-projects' };
     const linked = p.url && !['soon', 'wip', 'info'].includes(p.status);
@@ -105,12 +111,11 @@
     const proves = L(p, 'proves') || [];
     return `<${tag} class="node card${DS ? ' card--asset' : ''} spot__item reveal" data-skills="${esc((p.skills || []).join(' '))}" style="--c:var(${p.color || cat.color})"${href}${linked && /^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : ''}>
       <div class="node__head"><span class="node__icon" aria-hidden="true">ƒ</span>${esc(L(p, 'title'))}<span class="meta">${esc(L(p, 'kind') || CL(cat))} · ${esc(PER(p))}</span></div>
-      <div class="card__media">${media}</div>${asset(p, cat)}
+      <div class="card__media">${media}</div>${asset(p, cat)}${who(p)}
       <div class="card__body">
         ${proves.length ? `<div class="proves"><span class="proves__label">${T.proves}</span>${proves.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}
         <p class="card__pitch">${esc(L(p, 'hook') || L(p, 'pitch'))}</p>
         ${p.metric ? `<p class="bento__metric">${esc(L(p, 'metric'))}</p>` : ''}
-        ${known(L(p, 'role')) && !String(L(p, 'metric') || '').includes(L(p, 'role')) ? `<p class="card__role">${esc(L(p, 'role'))}</p>` : ''}
         <span class="card__cta${linked ? '' : ' card__cta--note'}">${(FRL ? CTA_FR : CTA)[p.status] || ''}</span>
       </div>
     </${tag}>`;

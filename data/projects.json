@@ -1,5 +1,5 @@
 {
-  "_readme": "Project list, read by js/projects.js. One entry per project, sorted by date automatically (newest first). 'featured': a number puts the project on the home page, in that order. Edit freely, like a Data Table: no code needed. Each project has a 'fr' block for the French site (same fields; missing ones fall back to English). 'spotlight': a number puts the project in the big 'Breakdowns' block of the projects page, in that order, with its 'proves' skills; the others go to the compact 'More work' list. 'skills': ids from the 'skills' list, used by the filters of the projects page (a project with none only shows under 'All'). 'color': optional, the project's own colour token (same as its page), used for its card instead of the category colour.",
+  "_readme": "Project list, read by js/projects.js. One entry per project, sorted by date automatically (newest first). 'featured': a number puts the project on the home page, in that order. Edit freely, like a Data Table: no code needed. Each project has a 'fr' block for the French site (same fields; missing ones fall back to English). 'spotlight': a number puts the project in the big 'Breakdowns' block of the projects page, in that order, with its 'proves' skills; the others go to the compact 'More work' list. 'skills': ids from the 'skills' list, used by the filters of the projects page (a project with none only shows under 'All'). 'color': optional, the project's own colour token (same as its page), used for its card instead of the category colour. 'role', 'crew' (optional: team size) and 'period' (or 'since' for ongoing work) make the line under the title of the big cards: who I was, when, for how long.",
   "categories": {
     "professional": {
       "label": "Professional",
@@ -75,7 +75,7 @@
       "title": "Kläppen",
       "category": "student",
       "date": "2025-06",
-      "period": "2025 · ~8 months",
+      "period": "2025 · 8 months",
       "team": "Team of 3",
       "role": "Gameplay & UI Programmer · Technical Designer",
       "pitch": "A cozy building game: snapping building system, PCG resources per biome, HISM optimisation.",
@@ -91,7 +91,7 @@
       "hover": "assets/video/klappen/card-hover.mp4",
       "featured": 4,
       "fr": {
-        "period": "2025 · ~8 mois",
+        "period": "2025 · 8 mois",
         "team": "Équipe de 3",
         "role": "Gameplay & UI Programmer · Technical Designer",
         "pitch": "Un jeu de construction cozy : système de construction avec snapping, ressources PCG par biome, optimisation HISM.",
@@ -102,17 +102,18 @@
           "UI"
         ],
         "hook": "Un système de construction qui s’aimante là où le joueur l’attend, sur un terrain allégé grâce aux HISM.",
-        "metric": "Équipe de 3 · 8 mois · Bachelor Game Design",
+        "metric": "Bachelor Game Design",
         "kind": "Projet de fin d’études",
         "proves": [
           "Système de construction",
           "PCG",
           "Optimisation (HISM)",
           "UI"
-        ]
+        ],
+        "crew": "équipe de 3"
       },
       "hook": "A building system that snaps where players expect, on terrain that stays light with HISM.",
-      "metric": "Team of 3 · 8 months · Bachelor’s in Game Design",
+      "metric": "Bachelor’s in Game Design",
       "kind": "Graduation project",
       "spotlight": 4,
       "proves": [
@@ -125,7 +126,8 @@
         "gameplay",
         "ui"
       ],
-      "color": "--p-klappen"
+      "color": "--p-klappen",
+      "crew": "team of 3"
     },
     {
       "id": "flying-ai",
@@ -134,7 +136,7 @@
       "date": "2026-05",
       "period": "2026 · < 1 month",
       "team": "Solo",
-      "role": "AI Programmer · Technical Designer · Instructor",
+      "role": "AI Programmer · Technical Designer",
       "pitch": "A 3D flying AI in Blueprint only that dodges obstacles in real time, built as a modular starter AI and as the tutorial behind my Unreal Authorized Instructor certification.",
       "tags": [
         "AI",
@@ -150,7 +152,7 @@
       "fr": {
         "period": "2026 · < 1 mois",
         "team": "Solo",
-        "role": "AI Programmer · Technical Designer · Instructeur",
+        "role": "AI Programmer · Technical Designer",
         "pitch": "Une IA volante 3D 100 % Blueprint qui esquive les obstacles en temps réel, conçue comme IA de départ modulaire et comme tutoriel de ma certification Unreal Authorized Instructor.",
         "tags": [
           "IA",
@@ -272,17 +274,16 @@
           "C++"
         ],
         "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), 4 IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers.",
-        "metric": "Gameplay Programmer, puis Technical Designer · équipe de 9",
         "kind": "Studio · NDA",
         "proves": [
           "Outils pour Designers",
           "Refactorisation",
           "IA ennemie",
           "CommonUI"
-        ]
+        ],
+        "crew": "équipe de 9"
       },
       "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built 4 combat AIs with improved Stealth in C++, and data-oriented tools for Designers.",
-      "metric": "Gameplay Programmer, then Technical Designer · team of 9",
       "kind": "Studio · NDA",
       "spotlight": 1,
       "proves": [
@@ -297,7 +298,8 @@
         "gameplay",
         "ui"
       ],
-      "color": "--p-wolfpeak"
+      "color": "--p-wolfpeak",
+      "crew": "team of 9"
     },
     {
       "id": "interim-14",
@@ -390,7 +392,7 @@
       "title": "Project Abyss",
       "category": "personal",
       "date": "2026-10",
-      "period": "Oct 2026 – now",
+      "period": "Since Oct 2026",
       "since": "2026-10",
       "team": "Solo",
       "role": "Technical Designer",
@@ -406,7 +408,7 @@
       "url": "abyss/",
       "thumb": "assets/img/abyss/thumb.jpg",
       "fr": {
-        "period": "oct. 2026 – auj.",
+        "period": "depuis oct. 2026",
         "team": "Solo",
         "role": "Technical Designer",
         "pitch": "Une démo technique sous-marine où l’on progresse en comprenant les créatures : IA lisible, navigation 3D sans NavMesh et Creature Tuner pour les Designers.",
@@ -423,7 +425,8 @@
           "IA de créatures",
           "Navigation 3D",
           "Outils pour Designers"
-        ]
+        ],
+        "crew": "solo"
       },
       "hook": "Creatures you read, not fight: 3D navigation without NavMesh and a Creature Tuner for Designers.",
       "metric": "In production · target: AI ≤ 2 ms per frame",
@@ -438,7 +441,8 @@
         "ai",
         "tools"
       ],
-      "color": "--p-abyss"
+      "color": "--p-abyss",
+      "crew": "solo"
     },
     {
       "id": "workshops",
