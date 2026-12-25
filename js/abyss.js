@@ -95,6 +95,20 @@
     if (log) {
       const relayout = () => document.dispatchEvent(new CustomEvent('layout:changed'));
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // opening an entry: a soft band of the project's pink light sinks down through the card, once (WIP, like the fold itself)
+      const glow = (card) => {
+        if (!card.animate) return;
+        const box = document.createElement('span'), g = document.createElement('span');
+        box.className = 'entry__glowbox'; box.setAttribute('aria-hidden', 'true'); g.className = 'entry__glow';
+        box.appendChild(g); card.appendChild(box);
+        // the light sinks through the part of the card you can see (an opened entry is often taller than the screen)
+        const H = card.offsetHeight, top = card.getBoundingClientRect().top, end = Math.max(160, Math.min(H, innerHeight - top)), gh = Math.min(220, end * 0.5);
+        g.style.height = gh + 'px';
+        const a = calm
+          ? g.animate({ opacity: [0, .55, 0] }, { duration: 700, easing: 'ease-out' })
+          : g.animate({ transform: [`translateY(${-gh * 0.4}px)`, `translateY(${end - gh * 0.3}px)`], opacity: [0, 1, 1, 0], offset: [0, .12, .75, 1] }, { duration: 750 + Math.min(350, end * 0.4), easing: 'cubic-bezier(.35, .05, .35, 1)' });
+        a.onfinish = () => box.remove();
+      };
       log.querySelectorAll('.entry--fold').forEach((card) => {
         const box = card.querySelector('details'), body = box.querySelector('.node__body');
         let anim = null;
@@ -109,6 +123,7 @@
           if (anim) anim.cancel();
           if (!open) body.querySelectorAll('video').forEach((v) => v.pause());
           show(open);
+          if (open && document.documentElement.classList.contains('is-wip')) glow(card); // WIP only, to be validated
           if (!open) box.open = false;
           const to = card.offsetHeight;
           if (calm || !card.animate) { relayout(); return; }

@@ -872,3 +872,12 @@
   .wp-sight__body { grid-template-columns: minmax(0, 1fr); }
   .wp-sight svg text { font-size: 18px; }
 }
+
+/* Abyss devlog (WIP): opening a folded entry, a pink light sinks through the card once */
+.entry--fold { position: relative; }
+.entry__glowbox { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 2; }
+.entry__glow { position: absolute; left: 0; right: 0; top: 0; height: 45%; max-height: 360px; pointer-events: none; z-index: 2;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--c) 22%, transparent) 55%, color-mix(in srgb, var(--c) 40%, transparent) 78%, transparent);
+  mix-blend-mode: screen; }
+.entry__glow::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 20%; height: 1px; background: color-mix(in srgb, var(--c) 80%, #fff); box-shadow: 0 0 14px var(--c); opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .entry__glow { height: 100%; max-height: none; background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); } .entry__glow::after { display: none; } }
