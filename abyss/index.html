@@ -378,6 +378,8 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
 })();
+/* WIP: other presentations of the navigation tests, to compare (never loaded for visitors) */
+if (document.documentElement.classList.contains('is-wip')) { const s = document.createElement('script'); s.src = '/js/abyss-tests-wip.js?v=1'; document.body.appendChild(s); }
 /* abyss v2 test: "Where it's at" panel, from data/abyss.json */
 (() => {
   const box = document.querySelector('[data-ab-now]'); if (!box) return;
