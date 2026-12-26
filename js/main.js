@@ -2149,12 +2149,12 @@
   });
 })();
 
-/* 26. About › teamwork (WIP, 26 Dec 2026, to be validated): when the rows come into view, each arrow draws itself from
+/* 26. About › teamwork (published 26 Dec 2026, validated by Esteban): when the rows come into view, each arrow draws itself from
        the problem to the outcome, one row after the other, and the outcome lights up. Opening a story fills its thread
-       point by point, every time. Only with ?wip for now. */
+       point by point, every time. */
 (() => {
   const rows = document.querySelector('#teamwork .tw-rows');
-  if (!rows || !document.documentElement.classList.contains('is-wip')) return;
+  if (!rows) return;
   rows.querySelectorAll('.tw-row').forEach((r, i) => {
     r.style.setProperty('--i', i);
     r.querySelectorAll('.story__flow li').forEach((li, j) => li.style.setProperty('--j', j));
