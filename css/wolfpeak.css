@@ -34,7 +34,7 @@
 .wpp__ring.is-on { animation: wppRing .6s ease-out; }
 @keyframes wppRing { 0% { r: 5; opacity: .9; } 100% { r: 16; opacity: 0; } }
 
-/* "Problem → outcome" test (?wip only) */
+/* "Problem → outcome": sections 01-04, one line each */
 .wp-cases { --c-human: var(--pc); }
 .wp-cases .tw-row[id] { scroll-margin-top: calc(var(--tdd-top, 70px) + 84px); }
 .wp-case { display: flex; flex-direction: column; gap: 20px; }

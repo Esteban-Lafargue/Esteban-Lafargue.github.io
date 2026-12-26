@@ -24,10 +24,10 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=186" rel="stylesheet"/>
-<link href="../../css/case.css?v=186" rel="stylesheet"/>
-<link href="../../css/da.css?v=186" rel="stylesheet"/>
-<link href="../../css/wolfpeak.css?v=2" rel="stylesheet"/>
+<link href="../../css/style.css?v=187" rel="stylesheet"/>
+<link href="../../css/case.css?v=187" rel="stylesheet"/>
+<link href="../../css/da.css?v=187" rel="stylesheet"/>
+<link href="../../css/wolfpeak.css?v=3" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -90,66 +90,10 @@
 <!-- 00 -->
 <section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce que j’ai livré</span><span class="stitle__rule"></span></h2>
-<div class="tdd-keys" data-wip-alt="">
-<a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
-<span class="tdd-keycard__n">01</span>
-<b>Quatre systèmes fragiles, refactorisés</b>
-<span>Inventaire, craft, interaction, équipement : d’un code <mark class="hl">très couplé</mark> que personne n’osait toucher à une <mark class="hl">architecture évolutive</mark>.</span>
-<span class="tdd-keycard__go">Refactorisation ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
-<span class="tdd-keycard__n">02</span>
-<b>Un nouvel item en moins d’une minute</b>
-<span>Dupliquer un <mark class="hl">Data Asset</mark>, le remplir, le placer. Un nouvel item est une entrée de données, <mark class="hl">pas du nouveau code</mark> : <mark class="hl">50+ items</mark> créés ainsi.</span>
-<span class="tdd-keycard__go">Refactorisation ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#action-objects" style="--c:var(--pc)">
-<span class="tdd-keycard__n">03</span>
-<b>Des Gameplay Effects inspirés du GAS</b>
-<span><mark class="hl">Action Objects</mark> : inspirés du <mark class="hl">GAS</mark> natif d’Unreal, mais simplifiés pour qu’un Designer implémente un effet facilement. <mark class="hl">10+ Gameplay Effects</mark> créés par les Designers.</span>
-<span class="tdd-keycard__go">Action Objects ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#ai" style="--c:var(--pc)">
-<span class="tdd-keycard__n">04</span>
-<b>4 IA ennemies, construites sur des briques communes</b>
-<span>Mots d’ordre : <mark class="hl">modularité et réutilisation</mark>. Un controller de base, 3 arbres principaux + 5 sous-arbres réutilisables, 30+ nœuds custom : des systèmes IA qui se <mark class="hl">spécialisent</mark> selon chaque ennemi.</span>
-<span class="tdd-keycard__go">IA ennemie ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#debug" style="--c:var(--pc)">
-<span class="tdd-keycard__n">05</span>
-<b>IA réglée en direct en revue de sprint</b>
-<span><mark class="hl">5 outils de debug</mark> utilisés en permanence par les Designers : ils réglaient l’IA eux-mêmes au lieu de demander à un programmeur.</span>
-<span class="tdd-keycard__go">Outils de debug ▷</span>
-</a>
-<a class="node tdd-keycard reveal" href="#methods" style="--c:var(--pc)">
-<span class="tdd-keycard__n">06</span>
-<b>Transmission de connaissances</b>
-<span>Docs, vidéos et sessions en direct pour <mark class="hl">transmettre mes connaissances</mark> et montrer comment fonctionnent les systèmes du jeu. Et des règles écrites de <mark class="hl">Blueprint défensif</mark> que je m’impose.</span>
-<span class="tdd-keycard__go">Méthodes ▷</span>
-</a>
-</div>
-<div class="tw-rows wp-cases" data-wip="" data-wp-cases="" hidden="">
-<details class="tw-row" data-case="refactor">
+<div class="tw-rows wp-cases" data-wp-cases="">
+<details class="tw-row" id="refactor">
 <summary><b class="tw-row__t">Quatre systèmes refactorisés</b><span class="tw-row__a">Chaque modification cassait les autres : plus personne n’y touchait</span><i aria-hidden="true"></i><span class="tw-row__b">Un nouvel item en moins d’une minute, 50+ dans le jeu</span></summary>
-<div class="tw-full wp-case"></div>
-</details>
-<details class="tw-row" data-case="action-objects">
-<summary><b class="tw-row__t">Des effets sans code</b><span class="tw-row__a">Chaque effet d’objet demandait un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effets créés par les Designers, en autonomie</span></summary>
-<div class="tw-full wp-case"></div>
-</details>
-<details class="tw-row" data-case="ai">
-<summary><b class="tw-row__t">4 ennemis, des briques communes</b><span class="tw-row__a">4 types d’ennemis à créer sans repartir de zéro à chaque fois</span><i aria-hidden="true"></i><span class="tw-row__b">Des arbres partagés, que les Level Designers configurent sans code</span></summary>
-<div class="tw-full wp-case"></div>
-</details>
-<details class="tw-row" data-case="debug">
-<summary><b class="tw-row__t">Une IA réglée en direct</b><span class="tw-row__a">Chaque réglage d’IA passait par un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">5 outils de debug : les Designers règlent en direct, en revue de sprint</span></summary>
-<div class="tw-full wp-case"></div>
-</details>
-</div>
-</section>
-<!-- 01 Refactor -->
-<section aria-labelledby="refactor-title" class="tdd-sec" id="refactor">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="refactor-title">01 · Inventaire, craft, interaction &amp; équipement</span><span class="stitle__rule"></span></h2>
+<div class="tw-full wp-case">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Quatre systèmes construits tôt, <mark class="hl">sans architecture ni docs</mark> : chaque modification cassait les autres, donc l’équipe n’y touchait plus. J’ai gardé le jeu fonctionnel, marqué l’ancien code <mark class="hl">DEPRECATED</mark>, et reconstruit les quatre autour d’<mark class="hl">un Data Asset par item</mark> (<mark class="hl">50+ items</mark> dans le jeu aujourd’hui), en pensant d’abord aux Designers : <mark class="hl">fonctionnalité et simplicité</mark>.</p>
 <div class="wp-ba reveal">
 <figure aria-label="Avant : quatre systèmes très couplés, chaque modification casse les autres" class="wp-ba__side wp-ba__side--before">
@@ -221,10 +165,11 @@
 <p><b>Facile à étendre.</b> Les nouvelles demandes sont devenues simples à ajouter, comme des interactions propres à chaque objet dans l’inventaire : maintenir pour consommer certains objets, un simple clic pour d’autres.</p>
 </div>
 </details>
-</section>
-<!-- 02 Action Objects -->
-<section aria-labelledby="ao-title" class="tdd-sec" id="action-objects">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="ao-title">02 · Action Objects</span><span class="stitle__rule"></span></h2>
+</div>
+</details>
+<details class="tw-row" id="action-objects">
+<summary><b class="tw-row__t">Des effets sans code</b><span class="tw-row__a">Chaque effet d’objet demandait un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effets créés par les Designers, en autonomie</span></summary>
+<div class="tw-full wp-case">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Chaque effet d’objet demandait un programmeur. J’ai créé les <mark class="hl">Action Objects</mark> : une base C++ minimale, des effets créés en Blueprint, et un panneau Details qui n’affiche <mark class="hl">que les réglages de l’effet choisi</mark>. <mark class="hl">10+ effets</mark> créés par les Designers à ce jour, sans toucher au C++.</p>
 <div class="wp-ao reveal">
 <figure aria-label="Illustration du panneau Details : un objet avec deux effets, chacun n’affichant que ses propres variables" class="details" data-wp-effect="">
@@ -294,10 +239,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 </div>
 </div>
 </details>
-</section>
-<!-- 03 Enemy AI -->
-<section aria-labelledby="ai-title" class="tdd-sec" id="ai">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="ai-title">03 · IA ennemie</span><span class="stitle__rule"></span></h2>
+</div>
+</details>
+<details class="tw-row" id="ai">
+<summary><b class="tw-row__t">4 ennemis, des briques communes</b><span class="tw-row__a">4 types d’ennemis à créer sans repartir de zéro à chaque fois</span><i aria-hidden="true"></i><span class="tw-row__b">Des arbres partagés, que les Level Designers configurent sans code</span></summary>
+<div class="tw-full wp-case">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Mon plus gros chantier sur le projet : <mark class="hl">4 types d’ennemis</mark> construits sur des briques communes, pour qu’un comportement écrit une fois serve à plusieurs ennemis, et que <mark class="hl">les Level Designers les configurent sans code</mark>.</p>
 <figure class="node tdd-fig reveal" style="--c:var(--pc)">
 <div class="node__head"><span aria-hidden="true" class="node__icon">▦</span>Architecture<span class="meta">L’héritage d’abord</span></div>
@@ -387,10 +333,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 </figure>
 </div>
 <p class="tdd-callout reveal"><b>Toujours un comportement cohérent.</b> Les Level Designers peuvent placer des <mark class="hl">Target Points</mark> vers lesquels l’IA se déplace. Sans eux, elle se déplace librement ; si elle vient d’un spawner, elle <mark class="hl">parcourt le territoire du spawner</mark> pour le garder.</p>
-</section>
-<!-- 04 Debug tools -->
-<section aria-labelledby="debug-title" class="tdd-sec" id="debug">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="debug-title">04 · Outils de debug pour les Designers</span><span class="stitle__rule"></span></h2>
+</div>
+</details>
+<details class="tw-row" id="debug">
+<summary><b class="tw-row__t">Une IA réglée en direct</b><span class="tw-row__a">Chaque réglage d’IA passait par un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">5 outils de debug : les Designers règlent en direct, en revue de sprint</span></summary>
+<div class="tw-full wp-case">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Designers et Level Designers utilisaient ces <mark class="hl">5 outils en permanence</mark>. En revue de sprint, nous réglions l’IA <mark class="hl">en direct</mark>, sans demander un programmeur à chaque modification.</p>
 <ul class="wp-tools">
 <li class="node reveal" style="--c:var(--pc)">
@@ -434,6 +381,9 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <b>Réglé en direct en revue de sprint</b>
 <ul class="tdd-pills"><li>Zones d’action</li><li>Lisibilité de chaque attaque</li><li>Lisibilité de chaque comportement</li><li>Vitesse des animations</li><li>Rapidité des tâches du Behavior Tree</li></ul>
 </div>
+</div>
+</div>
+</details>
 </div>
 </section>
 <!-- 05 Health & XP -->
@@ -582,8 +532,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/wolfpeak.js?v=2"></script>
-<script defer="" src="../../js/main.js?v=186"></script>
-<script defer="" src="../../js/tdd.js?v=186"></script>
+<script defer="" src="../../js/wolfpeak.js?v=3"></script>
+<script defer="" src="../../js/main.js?v=187"></script>
+<script defer="" src="../../js/tdd.js?v=187"></script>
 </body>
 </html>

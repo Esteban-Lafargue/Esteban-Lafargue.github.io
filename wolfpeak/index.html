@@ -23,10 +23,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=186">
-  <link rel="stylesheet" href="../css/case.css?v=186">
-  <link rel="stylesheet" href="../css/da.css?v=186">
-  <link rel="stylesheet" href="../css/wolfpeak.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=187">
+  <link rel="stylesheet" href="../css/case.css?v=187">
+  <link rel="stylesheet" href="../css/da.css?v=187">
+  <link rel="stylesheet" href="../css/wolfpeak.css?v=3">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -96,67 +96,10 @@
   <!-- 00 -->
   <section id="results" class="tdd-sec tdd-sec--first" aria-labelledby="results-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">In 30 seconds · what I delivered</span><span class="stitle__rule"></span></h2>
-    <div class="tdd-keys" data-wip-alt>
-      <a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">01</span>
-        <b>Four fragile systems, rebuilt</b>
-        <span>Inventory, crafting, interaction, equipment: from <mark class="hl">tightly coupled</mark> code nobody dared touch to a <mark class="hl">scalable architecture</mark>.</span>
-        <span class="tdd-keycard__go">Refactor ▷</span>
-      </a>
-      <a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">02</span>
-        <b>A new item in under a minute</b>
-        <span>Duplicate a <mark class="hl">Data Asset</mark>, fill it in, place it. A new item is a data entry, <mark class="hl">not new code</mark>: <mark class="hl">50+ items</mark> made this way.</span>
-        <span class="tdd-keycard__go">Refactor ▷</span>
-      </a>
-      <a class="node tdd-keycard reveal" href="#action-objects" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">03</span>
-        <b>Gameplay Effects, GAS-inspired</b>
-        <span><mark class="hl">Action Objects</mark>: inspired by Unreal’s native <mark class="hl">GAS</mark>, but simplified so a Designer can implement an effect easily. <mark class="hl">10+ Gameplay Effects</mark> created by Designers.</span>
-        <span class="tdd-keycard__go">Action Objects ▷</span>
-      </a>
-      <a class="node tdd-keycard reveal" href="#ai" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">04</span>
-        <b>4 enemy AIs, built on shared parts</b>
-        <span>Watchwords: <mark class="hl">modularity and reuse</mark>. One base controller, 3 main trees + 5 reusable sub-trees, 30+ custom nodes: AI systems that <mark class="hl">specialise</mark> for each enemy.</span>
-        <span class="tdd-keycard__go">Enemy AI ▷</span>
-      </a>
-      <a class="node tdd-keycard reveal" href="#debug" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">05</span>
-        <b>AI tuned live in sprint reviews</b>
-        <span><mark class="hl">5 debug tools</mark> Designers used constantly, so they tuned AI themselves instead of asking a programmer.</span>
-        <span class="tdd-keycard__go">Debug tools ▷</span>
-      </a>
-      <a class="node tdd-keycard reveal" href="#methods" style="--c:var(--pc)">
-        <span class="tdd-keycard__n">06</span>
-        <b>Knowledge sharing</b>
-        <span>Docs, videos and live sessions to <mark class="hl">pass on what I know</mark> and show how the game’s systems work. Plus written rules for <mark class="hl">defensive Blueprint</mark> that I hold myself to.</span>
-        <span class="tdd-keycard__go">Methods ▷</span>
-      </a>
-    </div>
-    <div class="tw-rows wp-cases" data-wp-cases data-wip hidden>
-      <details class="tw-row" data-case="refactor">
+    <div class="tw-rows wp-cases" data-wp-cases>
+      <details class="tw-row" id="refactor">
         <summary><b class="tw-row__t">Four systems rebuilt</b><span class="tw-row__a">Any change broke the others, so nobody touched them</span><i aria-hidden="true"></i><span class="tw-row__b">A new item in under a minute, 50+ in the game</span></summary>
-        <div class="tw-full wp-case"></div>
-      </details>
-      <details class="tw-row" data-case="action-objects">
-        <summary><b class="tw-row__t">Effects without code</b><span class="tw-row__a">Every item effect needed a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effects created by Designers on their own</span></summary>
-        <div class="tw-full wp-case"></div>
-      </details>
-      <details class="tw-row" data-case="ai">
-        <summary><b class="tw-row__t">4 enemies, shared parts</b><span class="tw-row__a">4 enemy types to build without starting over each time</span><i aria-hidden="true"></i><span class="tw-row__b">Shared trees Level Designers set up without code</span></summary>
-        <div class="tw-full wp-case"></div>
-      </details>
-      <details class="tw-row" data-case="debug">
-        <summary><b class="tw-row__t">AI tuned live</b><span class="tw-row__a">Every AI change went through a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">5 debug tools: Designers tune it live in sprint reviews</span></summary>
-        <div class="tw-full wp-case"></div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 01 Refactor -->
-  <section id="refactor" class="tdd-sec" aria-labelledby="refactor-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="refactor-title">01 · Inventory, crafting, interaction &amp; equipment</span><span class="stitle__rule"></span></h2>
+        <div class="tw-full wp-case">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Four systems built early, <mark class="hl">without architecture or docs</mark>: any change broke the others, so the team had stopped touching them. I kept the game running, marked the old code <mark class="hl">DEPRECATED</mark>, and rebuilt all four around <mark class="hl">one Data Asset per item</mark> (<mark class="hl">50+ items</mark> in the game today), with Designers in mind first: <mark class="hl">functionality and simplicity</mark>.</p>
 
     <div class="wp-ba reveal">
@@ -232,11 +175,11 @@
         <p><b>Easy to extend.</b> New requests became simple to add, such as item-specific interactions in the inventory: hold to consume for some items, a single click for others.</p>
       </div>
     </details>
-  </section>
-
-  <!-- 02 Action Objects -->
-  <section id="action-objects" class="tdd-sec" aria-labelledby="ao-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="ao-title">02 · Action Objects</span><span class="stitle__rule"></span></h2>
+        </div>
+      </details>
+      <details class="tw-row" id="action-objects">
+        <summary><b class="tw-row__t">Effects without code</b><span class="tw-row__a">Every item effect needed a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effects created by Designers on their own</span></summary>
+        <div class="tw-full wp-case">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Item effects needed a programmer every time. I built <mark class="hl">Action Objects</mark>: a minimal C++ base, effects built in Blueprint, and a Details panel that shows <mark class="hl">only the settings of the chosen effect</mark>. <mark class="hl">10+ effects</mark> created by Designers so far, without touching the C++.</p>
 
     <div class="wp-ao reveal">
@@ -309,11 +252,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
         </div>
       </div>
     </details>
-  </section>
-
-  <!-- 03 Enemy AI -->
-  <section id="ai" class="tdd-sec" aria-labelledby="ai-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="ai-title">03 · Enemy AI</span><span class="stitle__rule"></span></h2>
+        </div>
+      </details>
+      <details class="tw-row" id="ai">
+        <summary><b class="tw-row__t">4 enemies, shared parts</b><span class="tw-row__a">4 enemy types to build without starting over each time</span><i aria-hidden="true"></i><span class="tw-row__b">Shared trees Level Designers set up without code</span></summary>
+        <div class="tw-full wp-case">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>My largest area on the project: <mark class="hl">4 enemy types</mark> built on shared parts, so a behaviour written once serves several enemies, and <mark class="hl">Level Designers set them up without code</mark>.</p>
 
     <figure class="node tdd-fig reveal" style="--c:var(--pc)">
@@ -408,13 +351,11 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
     </div>
 
     <p class="tdd-callout reveal"><b>Always a sensible behaviour.</b> Level Designers can place <mark class="hl">Target Points</mark> for the AI to move to. Without them, it moves freely; if it comes from a spawner, it <mark class="hl">roams the spawner’s territory</mark> to guard it.</p>
-
-
-  </section>
-
-  <!-- 04 Debug tools -->
-  <section id="debug" class="tdd-sec" aria-labelledby="debug-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="debug-title">04 · Debug tools for Designers</span><span class="stitle__rule"></span></h2>
+        </div>
+      </details>
+      <details class="tw-row" id="debug">
+        <summary><b class="tw-row__t">AI tuned live</b><span class="tw-row__a">Every AI change went through a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">5 debug tools: Designers tune it live in sprint reviews</span></summary>
+        <div class="tw-full wp-case">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Designers and Level Designers used these <mark class="hl">5 tools constantly</mark>. During sprint reviews we tuned AI <mark class="hl">live</mark>, without asking a programmer for each change.</p>
 
     <ul class="wp-tools">
@@ -460,6 +401,9 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
         <b>Tuned live in sprint reviews</b>
         <ul class="tdd-pills"><li>Areas of action</li><li>Readability of each attack</li><li>Readability of each behaviour</li><li>Animation play rates</li><li>Behavior Tree task speed</li></ul>
       </div>
+    </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -623,8 +567,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
   </footer>
 </main>
 
-<script src="../js/wolfpeak.js?v=2" defer></script>
-<script src="../js/main.js?v=186" defer></script>
-<script src="../js/tdd.js?v=186" defer></script>
+<script src="../js/wolfpeak.js?v=3" defer></script>
+<script src="../js/main.js?v=187" defer></script>
+<script src="../js/tdd.js?v=187" defer></script>
 </body>
 </html>
