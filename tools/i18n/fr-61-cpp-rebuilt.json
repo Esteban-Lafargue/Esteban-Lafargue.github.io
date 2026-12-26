@@ -1,7 +1,6 @@
 {
  "<span>Recreated from scratch</span>Item effects in my own project, with the real code": "<span>Recréé de zéro</span>Les effets d’items dans mon propre projet, avec le vrai code",
  "<b>Every new item effect needed a programmer.</b>Designers couldn’t create or tune an effect on their own.": "<b>Chaque nouvel effet d’item demandait un programmeur.</b>Les Designers ne pouvaient pas créer ni régler un effet seuls.",
- "To fill in: the options I set aside, and why.": "À compléter : les pistes que j’ai écartées, et pourquoi.",
  "<b>Effects as instanced objects inside the item’s Data Asset.</b>The Designer picks an effect and tunes it right there. That object is only a template: when the item is used, a component duplicates it and runs the copy.": "<b>Des effets en objets instanciés, dans le Data Asset de l’item.</b>Le Designer choisit un effet et le règle sur place. Cet objet n’est qu’un modèle : quand l’item est utilisé, un composant le duplique et exécute la copie.",
  "<b>A new item, start to finish, live.</b>Duplicate a Data Asset, name it, pick a colour, add an effect, set its values, place it, use it in game.": "<b>Un nouvel item, du début à la fin, en direct.</b>Dupliquer un Data Asset, le nommer, choisir une couleur, ajouter un effet, régler ses valeurs, le placer, l’utiliser en jeu.",
  "Creating a new item with its effect, then using it in game": "Création d’un nouvel item avec son effet, puis utilisation en jeu",
@@ -27,5 +26,6 @@
  "<b>Known limit, written in the code:</b> range and cone are still checked on the actor’s location.": "<b>Limite connue, écrite dans le code :</b> la portée et le cône sont toujours vérifiés sur la position de l’acteur.",
  "PartialSightComponent.h": "PartialSightComponent.h",
  "PartialSightComponent.cpp": "PartialSightComponent.cpp",
- "<b>GAS, Unreal’s Gameplay Ability System.</b>Its learning curve is steep and setting it up takes solid C++. The project was Blueprint first with minimal C++, so I adapted my own Gameplay Effects system to what the Designers needed.": "<b>GAS, le Gameplay Ability System d’Unreal.</b>Sa courbe d’apprentissage est raide et sa mise en place demande de bonnes bases en C++. Le projet privilégiait le Blueprint avec un C++ minimal : j’ai donc adapté mon propre système de Gameplay Effects aux besoins des Designers."
+ "<b>GAS, Unreal’s Gameplay Ability System.</b>Its learning curve is steep and setting it up takes solid C++. The project was Blueprint first with minimal C++, so I adapted my own Gameplay Effects system to what the Designers needed.": "<b>GAS, le Gameplay Ability System d’Unreal.</b>Sa courbe d’apprentissage est raide et sa mise en place demande de bonnes bases en C++. Le projet privilégiait le Blueprint avec un C++ minimal : j’ai donc adapté mon propre système de Gameplay Effects aux besoins des Designers.",
+ "<b>Making the native Sight sense work as it is.</b>I tried hard, but we quickly saw its limits: the AI didn’t detect us in the right situations.": "<b>Faire marcher la vision native telle quelle.</b>J’ai insisté, mais on a vite vu ses limites : l’IA ne nous détectait pas dans les bonnes situations."
 }

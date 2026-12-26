@@ -55,7 +55,6 @@
 .wp-why h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--pc); }
 .wp-why p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
 .wp-why p b { display: block; margin-bottom: 6px; font-size: 17px; line-height: 1.35; color: var(--text-strong); }
-.wp-why__todo p { font-style: italic; opacity: .7; }
 .wp-rec__demo { margin: 24px 0 0; }
 .wp-rec__demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--line); background: #000; }
 .wp-rec__demo figcaption { margin-top: 8px; font: 12px var(--mono); color: var(--text-faint); }
