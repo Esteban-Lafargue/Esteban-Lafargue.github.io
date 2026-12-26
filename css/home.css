@@ -213,6 +213,8 @@
 .meet__facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .meet__facts .chip { --c: var(--c-human); }
 .meet__cta { margin-top: 10px; }
+.meet__team { margin-top: 16px; }
+.meet__team:hover { border-color: var(--c-human); }
 .meet__card:hover .meet__cta { color: var(--text-strong); border-color: var(--c); }
 @media (max-width: 640px) {
   .meet__card { grid-template-columns: 88px 1fr; gap: 6px 16px; padding: 16px; align-items: start; }
