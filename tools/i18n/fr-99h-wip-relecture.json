@@ -11,7 +11,6 @@
  "AI tuned live": "Une IA réglée en direct",
  "Every AI change went through a programmer": "Chaque réglage d’IA passait par un programmeur",
  "5 debug tools: Designers tune it live in sprint reviews": "5 outils de debug : les Designers règlent en direct, en revue de sprint",
- "The Designer picks a feeling. My system does the maths. Try it:": "Le Designer choisit une sensation, mon système fait les maths. Essayez :",
  "What the Designer tunes": "Ce que règle le Designer",
  "Jump feel": "Sensation de saut",
  "Floaty": "Flottant",
@@ -28,5 +27,11 @@
  "Time to the top <output data-out=\"t\">0.36 s</output><input data-in=\"t\" max=\"0.8\" min=\"0.2\" step=\"0.02\" type=\"range\" value=\"0.36\"/>": "Temps jusqu’au sommet <output data-out=\"t\">0,36 s</output><input data-in=\"t\" max=\"0.8\" min=\"0.2\" step=\"0.02\" type=\"range\" value=\"0.36\"/>",
  "Jump Z Velocity": "Jump Z Velocity",
  "Gravity Scale": "Gravity Scale",
- "2 × height ÷ time² ÷ 980": "2 × hauteur ÷ temps² ÷ 980"
+ "2 × height ÷ time² ÷ 980": "2 × hauteur ÷ temps² ÷ 980",
+ "For example: the Designer picks a feeling, my system does the maths. Try it:": "Par exemple : le Designer choisit une sensation, mon système fait les maths. Essayez :",
+ "I love creating, and knowing that people will use my systems.": "J’aime créer, et savoir que des gens vont utiliser mes systèmes.",
+ "What drives me": "Ce qui me motive",
+ "Building game mechanics is also how I truly learned maths. Seeing a calculation turn into something visual, something you can <mark class=\"hl\">feel with a controller in hand</mark>, is what made it click. I learned far more that way than I ever did in high school.": "C’est aussi en créant des mécaniques de jeu que j’ai vraiment appris les maths. Voir un calcul devenir quelque chose de visuel, qu’on <mark class=\"hl\">ressent manette en main</mark>, c’est ce qui m’a fait comprendre et apprendre. J’en ai appris bien plus comme ça qu’au lycée.",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>Creating": "<span aria-hidden=\"true\" class=\"pin\"></span>Créer",
+ "Watching a game come alive a little more every day: the process is amazing.": "Voir un jeu prendre vie un peu plus chaque jour : le processus est fou."
 }

@@ -65,7 +65,7 @@ Home · Projects · Tutorials · About · Contact · FR · CV.
 
 ## Relecture « recruteur » (26 déc. 2026)
 Règle : comprendre en un coup d'œil, la preuve avant le texte, le détail au clic. Publié avec l'accord d'Esteban : Demo Reel juste sous l'intro sur téléphone (dans `.hero2`, ordre CSS) ; Abyss sans feuille de route ni panneau « Where it's at », tests de navigation en premier ; Building System : encadrés rangés dans « Full explanation » ; Tutorials : une phrase par cours, le reste sous « What it covers » (`.tuto__more`) ; recommandation d'About à déplier (`.reco__more`) ; WolfPeak se décrit « data-driven », jamais « data-oriented ».
-**WIP, à valider par Esteban :** WolfPeak, sections 01 à 04 en lignes « problème → résultat » (`data-wp-cases`, contenu déplacé par `js/wolfpeak.js`, styles en fin de `css/wolfpeak.css`) ; About, « Between design and code » avec un saut réglable (`js/jump.js`, styles `.jump` dans `css/style.css`). Publier = retirer `data-wip hidden`, le bloc `data-wip-alt` et le test `is-wip` du script.
+**WIP, à valider par Esteban :** WolfPeak, sections 01 à 04 en lignes « problème → résultat » (`data-wp-cases`, contenu déplacé par `js/wolfpeak.js`, styles en fin de `css/wolfpeak.css`) ; About, « Between design and code » renommée « What drives me / Ce qui me motive » (la partie parle de sa motivation, pas seulement des maths) avec un saut réglable (`js/jump.js`, styles `.jump` dans `css/style.css`). Publier = retirer `data-wip hidden`, le bloc `data-wip-alt` et le test `is-wip` du script.
 
 ## Éléments masqués (gel du portfolio, 23 nov. 2026)
 Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de nouvelles pages ni améliorations. Rien n'est supprimé, tout est réversible.
