@@ -23,10 +23,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=185">
-  <link rel="stylesheet" href="../css/case.css?v=185">
-  <link rel="stylesheet" href="../css/da.css?v=185">
-  <link rel="stylesheet" href="../css/wolfpeak.css?v=1">
+  <link rel="stylesheet" href="../css/style.css?v=186">
+  <link rel="stylesheet" href="../css/case.css?v=186">
+  <link rel="stylesheet" href="../css/da.css?v=186">
+  <link rel="stylesheet" href="../css/wolfpeak.css?v=2">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -96,7 +96,7 @@
   <!-- 00 -->
   <section id="results" class="tdd-sec tdd-sec--first" aria-labelledby="results-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">In 30 seconds · what I delivered</span><span class="stitle__rule"></span></h2>
-    <div class="tdd-keys">
+    <div class="tdd-keys" data-wip-alt>
       <a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
         <span class="tdd-keycard__n">01</span>
         <b>Four fragile systems, rebuilt</b>
@@ -133,6 +133,24 @@
         <span>Docs, videos and live sessions to <mark class="hl">pass on what I know</mark> and show how the game’s systems work. Plus written rules for <mark class="hl">defensive Blueprint</mark> that I hold myself to.</span>
         <span class="tdd-keycard__go">Methods ▷</span>
       </a>
+    </div>
+    <div class="tw-rows wp-cases" data-wp-cases data-wip hidden>
+      <details class="tw-row" data-case="refactor">
+        <summary><b class="tw-row__t">Four systems rebuilt</b><span class="tw-row__a">Any change broke the others, so nobody touched them</span><i aria-hidden="true"></i><span class="tw-row__b">A new item in under a minute, 50+ in the game</span></summary>
+        <div class="tw-full wp-case"></div>
+      </details>
+      <details class="tw-row" data-case="action-objects">
+        <summary><b class="tw-row__t">Effects without code</b><span class="tw-row__a">Every item effect needed a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effects created by Designers on their own</span></summary>
+        <div class="tw-full wp-case"></div>
+      </details>
+      <details class="tw-row" data-case="ai">
+        <summary><b class="tw-row__t">4 enemies, shared parts</b><span class="tw-row__a">4 enemy types to build without starting over each time</span><i aria-hidden="true"></i><span class="tw-row__b">Shared trees Level Designers set up without code</span></summary>
+        <div class="tw-full wp-case"></div>
+      </details>
+      <details class="tw-row" data-case="debug">
+        <summary><b class="tw-row__t">AI tuned live</b><span class="tw-row__a">Every AI change went through a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">5 debug tools: Designers tune it live in sprint reviews</span></summary>
+        <div class="tw-full wp-case"></div>
+      </details>
     </div>
   </section>
 
@@ -605,8 +623,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
   </footer>
 </main>
 
-<script src="../js/main.js?v=185" defer></script>
-<script src="../js/tdd.js?v=185" defer></script>
-<script src="../js/wolfpeak.js?v=1" defer></script>
+<script src="../js/wolfpeak.js?v=2" defer></script>
+<script src="../js/main.js?v=186" defer></script>
+<script src="../js/tdd.js?v=186" defer></script>
 </body>
 </html>

@@ -118,3 +118,20 @@
     new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(svg);
   });
 })();
+
+/* "Problem → outcome" test (?wip only): sections 01-04 move, whole, inside one line each. Their ids go to the lines,
+   so the section bar and every link keep working (js/tdd.js opens a folded line when a link points at it). */
+(() => {
+  const box = document.querySelector('[data-wp-cases]');
+  if (!box || !document.documentElement.classList.contains('is-wip')) return;
+  box.querySelectorAll('[data-case]').forEach((row) => {
+    const sec = document.getElementById(row.dataset.case);
+    const body = row.querySelector('.wp-case');
+    if (!sec || !body) return;
+    [...sec.children].forEach((el) => { if (!el.matches('.stitle')) body.appendChild(el); });
+    sec.remove();
+    row.id = row.dataset.case;
+    row.addEventListener('toggle', () => document.dispatchEvent(new CustomEvent('layout:changed')));
+  });
+  document.dispatchEvent(new CustomEvent('layout:changed'));
+})();
