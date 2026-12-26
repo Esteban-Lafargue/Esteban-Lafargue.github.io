@@ -39,6 +39,7 @@
     .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
     .ab-doc__body b { font-size: 20px; }
     .ab-doc__body > span:not(.tdd-keycard__go) { color: var(--text-muted); }
+    [data-ab-tests] { scroll-margin-top: calc(var(--tdd-top, 70px) + 84px); }
     .ab-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 0; }
     .ab-track::-webkit-scrollbar { display: none; }
     .ab-test { flex: 0 0 min(86%, 760px); margin: 0; scroll-snap-align: center; overflow: hidden; }
@@ -63,6 +64,36 @@
     .ab-dots i { width: 10px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--pc) 35%, transparent); transition: width .25s, background .25s; }
     .ab-dots button:hover i { background: var(--pc); }
     .ab-dots [aria-current] i { width: 24px; background: var(--pc); }
+    /* one problem, start to finish (WIP): problem, ruled out, choice, proof */
+    .ab-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.25fr 1fr 1.1fr; }
+    .ab-why > li { position: relative; padding: 28px 28px 0 0; }
+    .ab-why > li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: color-mix(in srgb, var(--pc) 40%, transparent); }
+    .ab-why > li:last-child { padding-right: 0; }
+    .ab-why > li:last-child::before { display: none; }
+    .ab-why > li::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--pc); background: #050505; }
+    .ab-why > li:last-child::after { background: var(--pc); }
+    .ab-why h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--pc); }
+    .ab-why p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+    .ab-why p b { display: block; margin-bottom: 6px; font-size: 18px; line-height: 1.35; color: var(--text-strong); }
+    .ab-why__out { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .ab-why__out li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.4; color: var(--text-muted); }
+    .ab-why__out li::before { content: "✕"; position: absolute; left: 0; color: var(--text-muted); }
+    .ab-why__out b { display: block; font-weight: 600; color: var(--text-strong); }
+    .ab-why__proof { display: block; color: inherit; text-decoration: none; }
+    .ab-why__v { position: relative; display: grid; place-items: center; margin-bottom: 10px; border-radius: 10px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); }
+    .ab-why__v img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .ab-why__v .yt__play { position: absolute; transition: transform .25s, background .25s; }
+    .ab-why__proof:hover .yt__play, .ab-why__proof:focus-visible .yt__play { transform: scale(1.12); background: var(--pc); }
+    .ab-why__proof b { display: block; font-size: 18px; line-height: 1.35; color: var(--text-strong); }
+    .ab-why__go { font-size: 15px; font-weight: 600; color: var(--pc); }
+    @media (max-width: 960px) {
+      .ab-why { grid-template-columns: 1fr; }
+      .ab-why > li { padding: 0 0 26px 30px; }
+      .ab-why > li:last-child { padding-bottom: 0; }
+      .ab-why > li::before { top: 8px; bottom: -8px; left: 6px; right: auto; width: 2px; height: auto; }
+      .ab-why > li::after { top: 4px; }
+      .ab-why__v { max-width: 420px; }
+    }
     @media (max-width: 760px) {
       .ab-test figcaption { padding: 14px 16px 16px; }
               .ab-doc { flex-direction: column; align-items: flex-start; }
@@ -120,6 +151,35 @@
 </div>
 <span aria-hidden="true" class="tdd-nav__bar"></span>
 </nav>
+<section aria-labelledby="problem-title" class="tdd-sec tdd-sec--first" data-wip="" hidden="" id="problem">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="problem-title">Un problème que j’ai résolu</span><span class="stitle__rule"></span></h2>
+<ol class="ab-why">
+<li>
+<h3>Problème</h3>
+<p><b>La créature entrait dans un piège en U et y restait.</b>Sa route favorisait toujours les points plus proches du but, donc la sortie ne gagnait jamais.</p>
+</li>
+<li>
+<h3>Pistes écartées</h3>
+<ul class="ab-why__out">
+<li><b>Regarder plus loin</b>Une rustine fragile</li>
+<li><b>Longer les parois en 3D</b>Trop long à fiabiliser pour la démo</li>
+<li><b>Un seul point relais</b>Ce piège demande trois sauts</li>
+</ul>
+</li>
+<li>
+<h3>Choix</h3>
+<p><b>Elle mémorise ses culs-de-sac.</b>Quand elle ne progresse plus, elle hésite, marque l’endroit, et sa prochaine route l’évite.</p>
+</li>
+<li>
+<h3>Preuve</h3>
+<a class="ab-why__proof" data-ab-proof="" href="#tests">
+<span class="ab-why__v"><img alt="" loading="lazy" src="../../assets/img/abyss/2026-12-24.jpg"/><span aria-hidden="true" class="yt__play"></span></span>
+<b>Elle en sort toute seule.</b>
+<span class="ab-why__go">Voir le test ▷</span>
+</a>
+</li>
+</ol>
+</section>
 <section aria-labelledby="tests-title" class="tdd-sec tdd-sec--first" id="tests">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tests-title">Tests de navigation</span><span class="stitle__rule"></span></h2>
 <p class="lead prose" style="margin:0 0 24px">Une créature de test, cinq obstacles, pas de NavMesh. Le panneau montre ce que fait son IA : son état, sa distance au but et les culs-de-sac qu’elle a mémorisés.</p>
@@ -310,6 +370,13 @@
   }, { passive: true });
   dots.forEach((d, i) => d.addEventListener('click', () => to(i)));
   arrows.forEach((a) => a.addEventListener('click', () => to(cur + Number(a.dataset.abStep))));
+  /* "A problem I solved": the proof opens the U-shaped trap and plays it */
+  const proof = document.querySelector('[data-ab-proof]');
+  if (proof) proof.addEventListener('click', (e) => {
+    e.preventDefault();
+    cards[0].querySelector('.ab-test__play').click();
+    box.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  });
   mark(0);
 })();
 </script>

@@ -1,0 +1,14 @@
+{
+ "A problem I solved": "Un problème que j’ai résolu",
+ "Problem": "Problème",
+ "Ruled out": "Pistes écartées",
+ "Choice": "Choix",
+ "Proof": "Preuve",
+ "<b>The creature swam into a U-shaped trap and stayed there.</b>Its route always favoured points closer to the goal, so the way out never won.": "<b>La créature entrait dans un piège en U et y restait.</b>Sa route favorisait toujours les points plus proches du but, donc la sortie ne gagnait jamais.",
+ "<b>Looking further ahead</b>A fragile patch": "<b>Regarder plus loin</b>Une rustine fragile",
+ "<b>Following the walls in 3D</b>Too long to make reliable for the demo": "<b>Longer les parois en 3D</b>Trop long à fiabiliser pour la démo",
+ "<b>A single relay point</b>This trap takes three hops": "<b>Un seul point relais</b>Ce piège demande trois sauts",
+ "<b>It remembers its dead ends.</b>When it stops making progress, it hesitates, marks the spot, and its next route avoids it.": "<b>Elle mémorise ses culs-de-sac.</b>Quand elle ne progresse plus, elle hésite, marque l’endroit, et sa prochaine route l’évite.",
+ "It gets out on its own.": "Elle en sort toute seule.",
+ "Watch the test ▷": "Voir le test ▷"
+}
