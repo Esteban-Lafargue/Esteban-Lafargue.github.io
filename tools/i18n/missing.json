@@ -1,6 +1,3 @@
 {
- "What drives me": "about/",
- "Building game mechanics is also how I truly learned maths. Seeing a calculation turn into something visual, something you can <mark class=\"hl\">feel with a controller in hand</mark>, is what made it click. I learned far more that way than I ever did in high school.": "about/",
- "<span aria-hidden=\"true\" class=\"pin\"></span>Creating": "about/",
- "Watching a game come alive a little more every day: the process is amazing.": "about/"
+ "<b>GAS, Unreal’s Gameplay Ability System.</b>Its learning curve is steep and setting it up takes solid C++. The project was Blueprint first with minimal C++, so I adapted my own Gameplay Effects system to what the Designers needed.": "wolfpeak/"
 }

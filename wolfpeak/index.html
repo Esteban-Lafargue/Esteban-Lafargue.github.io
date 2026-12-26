@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../css/style.css?v=188">
   <link rel="stylesheet" href="../css/case.css?v=188">
   <link rel="stylesheet" href="../css/da.css?v=188">
-  <link rel="stylesheet" href="../css/wolfpeak.css?v=3">
+  <link rel="stylesheet" href="../css/wolfpeak.css?v=4">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -213,6 +213,102 @@
       </div>
     </div>
 
+    <section class="wp-rec reveal" id="effects-rebuilt" data-wip hidden>
+      <p class="wp-rec__tag"><span>Recreated from scratch</span>Item effects in my own project, with the real code</p>
+      <ol class="wp-why">
+        <li>
+          <h3>Problem</h3>
+          <p><b>Every new item effect needed a programmer.</b>Designers couldn’t create or tune an effect on their own.</p>
+        </li>
+        <li>
+          <h3>Ruled out</h3>
+          <p><b>GAS, Unreal’s Gameplay Ability System.</b>Its learning curve is steep and setting it up takes solid C++. The project was Blueprint first with minimal C++, so I adapted my own Gameplay Effects system to what the Designers needed.</p>
+        </li>
+        <li>
+          <h3>Choice</h3>
+          <p><b>Effects as instanced objects inside the item’s Data Asset.</b>The Designer picks an effect and tunes it right there. That object is only a template: when the item is used, a component duplicates it and runs the copy.</p>
+        </li>
+        <li>
+          <h3>Proof</h3>
+          <p><b>A new item, start to finish, live.</b>Duplicate a Data Asset, name it, pick a colour, add an effect, set its values, place it, use it in game.</p>
+        </li>
+      </ol>
+      <figure class="wp-rec__demo">
+        <video controls preload="none" playsinline poster="../assets/video/wolfpeak/item-effects-poster.jpg" aria-label="Creating a new item with its effect, then using it in game">
+          <source src="../assets/video/wolfpeak/item-effects-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Recorded in my personal Unreal Engine 5 project, rebuilt by hand. Not WolfPeak’s code or footage.</figcaption>
+      </figure>
+      <details class="tdd-more">
+        <summary>The real code, and the traps it avoids</summary>
+        <div class="tdd-more__body">
+          <ul class="wp-rec__list">
+            <li><b>The running copy is held in a UPROPERTY.</b> An Outer alone doesn’t protect an object from garbage collection: a long effect could disappear before its end.</li>
+            <li><b>GetWorld() is overridden,</b> so Blueprint effects can use timers and Delay nodes. Ending an effect clears its timers and latent actions: nothing fires once it’s over.</li>
+            <li><b>Using an item that is still active restarts its effects</b> instead of stacking them.</li>
+            <li><b>Data validation</b> flags an item with no effect or with an empty slot.</li>
+          </ul>
+          <div class="ao wp-code">
+            <figure class="code">
+              <div class="code__bar"><span>ItemEffect.h / .cpp</span><span>excerpt, shortened</span></div>
+<pre><code><span class="c">// The object stored in the Data Asset is only a template. It is shared by everyone</span>
+<span class="c">// who uses the item, so it must never run: the runner duplicates it and runs the copy.</span>
+<span class="k">UCLASS</span>(Abstract, Blueprintable, <span class="h">EditInlineNew</span>, <span class="h">DefaultToInstanced</span>, CollapseCategories)
+<span class="k">class</span> UItemEffect : <span class="k">public</span> UObject
+{
+    <span class="c">// …</span>
+<span class="k">protected</span>:
+    <span class="c">/** Apply the effect here. Call Finish Effect now (instant effect)
+        or later (effect with a duration). */</span>
+    <span class="k">UFUNCTION</span>(BlueprintNativeEvent, Category = <span class="s">"Item Effect"</span>)
+    <span class="k">void</span> OnEffectStarted(AActor* EffectTarget);
+    <span class="c">// …</span>
+};
+
+UWorld* UItemEffect::<span class="h">GetWorld</span>() <span class="k">const</span>
+{
+    <span class="c">// The class default object has no world. The editor also relies on this override</span>
+    <span class="c">// to know that world nodes are allowed in Blueprint children.</span>
+    <span class="k">if</span> (HasAnyFlags(RF_ClassDefaultObject))
+    {
+        <span class="k">return</span> <span class="k">nullptr</span>;
+    }
+    <span class="k">const</span> UObject* OuterObject = GetOuter();
+    <span class="k">return</span> OuterObject ? OuterObject-&gt;<span class="h">GetWorld</span>() : <span class="k">nullptr</span>;
+}</code></pre>
+            </figure>
+            <figure class="code">
+              <div class="code__bar"><span>ItemEffectRunnerComponent.h / .cpp</span><span>excerpt, shortened</span></div>
+<pre><code><span class="c">/** Strong references that keep the running copies alive. */</span>
+<span class="k">UPROPERTY</span>(Transient)
+TArray&lt;FRunningItemEffect&gt; RunningEffects;
+
+<span class="c">// …</span>
+
+<span class="c">// Restart rule: a second Energy Drink refreshes the boost,</span>
+<span class="c">// it does not multiply the speed twice.</span>
+CancelItem(Item);
+
+<span class="k">for</span> (<span class="k">const</span> UItemEffect* Template : Item-&gt;Effects)
+{
+    <span class="c">// …</span>
+    UItemEffect* Effect = <span class="h">DuplicateObject</span>&lt;UItemEffect&gt;(Template, <span class="k">this</span>);
+    Effect-&gt;OnFinished.BindUObject(<span class="k">this</span>, &amp;UItemEffectRunnerComponent::HandleEffectFinished);
+
+    <span class="c">// Stored before starting: an instant effect finishes,</span>
+    <span class="c">// and is removed, inside StartEffect.</span>
+    FRunningItemEffect&amp; Entry = RunningEffects.AddDefaulted_GetRef();
+    Entry.Effect = Effect;
+    Entry.SourceItem = Item;
+
+    Effect-&gt;StartEffect(Owner);
+}</code></pre>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
+
     <details class="tdd-more">
       <summary>The C++ behind it: EditInlineNew, Instanced, GetWorld</summary>
       <div class="tdd-more__body">
@@ -310,6 +406,102 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
           </figure>
       </div>
     </article>
+
+    <section class="wp-rec reveal" id="sight-rebuilt" data-wip hidden>
+      <p class="wp-rec__tag"><span>Recreated from scratch</span>Partial sight in my own project, with the real code</p>
+      <ol class="wp-why">
+        <li>
+          <h3>Problem</h3>
+          <p><b>By default, the engine sees all or nothing.</b>Sight traces one ray to the actor’s location: behind a low wall, the target is either fully seen or not seen at all.</p>
+        </li>
+        <li class="wp-why__todo">
+          <h3>Ruled out</h3>
+          <p>To fill in: the options I set aside, and why.</p>
+        </li>
+        <li>
+          <h3>Choice</h3>
+          <p><b>One ray per body point, each with a weight.</b>Designers pick the bones or sockets and how much each one counts. Sight strength becomes the visible share of the body. It’s a component, so any existing character can use it.</p>
+        </li>
+        <li>
+          <h3>Proof</h3>
+          <p><b>Same walls, default against partial.</b>Then I change the weight of one socket, and the detection follows live.</p>
+        </li>
+      </ol>
+      <figure class="wp-rec__demo">
+        <video controls preload="none" playsinline poster="../assets/video/wolfpeak/partial-sight-poster.jpg" aria-label="Engine default sight against partial sight behind three walls, then a socket weight changed live">
+          <source src="../assets/video/wolfpeak/partial-sight-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Recorded in my personal Unreal Engine 5 project, rebuilt by hand. Not WolfPeak’s code or footage.</figcaption>
+      </figure>
+      <details class="tdd-more">
+        <summary>The real code, and what it takes care of</summary>
+        <div class="tdd-more__body">
+          <ul class="wp-rec__list">
+            <li><b>The heaviest points are tested first.</b> An optional early stop ends the traces as soon as the answer is known, for an AI that only needs “seen or not seen”.</li>
+            <li><b>Below a minimum visible share, the target isn’t seen,</b> so a single hand doesn’t give it away.</li>
+            <li><b>Every trace is counted,</b> so the sight sense keeps to its budget per frame.</li>
+            <li><b>Same collision channel and rule as the default test,</b> so the comparison is fair. Green and red debug rays show each point.</li>
+            <li><b>Known limit, written in the code:</b> range and cone are still checked on the actor’s location.</li>
+          </ul>
+          <div class="ao wp-code">
+            <figure class="code">
+              <div class="code__bar"><span>PartialSightComponent.h</span><span>excerpt, shortened</span></div>
+<pre><code><span class="c">/** A point of the body tested by the sight sense. */</span>
+<span class="k">USTRUCT</span>(BlueprintType)
+<span class="k">struct</span> FSightSamplePoint
+{
+    <span class="k">GENERATED_BODY</span>()
+
+    <span class="c">/** Bone or socket of the owner's skeletal mesh. */</span>
+    <span class="k">UPROPERTY</span>(EditAnywhere, BlueprintReadOnly, Category = <span class="s">"Sight"</span>)
+    FName BoneName;
+
+    <span class="c">/** Importance of this point compared with the others. */</span>
+    <span class="k">UPROPERTY</span>(EditAnywhere, BlueprintReadOnly, Category = <span class="s">"Sight"</span>, meta = (ClampMin = <span class="s">"0.0"</span>))
+    <span class="k">float</span> Weight = 1.0f;
+};
+
+<span class="c">// A component, not a character class: the sight sense looks for</span>
+<span class="c">// IAISightTargetInterface on components before the actor.</span>
+<span class="k">UCLASS</span>(ClassGroup = (AI), meta = (BlueprintSpawnableComponent))
+<span class="k">class</span> UPartialSightComponent : <span class="k">public</span> UActorComponent, <span class="k">public</span> <span class="h">IAISightTargetInterface</span></code></pre>
+            </figure>
+            <figure class="code">
+              <div class="code__bar"><span>PartialSightComponent.cpp</span><span>excerpt, shortened</span></div>
+<pre><code><span class="c">// SamplePoints is sorted in BeginPlay: the points that decide the result come first.</span>
+<span class="k">for</span> (<span class="k">const</span> FSightSamplePoint&amp; Sample : SamplePoints)
+{
+    <span class="k">if</span> (!IsUsable(Sample))
+    {
+        <span class="k">continue</span>;
+    }
+
+    TestPoint(BodyMesh-&gt;GetSocketLocation(Sample.BoneName), Sample.Weight);
+    UntestedWeight -= Sample.Weight;
+
+    <span class="c">// Decided when enough is visible, or when the remaining points cannot be enough.</span>
+    <span class="k">const</span> <span class="k">bool</span> bSeen = VisibleWeight &gt;= RequiredWeight;
+    <span class="k">const</span> <span class="k">bool</span> bCannotBeSeen = VisibleWeight + UntestedWeight &lt; RequiredWeight;
+    <span class="k">if</span> (bStopWhenDecided &amp;&amp; (bSeen || bCannotBeSeen))
+    {
+        <span class="k">break</span>;
+    }
+}
+
+<span class="c">// …</span>
+<span class="k">const</span> <span class="k">float</span> VisibleShare = VisibleWeight / TotalWeight;
+<span class="k">if</span> (VisibleShare &lt;= 0.0f || VisibleShare &lt; RequiredShare - UE_KINDA_SMALL_NUMBER)
+{
+    <span class="k">return</span> UAISense_Sight::EVisibilityResult::NotVisible;
+}
+
+OutSightStrength = VisibleShare;
+<span class="k">return</span> UAISense_Sight::EVisibilityResult::Visible;</code></pre>
+            </figure>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <div class="tdd-split">
       <article class="node reveal" style="--c:var(--pc)">
