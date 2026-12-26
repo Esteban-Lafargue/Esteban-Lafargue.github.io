@@ -24,10 +24,10 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=185" rel="stylesheet"/>
-<link href="../../css/case.css?v=185" rel="stylesheet"/>
-<link href="../../css/da.css?v=185" rel="stylesheet"/>
-<link href="../../css/wolfpeak.css?v=1" rel="stylesheet"/>
+<link href="../../css/style.css?v=186" rel="stylesheet"/>
+<link href="../../css/case.css?v=186" rel="stylesheet"/>
+<link href="../../css/da.css?v=186" rel="stylesheet"/>
+<link href="../../css/wolfpeak.css?v=2" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -90,7 +90,7 @@
 <!-- 00 -->
 <section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce que j’ai livré</span><span class="stitle__rule"></span></h2>
-<div class="tdd-keys">
+<div class="tdd-keys" data-wip-alt="">
 <a class="node tdd-keycard reveal" href="#refactor" style="--c:var(--pc)">
 <span class="tdd-keycard__n">01</span>
 <b>Quatre systèmes fragiles, refactorisés</b>
@@ -127,6 +127,24 @@
 <span>Docs, vidéos et sessions en direct pour <mark class="hl">transmettre mes connaissances</mark> et montrer comment fonctionnent les systèmes du jeu. Et des règles écrites de <mark class="hl">Blueprint défensif</mark> que je m’impose.</span>
 <span class="tdd-keycard__go">Méthodes ▷</span>
 </a>
+</div>
+<div class="tw-rows wp-cases" data-wip="" data-wp-cases="" hidden="">
+<details class="tw-row" data-case="refactor">
+<summary><b class="tw-row__t">Quatre systèmes refactorisés</b><span class="tw-row__a">Chaque modification cassait les autres : plus personne n’y touchait</span><i aria-hidden="true"></i><span class="tw-row__b">Un nouvel item en moins d’une minute, 50+ dans le jeu</span></summary>
+<div class="tw-full wp-case"></div>
+</details>
+<details class="tw-row" data-case="action-objects">
+<summary><b class="tw-row__t">Des effets sans code</b><span class="tw-row__a">Chaque effet d’objet demandait un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effets créés par les Designers, en autonomie</span></summary>
+<div class="tw-full wp-case"></div>
+</details>
+<details class="tw-row" data-case="ai">
+<summary><b class="tw-row__t">4 ennemis, des briques communes</b><span class="tw-row__a">4 types d’ennemis à créer sans repartir de zéro à chaque fois</span><i aria-hidden="true"></i><span class="tw-row__b">Des arbres partagés, que les Level Designers configurent sans code</span></summary>
+<div class="tw-full wp-case"></div>
+</details>
+<details class="tw-row" data-case="debug">
+<summary><b class="tw-row__t">Une IA réglée en direct</b><span class="tw-row__a">Chaque réglage d’IA passait par un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">5 outils de debug : les Designers règlent en direct, en revue de sprint</span></summary>
+<div class="tw-full wp-case"></div>
+</details>
 </div>
 </section>
 <!-- 01 Refactor -->
@@ -564,8 +582,8 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/main.js?v=185"></script>
-<script defer="" src="../../js/tdd.js?v=185"></script>
-<script defer="" src="../../js/wolfpeak.js?v=1"></script>
+<script defer="" src="../../js/wolfpeak.js?v=2"></script>
+<script defer="" src="../../js/main.js?v=186"></script>
+<script defer="" src="../../js/tdd.js?v=186"></script>
 </body>
 </html>

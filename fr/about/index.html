@@ -24,8 +24,8 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=185" rel="stylesheet"/>
-<link href="../../css/case.css?v=185" rel="stylesheet"/>
+<link href="../../css/style.css?v=186" rel="stylesheet"/>
+<link href="../../css/case.css?v=186" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -104,7 +104,58 @@
 </section>
 <section aria-labelledby="why-title" id="why" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--c-ai)"><span class="stitle__tag" id="why-title">Entre le design et le code</span><span class="stitle__rule"></span></h2>
+<div class="jump" data-jump="" data-wip="" hidden="">
+<p class="why__lead">C’est en créant des mécaniques de jeu que j’ai vraiment appris les maths.</p>
+<p class="jump__sub">Le Designer choisit une sensation, mon système fait les maths. Essayez :</p>
+<div class="node jump__node" style="--c:var(--c-ai)">
+<div class="jump__side">
+<b class="jump__t">Ce que règle le Designer</b>
+<div aria-label="Sensation de saut" class="jump__feel" role="group">
+<button data-feel="260,0.62" type="button">Flottant</button><button aria-pressed="true" data-feel="200,0.36" type="button">Nerveux</button><button data-feel="110,0.28" type="button">Lourd</button>
+</div>
+<label>Hauteur du saut <output data-out="h">200 cm</output><input data-in="h" max="300" min="80" step="5" type="range" value="200"/></label>
+<label>Temps jusqu’au sommet <output data-out="t">0,36 s</output><input data-in="t" max="0.8" min="0.2" step="0.02" type="range" value="0.36"/></label>
+</div>
+<svg aria-label="Un personnage qui saute en suivant la courbe donnée par les deux valeurs" class="jump__view" role="img" viewbox="0 0 400 230">
+<path class="jump__ground" d="M0 206 H400"></path>
+<path class="jump__arc" d="M60 206 Q200 0 340 206" data-arc=""></path>
+<g data-hero=""><rect class="jump__hero" height="34" rx="10" width="20" x="-10" y="-34"></rect><circle class="jump__eye" cx="4" cy="-24" r="2.5"></circle></g>
+</svg>
+<div class="jump__side jump__side--code">
+<b class="jump__t">Ce que calcule mon système</b>
+<p><span>Jump Z Velocity</span><strong data-out="v">1111</strong><small>2 × hauteur ÷ temps</small></p>
+<p><span>Gravity Scale</span><strong data-out="g">3.15</strong><small>2 × hauteur ÷ temps² ÷ 980</small></p>
+</div>
+</div>
+<ul class="jump__keys">
+<li>Un outil qui me prend peu de temps <mark>en fait gagner énormément à mes Designers</mark>.</li>
+<li>Je pars du principe que tout le monde a deux fois mon niveau, alors <mark>je travaille deux fois plus</mark>.</li>
+<li>Entrer dans le jeu vidéo est difficile ? <mark>Un défi de plus à relever</mark>.</li>
+</ul>
+<details class="reco__more jump__more">
+<summary>Lire toute l’histoire</summary>
 <div class="why">
+<div class="why__text reveal">
+<p class="why__lead">C’est en créant des mécaniques de jeu que j’ai vraiment appris les maths.</p>
+<p>Voir un calcul devenir quelque chose de visuel, qu’on <mark class="hl">ressent manette en main</mark>, c’est ce qui m’a fait comprendre et apprendre. J’en ai appris bien plus comme ça qu’au lycée.</p>
+<p>Mon professeur de programmation transmettait une telle passion pour le code qu’elle est devenue la mienne. Je me suis mis à programmer seul, à créer mes propres choses, et je suis tombé amoureux du code. Projet après projet, je suis devenu le pont entre mes coéquipiers Designers et le code.</p>
+<p>À Brassart, je partais d’un principe simple : <mark class="hl">tout le monde a deux fois mon niveau, alors je travaille deux fois plus pour les rattraper</mark>.</p>
+<p>Puis j’ai remarqué une chose : un outil qui me prenait peu de temps en faisait gagner énormément à mes Designers. Depuis, je construis des systèmes data-driven pensés pour alléger leur travail et gagner en qualité.</p>
+</div>
+<div class="why__side">
+<div class="node why__drive reveal" style="--c:var(--c-ai)">
+<div class="node__head"><span aria-hidden="true" class="pin"></span>Ce qui me motive</div>
+<div class="node__body"><p>Créer. Voir un jeu prendre vie un peu plus chaque jour : le processus est fou.</p><p>J’adore programmer n’importe quelle partie d’un jeu, puis me dire que des gens vont utiliser mes systèmes.</p></div>
+</div>
+<div class="node why__drive reveal" style="--c:var(--c-human)">
+<div class="node__head"><span aria-hidden="true" class="pin"></span>Un défi de plus</div>
+<div class="node__body"><p>Entrer dans le jeu vidéo est difficile en ce moment, et beaucoup de gens autour de moi le ressentent. Moi, j’y vois un défi de plus à relever, comme tous les autres jusqu’ici.</p><p>Travailler dans le jeu vidéo, c’est mon rêve. Je choisis de rester positif : ça me fait avancer plus vite. Je continue à créer et à apprendre, sans jamais m’arrêter.</p></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="why" data-wip-alt="">
 <div class="why__text reveal">
 <p class="why__lead">C’est en créant des mécaniques de jeu que j’ai vraiment appris les maths.</p>
 <p>Voir un calcul devenir quelque chose de visuel, qu’on <mark class="hl">ressent manette en main</mark>, c’est ce qui m’a fait comprendre et apprendre. J’en ai appris bien plus comme ça qu’au lycée.</p>
@@ -133,11 +184,16 @@
 <span class="reco__id"><b>Thomas Vinadelle</b><span>Senior Gameplay &amp; UI Programmer</span></span>
 <span class="reco__tag">Mon mentor en programmation</span>
 </figcaption>
+<blockquote class="reco__lead">
+<p>« Je le recommande sans hésitation à toute équipe à la recherche d’un développeur Unreal Engine passionné, curieux et qui ne cesse de se dépasser. »</p>
+</blockquote>
+<details class="reco__more">
+<summary>Lire toute la recommandation</summary>
 <blockquote>
 <p>« J’ai eu la chance de voir Esteban évoluer, d’abord en tant qu’élève lorsque j’enseignais Unreal Engine, puis en tant que collègue en programmation Unreal Engine 5. »</p>
 <p>« Ce qui le distingue, c’est son <mark>envie constante d’apprendre et de progresser</mark>. Le tutoriel sur son IA volante, qui lui a valu sa certification Unreal Authorized Instructor, en est un parfait exemple : un sujet technique exigeant, <mark>maîtrisé au point de pouvoir l’enseigner aux autres</mark>. Au sein de l’équipe, Esteban est un <mark>véritable catalyseur de motivation</mark>. Sa passion pour Unreal Engine est communicative et tire tout le monde vers le haut. »</p>
-<p>« Je le recommande sans hésitation à toute équipe à la recherche d’un développeur Unreal Engine passionné, curieux et qui ne cesse de se dépasser. »</p>
 </blockquote>
+</details>
 <p class="reco__foot"><span>Mon professeur d’Unreal, puis mon collègue · LinkedIn, déc. 2026</span><a href="https://www.linkedin.com/in/esteban-lafargue/details/recommendations/" rel="noopener" target="_blank">La lire sur LinkedIn <i aria-hidden="true">↗</i></a></p>
 </figure>
 </div>
@@ -230,6 +286,7 @@
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/main.js?v=185"></script>
+<script defer="" src="../../js/jump.js?v=186"></script>
+<script defer="" src="../../js/main.js?v=186"></script>
 </body>
 </html>

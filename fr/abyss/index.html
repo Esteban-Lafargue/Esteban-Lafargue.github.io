@@ -5,14 +5,14 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Project Abyss — Journal de développement · Esteban Lafargue</title>
-<meta content="Project Abyss, en production : une démo technique sous-marine où l’on progresse en comprenant les créatures. IA lisible, navigation 3D sans NavMesh et Creature Tuner pour les Designers. Journal de développement et feuille de route en direct." name="description"/>
+<meta content="Project Abyss, en production : une démo technique sous-marine où l’on comprend les créatures. IA de créatures lisible, navigation 3D sans NavMesh et un Creature Tuner pour les Designers. Tests de navigation et devlog." name="description"/>
 <link href="https://estebanlafargue.com/fr/abyss/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Esteban Lafargue" property="og:site_name"/>
 <meta content="fr_FR" property="og:locale"/>
 <meta content="https://estebanlafargue.com/fr/abyss/" property="og:url"/>
 <meta content="Project Abyss — Journal de développement · Esteban Lafargue" property="og:title"/>
-<meta content="Project Abyss, en production : une démo technique sous-marine où l’on progresse en comprenant les créatures. IA lisible, navigation 3D sans NavMesh et Creature Tuner pour les Designers. Journal de développement et feuille de route en direct." property="og:description"/>
+<meta content="Project Abyss, en production : une démo technique sous-marine où l’on comprend les créatures. IA de créatures lisible, navigation 3D sans NavMesh et un Creature Tuner pour les Designers. Tests de navigation et devlog." property="og:description"/>
 <meta content="https://estebanlafargue.com/assets/img/share/abyss.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -24,9 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=185" rel="stylesheet"/>
-<link href="../../css/case.css?v=185" rel="stylesheet"/>
-<link href="../../css/da.css?v=185" rel="stylesheet"/>
+<link href="../../css/style.css?v=186" rel="stylesheet"/>
+<link href="../../css/case.css?v=186" rel="stylesheet"/>
+<link href="../../css/da.css?v=186" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 <style>
     #plan .tdd-key { margin-top: 24px; }
@@ -34,20 +34,6 @@
     .ab-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
     .ab-cap { margin: 26px 0 0; font-size: 13px; color: var(--text-muted); }
     .ab-proof { margin-top: 10px; }
-    .ab-now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; }
-    .ab-now__card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; text-decoration: none; color: inherit; }
-    .ab-now__card b { font-size: 20px; line-height: 1.25; }
-    .ab-now__label { font-size: 13px; color: var(--pc); }
-    .ab-now__bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--pc) 18%, transparent); overflow: hidden; margin-top: 6px; }
-    .ab-now__bar i { display: block; height: 100%; width: 0; background: var(--pc); border-radius: 3px; transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
-    .ab-now__sub { font-size: 14px; color: var(--text-muted); }
-    .ab-now__card .tdd-keycard__go { margin-top: auto; }
-    .ab-now__card--log { flex-direction: row; align-items: stretch; gap: 18px; padding: 14px; }
-    .ab-now__media { position: relative; flex: 0 0 46%; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; align-self: center; }
-    .ab-now__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-    .ab-now__card--log:hover .ab-now__media img { transform: scale(1.04); }
-    .ab-now__media .yt__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.8); }
-    .ab-now__txt { display: flex; flex-direction: column; gap: 8px; padding: 6px 6px 6px 0; min-width: 0; }
     .ab-doc { display: flex; gap: 22px; align-items: center; padding: 22px 24px; text-decoration: none; color: inherit; }
     .ab-doc__n { flex: 0 0 auto; display: grid; place-items: center; width: 84px; height: 104px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); background: color-mix(in srgb, var(--pc) 12%, transparent); color: var(--pc); font: 600 20px/1 "JetBrains Mono", monospace; }
     .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
@@ -79,11 +65,7 @@
     .ab-dots [aria-current] i { width: 24px; background: var(--pc); }
     @media (max-width: 760px) {
       .ab-test figcaption { padding: 14px 16px 16px; }
-      .ab-now { grid-template-columns: 1fr; }
-      .ab-now__card--log { flex-direction: column; }
-      .ab-now__media { flex: none; width: 100%; }
-      .ab-now__txt { padding: 0 6px 6px; }
-      .ab-doc { flex-direction: column; align-items: flex-start; }
+              .ab-doc { flex-direction: column; align-items: flex-start; }
       .ab-doc__n { width: 64px; height: 78px; font-size: 16px; }
       .ab-cta .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
     }
@@ -115,7 +97,7 @@
 <div aria-label="Compétences" class="card__tags skills-row"><span class="chip">EQS</span><span class="chip">State Tree</span><span class="chip">Behavior Trees</span><span class="chip">Steering</span><span class="chip">Editor Utility Widgets</span></div>
 <dl class="facts">
 <div><dt>Début</dt><dd>oct. 2026 · <span data-since="2026-10">3 mois</span></dd></div>
-<div><dt>Avancement</dt><dd>Par jalons, sans date</dd></div>
+<div><dt>Statut</dt><dd>En production</dd></div>
 <div><dt>Équipe</dt><dd>Solo</dd></div>
 <div><dt>Moteur</dt><dd>UE5 · Blueprint d’abord</dd></div>
 </dl>
@@ -129,45 +111,15 @@
 </section>
 <nav aria-label="Breakdown" class="tdd-nav" data-tdd-nav="">
 <div class="tdd-nav__inner">
-<a href="#now"><span>00</span>Où en est le projet</a>
 <a href="#tests"><span aria-hidden="true">▶</span>Tests de navigation</a>
-<a href="#results"><span>01</span>En 30 secondes</a>
-<a href="#plan"><span>02</span>Expérience</a>
-<a href="#roadmap"><span>03</span>Feuille de route</a>
+<a href="#goal"><span>01</span>Pourquoi</a>
+<a href="#results"><span>02</span>En 30 secondes</a>
+<a href="#plan"><span>03</span>Expérience</a>
 <a href="#devlog"><span>04</span>Devlog</a>
 <a href="#tdd"><span>05</span>Document de conception</a>
 </div>
 <span aria-hidden="true" class="tdd-nav__bar"></span>
 </nav>
-<section aria-labelledby="goal-title" class="tdd-sec tdd-sec--first" id="goal">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Pourquoi ce projet</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Abyss est mon projet R&amp;D : j’y apprends et j’y démontre ce que mes autres projets ne montrent pas encore. Trois priorités, des objectifs et pas encore des résultats :</p>
-<div class="lessons">
-<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>IA de poisson qui attaque<span class="meta">En ligne</span></div><div class="node__body">Un poisson bien développé qui attaque, conçu pour fonctionner en multijoueur en ligne.</div></div>
-<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Réglage de l’IA<span class="meta">Editor Utility Widget</span></div><div class="node__body">Régler le comportement d’une IA et itérer dessus facilement, depuis l’éditeur.</div></div>
-<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>C++ ciblé<span class="meta">Boids · State Tree</span></div><div class="node__body">Pour les systèmes qui en ont vraiment besoin, comme un banc de poissons en boids combiné à un State Tree.</div></div>
-</div>
-</section>
-<section aria-labelledby="now-title" class="tdd-sec tdd-sec--first" id="now">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="now-title">Où en est le projet</span><span class="stitle__rule"></span></h2>
-<div class="ab-now" data-ab-now="" data-base="../../">
-<a class="node ab-now__card reveal" href="#roadmap" style="--c:var(--pc)">
-<span class="ab-now__label">Jalon en cours</span>
-<b data-ab-m="">Feuille de route</b>
-<span aria-hidden="true" class="ab-now__bar"><i data-ab-bar=""></i></span>
-<span class="ab-now__sub" data-ab-n=""></span>
-<span class="tdd-keycard__go">Feuille de route ▷</span>
-</a>
-<a class="node ab-now__card ab-now__card--log reveal" href="#devlog" style="--c:var(--pc)">
-<span class="ab-now__media"><img alt="" data-ab-img="" loading="lazy" src="../../assets/img/abyss/2026-11-28.jpg"/><span aria-hidden="true" class="yt__play"></span></span>
-<span class="ab-now__txt">
-<span class="ab-now__label">Dernier devlog · <span data-ab-date=""></span></span>
-<b data-ab-t="">Devlog</b>
-<span class="tdd-keycard__go">Lire et regarder ▷</span>
-</span>
-</a>
-</div>
-</section>
 <section aria-labelledby="tests-title" class="tdd-sec tdd-sec--first" id="tests">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tests-title">Tests de navigation</span><span class="stitle__rule"></span></h2>
 <p class="lead prose" style="margin:0 0 24px">Une créature de test, cinq obstacles, pas de NavMesh. Le panneau montre ce que fait son IA : son état, sa distance au but et les culs-de-sac qu’elle a mémorisés.</p>
@@ -199,6 +151,15 @@
 <div aria-label="Choisir un test" class="ab-dots" role="group"><button aria-current="true" aria-label="Piège en U" type="button"><i></i></button><button aria-label="Dalle au-dessus" type="button"><i></i></button><button aria-label="Mur" type="button"><i></i></button><button aria-label="Deux trous" type="button"><i></i></button><button aria-label="Forêt de poteaux" type="button"><i></i></button></div>
 <button aria-label="Test suivant" class="ab-round" data-ab-step="1" type="button">▸</button>
 </div>
+</div>
+</section>
+<section aria-labelledby="goal-title" class="tdd-sec tdd-sec--first" id="goal">
+<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Pourquoi ce projet</span><span class="stitle__rule"></span></h2>
+<p class="lead prose" style="margin:0 0 24px">Abyss est mon projet R&amp;D : j’y apprends et j’y démontre ce que mes autres projets ne montrent pas encore. Trois priorités, des objectifs et pas encore des résultats :</p>
+<div class="lessons">
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>IA de poisson qui attaque<span class="meta">En ligne</span></div><div class="node__body">Un poisson bien développé qui attaque, conçu pour fonctionner en multijoueur en ligne.</div></div>
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>Réglage de l’IA<span class="meta">Editor Utility Widget</span></div><div class="node__body">Régler le comportement d’une IA et itérer dessus facilement, depuis l’éditeur.</div></div>
+<div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span aria-hidden="true" class="pin"></span>C++ ciblé<span class="meta">Boids · State Tree</span></div><div class="node__body">Pour les systèmes qui en ont vraiment besoin, comme un banc de poissons en boids combiné à un State Tree.</div></div>
 </div>
 </section>
 <section aria-labelledby="results-title" class="tdd-sec tdd-sec--first" id="results">
@@ -266,11 +227,6 @@
 </div>
 </details>
 </section>
-<section aria-labelledby="roadmap-title" class="tdd-sec" id="roadmap">
-<h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="roadmap-title">Feuille de route</span><span class="stitle__rule"></span></h2>
-<p class="lead prose" style="margin:0 0 24px">Ce qui est attendu à chaque jalon, et où en est le développement aujourd’hui. Pas de dates : chaque jalon se termine par une version jouable.</p>
-<div class="road" data-abyss-roadmap="" data-base="../../"><noscript><p>The roadmap needs JavaScript.</p></noscript></div>
-</section>
 <section aria-labelledby="devlog-title" class="tdd-sec" id="devlog">
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="devlog-title">Devlog</span><span class="stitle__rule"></span></h2>
 <div class="devlog" data-abyss-devlog="" data-base="../../"></div>
@@ -293,7 +249,7 @@
 <section aria-labelledby="contact-title" class="contact">
 <div>
 <div class="eyebrow" data-stop="" style="--c:var(--ac)"><span aria-hidden="true" class="exec"></span>Event OnContact</div>
-<h2 id="contact-title">Vous créez des mondes vivants ? Parlons-en<span class="dot">.</span></h2>
+<h2 id="contact-title">Vous créez des mondes vivants ? Parlons-en<span class="dot">.</span></h2>
 </div>
 <div class="contact__links">
 <a class="link-pill" href="../contact/">Envoyer un message <span>↗</span></a>
@@ -306,9 +262,9 @@
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script defer="" src="../../js/abyss.js?v=185"></script>
-<script defer="" src="../../js/main.js?v=185"></script>
-<script defer="" src="../../js/tdd.js?v=185"></script>
+<script defer="" src="../../js/abyss.js?v=186"></script>
+<script defer="" src="../../js/main.js?v=186"></script>
+<script defer="" src="../../js/tdd.js?v=186"></script>
 <script>
 /* navigation tests: posters load only when the block comes near the screen (never while it is hidden) */
 (() => {
@@ -355,31 +311,6 @@
   dots.forEach((d, i) => d.addEventListener('click', () => to(i)));
   arrows.forEach((a) => a.addEventListener('click', () => to(cur + Number(a.dataset.abStep))));
   mark(0);
-})();
-/* abyss v2 test: "Where it's at" panel, from data/abyss.json */
-(() => {
-  const box = document.querySelector('[data-ab-now]'); if (!box) return;
-  const FR = document.documentElement.lang === 'fr', B = box.dataset.base || '../';
-  const q = (s) => box.querySelector(s);
-  fetch(B + 'data/abyss.json').then((r) => r.json()).then((d) => {
-    const ms = d.milestones || [], cur = ms.find((m) => m.tasks.some((t) => !t.done));
-    if (cur) {
-      const n = cur.tasks.length, k = cur.tasks.filter((t) => t.done).length;
-      const name = (FR && d.milestone_names_fr && d.milestone_names_fr[cur.id]) || cur.name;
-      q('[data-ab-m]').textContent = cur.id + ' · ' + name;
-      q('[data-ab-n]').textContent = k + ' / ' + n + (FR ? ' tâches terminées' : ' tasks done');
-      const bar = q('[data-ab-bar]');
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { bar.style.width = (k / n * 100) + '%'; io.disconnect(); } }).observe(bar);
-    }
-    const e0 = (d.devlog || [])[0];
-    if (e0) {
-      const e = FR && e0.fr ? { ...e0, ...e0.fr } : e0;
-      q('[data-ab-t]').textContent = e.title;
-      q('[data-ab-date]').textContent = new Date(e.date + 'T12:00:00').toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      if (e.poster) q('[data-ab-img]').src = B + e.poster;
-      if (!e.video) q('.yt__play').remove(); // no play icon when the entry has no video
-    }
-  }).catch(() => {});
 })();
 </script>
 </body>

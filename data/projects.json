@@ -251,7 +251,7 @@
       "since": "2025-07",
       "team": "Studio · NDA",
       "role": "Gameplay Programmer, then Technical Designer",
-      "pitch": "Owner of all the game’s UI (inventory, crafting, equipment, CommonUI skill cards), 4 combat AIs with improved Stealth in C++, data-oriented Designer tools and a no-code effect system. Described without visuals (NDA).",
+      "pitch": "Owner of all the game’s UI (inventory, crafting, equipment, CommonUI skill cards), 4 combat AIs with improved Stealth in C++, data-driven Designer tools and a no-code effect system. Described without visuals (NDA).",
       "tags": [
         "AI",
         "Tools",
@@ -266,14 +266,14 @@
         "period": "juil. 2025 – auj.",
         "team": "Studio · NDA",
         "role": "Gameplay Programmer, puis Technical Designer",
-        "pitch": "Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences en CommonUI), 4 IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers et système d’effets sans code. Décrit sans visuels (NDA).",
+        "pitch": "Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences en CommonUI), 4 IA de combat avec un Stealth amélioré en C++, outils data-driven pour les Designers et système d’effets sans code. Décrit sans visuels (NDA).",
         "tags": [
           "IA",
           "Outils",
           "UI",
           "C++"
         ],
-        "hook": "Jeu multijoueur non annoncé, sous NDA. Responsable de toute l’UI du jeu (inventaire, craft, équipement, cartes de compétences), 4 IA de combat avec un Stealth amélioré en C++, outils data-oriented pour les Designers.",
+        "hook": "4 IA de combat avec un Stealth amélioré en C++, toute l’UI du jeu et des outils data-driven pour les Designers. Jeu multijoueur non annoncé (NDA).",
         "kind": "Studio · NDA",
         "proves": [
           "Outils pour Designers",
@@ -283,7 +283,7 @@
         ],
         "crew": "équipe de 9"
       },
-      "hook": "Unannounced multiplayer game, under NDA. I owned all of the game’s UI (inventory, crafting, equipment, skill cards), built 4 combat AIs with improved Stealth in C++, and data-oriented tools for Designers.",
+      "hook": "4 combat AIs with improved Stealth in C++, all of the game’s UI, and data-driven tools for Designers. Unannounced multiplayer game (NDA).",
       "kind": "Studio · NDA",
       "spotlight": 1,
       "proves": [
