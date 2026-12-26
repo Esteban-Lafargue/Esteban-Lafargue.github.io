@@ -24,78 +24,9 @@
 <link href="/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/img/icons/icon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/img/icons/icon-180.png" rel="apple-touch-icon"/>
-<link href="../../css/style.css?v=183" rel="stylesheet"/>
-<link href="../../css/case.css?v=183" rel="stylesheet"/>
+<link href="../../css/style.css?v=184" rel="stylesheet"/>
+<link href="../../css/case.css?v=184" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
-<style>
-    /* teamwork displays under test (WIP, 26 Dec 2026): 1 = published, 2-4 = [data-twv] */
-    .teamwork { scroll-margin-top: 110px; }
-    .teamwork > .with__intro { margin: 40px 0 16px; }
-    .teamwork .stories { margin-top: 0; }
-    .tw-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 10px; border-radius: 10px; }
-    .tw-pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--node); color: var(--text); font: 500 14px/1.3 var(--font); cursor: pointer; }
-    .tw-pick button:hover { border-color: var(--c-human); }
-    .tw-pick [aria-pressed="true"] { border-color: var(--c-human); background: color-mix(in srgb, var(--c-human) 16%, var(--node)); color: var(--text-strong); }
-    .tw-v mark { background: none; color: var(--text-strong); font-weight: 600; }
-    .tw-v summary { cursor: pointer; list-style: none; }
-    .tw-v summary::-webkit-details-marker { display: none; }
-    .tw-v .story__flow { padding-top: 6px; }
-    /* 2 problem -> outcome */
-    .tw-rows { border: 1px solid var(--line); border-radius: 12px; background: var(--node); overflow: hidden; }
-    .tw-row + .tw-row { border-top: 1px solid var(--line-soft); }
-    .tw-row summary { display: grid; grid-template-columns: 1.05fr 1fr 26px 1.1fr 18px; gap: 18px; align-items: center; padding: 20px 24px; transition: background .2s; }
-    .tw-row summary:hover { background: color-mix(in srgb, var(--c-human) 6%, transparent); }
-    .tw-row__t { font-size: 18px; line-height: 1.35; color: var(--text-strong); }
-    .tw-row__a { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
-    .tw-row__b { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--c-human); }
-    .tw-row i { height: 2px; background: var(--c-human); position: relative; }
-    .tw-row i::after { content: ''; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--c-human); border-right: 0; }
-    .tw-row summary::after, .tw-card summary::after { content: ''; width: 8px; height: 8px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; justify-self: end; }
-    .tw-row[open] summary::after, .tw-card [open] summary::after { transform: rotate(-135deg); }
-    .tw-full { padding: 8px 24px 24px; }
-    .tw-full__where { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
-    /* 3 illustrated cards */
-    .tw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-    .tw-card { padding: 20px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--node); }
-    .tw-card svg { display: block; width: 100%; height: 130px; margin-bottom: 14px; border-radius: 8px; background: color-mix(in srgb, var(--c-human) 6%, #070a14); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-    .tw-card .m { stroke: #8a8a8a; }
-    .tw-card .k { stroke: var(--c-human); }
-    .tw-card .f { stroke: var(--c-human); fill: color-mix(in srgb, var(--c-human) 20%, transparent); }
-    .tw-card h3 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; color: var(--text-strong); }
-    .tw-card > p { margin: 0; font-size: 16px; line-height: 1.55; }
-    .tw-card summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--text-strong); }
-    .tw-card summary:hover { color: var(--c-human); }
-    .tw-card .tw-full { padding: 8px 0 4px; }
-    .tw-card .story__flow { grid-template-columns: 1fr; gap: 16px; }
-    .tw-card .story__flow li { padding: 0 0 0 26px; }
-    .tw-card .story__flow li::before, .tw-card .story__flow li:last-child::before { top: 6px; bottom: -22px; left: 5px; right: auto; width: 2px; height: auto; }
-    .tw-card .story__flow li:last-child::before { display: none; }
-    .tw-card .story__flow li::after { top: 5px; }
-    /* 4 four verbs */
-    .tw-verbs ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--node); }
-    .tw-verbs li { padding: 24px 22px; }
-    .tw-verbs li + li { border-left: 1px solid var(--line-soft); }
-    .tw-verbs b { display: block; margin-bottom: 10px; font-size: 27px; line-height: 1.15; letter-spacing: -.02em; color: var(--c-human); }
-    .tw-verbs button { background: transparent; cursor: pointer; }
-    .tw-verbs p { margin: 0; font-size: 15px; line-height: 1.55; }
-    .tw-verbs + .stories, .stories.is-below { margin-top: 16px; }
-    @media (max-width: 960px) { .tw-verbs ol { grid-template-columns: 1fr 1fr; } .tw-verbs li:nth-child(3) { border-left: 0; } .tw-verbs li:nth-child(n+3) { border-top: 1px solid var(--line-soft); } }
-    @media (max-width: 760px) {
-      .tw-pick button { flex: 1 1 40%; }
-      .tw-row summary { grid-template-columns: 22px 1fr 14px; gap: 4px 10px; padding: 16px; }
-      .tw-row__t { grid-column: 1 / 3; }
-      .tw-row summary::after { grid-column: 3; grid-row: 1; }
-      .tw-row__a { grid-column: 1 / -1; }
-      .tw-row i { grid-column: 1; }
-      .tw-row__b { grid-column: 2 / -1; }
-      .tw-full { padding: 8px 16px 20px; }
-      .tw-cards { grid-template-columns: 1fr; }
-      .tw-card { padding: 16px; }
-      .tw-card svg { height: 96px; margin-bottom: 12px; }
-      .tw-card h3 { font-size: 19px; }
-    }
-    @media (max-width: 560px) { .tw-verbs ol { grid-template-columns: 1fr; } .tw-verbs li { padding: 16px 18px; } .tw-verbs li + li { border-left: 0; border-top: 1px solid var(--line-soft); } .tw-verbs b { font-size: 22px; margin-bottom: 4px; } }
-  </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -222,62 +153,52 @@
 </div>
 <div class="teamwork" id="teamwork">
 <p class="with__intro">Et en situation réelle, avec de vrais coéquipiers :</p>
-<div aria-label="Choisir un affichage" class="tw-pick" data-wip="" hidden="" role="group"><button data-tw="1" type="button"><b>1</b><span>Version publiée</span></button><button data-tw="2" type="button"><b>2</b><span>Problème → résultat</span></button><button data-tw="3" type="button"><b>3</b><span>Cartes illustrées</span></button><button data-tw="4" type="button"><b>4</b><span>Quatre verbes</span></button></div>
-<div class="stories">
-<article class="story reveal">
-<header class="story__head"><h3>Deux avis, deux versions, les joueurs tranchent</h3><p>Kläppen · équipe de 3</p></header>
+<div class="tw-rows reveal">
+<details class="tw-row">
+<summary><b class="tw-row__t">Je teste au lieu de débattre</b><span class="tw-row__a">Équipe partagée : rotation libre à 360°, ou pas de 90° ?</span><i aria-hidden="true"></i><span class="tw-row__b">Les deux versions testées, les joueurs ont choisi 90°</span></summary>
+<div class="tw-full">
+<p class="tw-full__where">Kläppen · équipe de 3</p>
 <ol class="story__flow">
 <li><b>La situation</b><p>Les joueurs avaient du mal à bien utiliser la rotation libre à 360°. Garder cette liberté, ou simplifier ? On n’était pas d’accord, et personne n’était certain.</p></li>
 <li><b>Ce qu’on a fait</b><p>J’étais pour des pas de 90°, avec plus de structures au choix. Plutôt que de débattre, <mark>on a testé les deux versions</mark>.</p></li>
 <li><b>Le résultat</b><p>Les joueurs préféraient choisir vite une structure et la tourner à 90°. C’est la version qu’on a gardée.</p></li>
 </ol>
 <p class="story__also">Même projet, même réflexe : quand ajuster la grille n’a pas suffi, j’ai vite prototypé un snapping entre structures. Une fois testé manette en main, on a vu qu’il aidait vraiment les joueurs. <a href="../klappen/building/">Voir le système de construction ▷</a></p>
-</article>
-<article class="story reveal">
-<header class="story__head"><h3>Apprendre à expliquer sans jargon</h3><p>Brassart · d’étudiant à formateur</p></header>
+</div>
+</details>
+<details class="tw-row">
+<summary><b class="tw-row__t">J’explique sans jargon</b><span class="tw-row__a">Des coéquipiers qui ne parlaient pas mon jargon</span><i aria-hidden="true"></i><span class="tw-row__b">Aujourd’hui, j’enseigne Unreal Engine</span></summary>
+<div class="tw-full">
+<p class="tw-full__where">Brassart · d’étudiant à formateur</p>
 <ol class="story__flow">
 <li><b>La situation</b><p>Au début de mes études, j’avais du mal à expliquer des systèmes techniques à des coéquipiers qui ne parlaient pas mon jargon.</p></li>
 <li><b>Ce que j’ai fait</b><p>Mon professeur de Game Design m’a dit que la meilleure façon de communiquer, c’est de savoir transmettre. Je suis donc devenu <mark>ambassadeur de l’école</mark> : aux portes ouvertes, j’expliquais mon domaine aux futurs étudiants et à leurs parents, avec des mots simples.</p></li>
 <li><b>Le résultat</b><p>Trois ans plus tard, je savais <mark>expliquer simplement des sujets complexes</mark>. Aujourd’hui, j’y enseigne Unreal Engine.</p></li>
 </ol>
-</article>
-<article class="story reveal">
-<header class="story__head"><h3>Un coéquipier qui n’a jamais à m’attendre</h3><p>Kläppen · avec Roni Poggioli, Level Designer</p></header>
+</div>
+</details>
+<details class="tw-row">
+<summary><b class="tw-row__t">Je rends mes coéquipiers autonomes</b><span class="tw-row__a">Un coéquipier qui dépend de moi</span><i aria-hidden="true"></i><span class="tw-row__b">Roni règle les pièces et les biomes en totale autonomie</span></summary>
+<div class="tw-full">
+<p class="tw-full__where">Kläppen · avec Roni Poggioli, Level Designer</p>
 <ol class="story__flow">
 <li><b>La situation</b><p>Je ne veux pas qu’un coéquipier dépende de moi pour avancer.</p></li>
 <li><b>Ce que j’ai fait</b><p>J’ai réuni les 19 pièces de construction dans une Data Table. Pour les biomes, j’ai appris le plugin PCG d’Epic, puis j’ai montré à Roni comment s’en servir.</p></li>
 <li><b>Le résultat</b><p>Roni ajustait les pièces et les testait aussitôt en jeu, et a créé les biomes <mark>en totale autonomie</mark>.</p></li>
 </ol>
-</article>
-<article class="story reveal">
-<header class="story__head"><h3>D’abord faire exister, peaufiner ensuite</h3><p>Des jeux étudiants au studio</p></header>
+</div>
+</details>
+<details class="tw-row">
+<summary><b class="tw-row__t">Je fais passer le jeu avant mes systèmes</b><span class="tw-row__a">Des jeux étudiants qui ressemblaient à des démos techniques</span><i aria-hidden="true"></i><span class="tw-row__b">D’abord faire exister, peaufiner ensuite</span></summary>
+<div class="tw-full">
+<p class="tw-full__where">Des jeux étudiants au studio</p>
 <ol class="story__flow">
 <li><b>La situation</b><p>J’avais le profil technique le plus fort sur mes jeux étudiants, et ils finissaient par ressembler plus à des démos techniques qu’à des jeux. En studio, j’avais encore envie de reprendre mes systèmes.</p></li>
 <li><b>Ce qui m’a fait changer d’avis</b><p>Mon producer. Si on ne fait que reprendre ses systèmes, <mark>le jeu n’avance pas</mark>.</p></li>
 <li><b>Ce que j’en retiens</b><p>D’abord faire exister le jeu, pour tester, itérer et <mark>trouver le fun</mark>. Le polish vient après.</p></li>
 </ol>
-</article>
 </div>
-<div class="tw-v tw-rows" data-twv="2" data-wip="" hidden="">
-<details class="tw-row" data-story="0"><summary><b class="tw-row__t">Je teste au lieu de débattre</b><span class="tw-row__a">Équipe partagée : rotation libre à 360°, ou pas de 90° ?</span><i aria-hidden="true"></i><span class="tw-row__b">Les deux versions testées, les joueurs ont choisi 90°</span></summary></details>
-<details class="tw-row" data-story="1"><summary><b class="tw-row__t">J’explique sans jargon</b><span class="tw-row__a">Des coéquipiers qui ne parlaient pas mon jargon</span><i aria-hidden="true"></i><span class="tw-row__b">Aujourd’hui, j’enseigne Unreal Engine</span></summary></details>
-<details class="tw-row" data-story="2"><summary><b class="tw-row__t">Je rends mes coéquipiers autonomes</b><span class="tw-row__a">Un coéquipier qui dépend de moi</span><i aria-hidden="true"></i><span class="tw-row__b">Roni règle les pièces et les biomes en totale autonomie</span></summary></details>
-<details class="tw-row" data-story="3"><summary><b class="tw-row__t">Je fais passer le jeu avant mes systèmes</b><span class="tw-row__a">Des jeux étudiants qui ressemblaient à des démos techniques</span><i aria-hidden="true"></i><span class="tw-row__b">D’abord faire exister, peaufiner ensuite</span></summary></details>
-</div>
-<div class="tw-v tw-cards" data-twv="3" data-wip="" hidden="">
-<article class="tw-card"><svg aria-hidden="true" viewbox="0 0 314 120"><g class="m"><rect height="44" rx="4" transform="rotate(24 70 60)" width="44" x="48" y="38"></rect><path d="M34 60a36 36 0 1 1 10 25m-1-12 1 12 12-2"></path></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"></path><rect class="f" height="44" rx="4" width="44" x="222" y="38"></rect><path class="k" d="M210 60a34 34 0 0 1 34-34m-10-7 10 7-8 9"></path><path class="k" d="m234 60 8 8 14-16"></path></svg><h3>Je teste au lieu de débattre</h3><p>Pas d’accord sur la rotation, on a testé les deux versions. <mark>Les joueurs ont tranché.</mark></p><details data-story="0"><summary>Lire l’histoire</summary></details></article>
-<article class="tw-card"><svg aria-hidden="true" viewbox="0 0 314 120"><g class="m"><path d="M26 28h88v50H62L46 92V78H26z"></path><path d="m48 44-8 9 8 9m44-18 8 9-8 9M74 42l-8 22"></path></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"></path><path class="f" d="M200 28h88v50h-52l-16 14V78h-20z"></path><path class="k" d="M216 46h56M216 60h36"></path></svg><h3>J’explique sans jargon</h3><p>Expliquer la technique m’était difficile. Je me suis exercé trois ans aux portes ouvertes de l’école. <mark>Aujourd’hui, je l’enseigne.</mark></p><details data-story="1"><summary>Lire l’histoire</summary></details></article>
-<article class="tw-card"><svg aria-hidden="true" viewbox="0 0 314 120"><g class="m"><rect height="60" rx="5" width="80" x="30" y="30"></rect><path d="M30 46h80M30 61h80M30 76h80M58 30v60"></path></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"></path><circle class="f" cx="244" cy="50" r="13"></circle><path class="f" d="M220 90a24 22 0 0 1 48 0z"></path><path class="k" d="M206 76a40 40 0 1 1 76 0m6-12-6 12-11-7"></path></svg><h3>Je rends mes coéquipiers autonomes</h3><p>Une Data Table, un outil expliqué : Roni a réglé les pièces et créé les biomes <mark>sans m’attendre.</mark></p><details data-story="2"><summary>Lire l’histoire</summary></details></article>
-<article class="tw-card"><svg aria-hidden="true" viewbox="0 0 314 120"><g class="m"><rect height="56" rx="5" stroke-dasharray="7 6" width="56" x="42" y="32"></rect><path d="m63 48 18 12-18 12z"></path></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"></path><rect class="f" height="56" rx="9" width="56" x="214" y="32"></rect><path class="k" d="m235 48 18 12-18 12z"></path><path class="k" d="M284 20v14m-7-7h14M200 82v10m-5-5h10"></path></svg><h3>Je fais passer le jeu avant mes systèmes</h3><p>Je reprenais sans cesse mes systèmes. Mon producer m’a fait changer : <mark>d’abord trouver le fun.</mark></p><details data-story="3"><summary>Lire l’histoire</summary></details></article>
-</div>
-<div class="tw-v tw-verbs" data-twv="4" data-wip="" hidden="">
-<ol>
-<li><b>Tester</b><p>Pas d’accord sur la rotation, on a testé les deux versions. <mark>Les joueurs ont tranché.</mark></p></li>
-<li><b>Expliquer</b><p>Expliquer la technique m’était difficile. Je me suis exercé trois ans aux portes ouvertes de l’école. <mark>Aujourd’hui, je l’enseigne.</mark></p></li>
-<li><b>Transmettre</b><p>Une Data Table, un outil expliqué : Roni a réglé les pièces et créé les biomes <mark>sans m’attendre.</mark></p></li>
-<li><b>Avancer</b><p>Je reprenais sans cesse mes systèmes. Mon producer m’a fait changer : <mark>d’abord trouver le fun.</mark></p></li>
-</ol>
-<button aria-expanded="false" class="btn btn--ghost" data-tw-all="" type="button">Lire les 4 histoires</button>
+</details>
 </div>
 </div>
 </section>
@@ -309,33 +230,6 @@
 <span>Fait main · sans framework · hébergé sur GitHub Pages</span>
 </footer>
 </main>
-<script>
-/* teamwork displays under test (WIP only): pick one with the buttons or ?wip&tw=3. Full stories are copied from the published cards. */
-document.addEventListener('DOMContentLoaded', () => {
-  if (!document.documentElement.classList.contains('is-wip')) return;
-  const box = document.getElementById('teamwork'), pub = box.querySelector('.stories'), all = box.querySelector('[data-tw-all]');
-  const btns = [...box.querySelectorAll('[data-tw]')], vs = [...box.querySelectorAll('[data-twv]')], src = [...pub.querySelectorAll('.story')];
-  box.querySelectorAll('details[data-story]').forEach((d) => {
-    const st = src[+d.dataset.story], full = document.createElement('div'), where = document.createElement('p');
-    full.className = 'tw-full'; where.className = 'tw-full__where'; where.textContent = st.querySelector('.story__head p').textContent;
-    full.append(where, st.querySelector('.story__flow').cloneNode(true));
-    const also = st.querySelector('.story__also'); if (also) full.append(also.cloneNode(true));
-    d.append(full);
-  });
-  const show = (n) => {
-    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tw === n)));
-    vs.forEach((v) => { v.hidden = v.dataset.twv !== n; });
-    pub.hidden = n !== '1'; pub.classList.remove('is-below'); box.append(pub); if (n === '1') box.insertBefore(pub, vs[0]);
-    all.setAttribute('aria-expanded', 'false');
-    try { sessionStorage.setItem('tw', n); } catch (e) {}
-  };
-  btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.tw)));
-  all.addEventListener('click', () => { pub.hidden = !pub.hidden; pub.classList.toggle('is-below', !pub.hidden); all.setAttribute('aria-expanded', String(!pub.hidden)); });
-  let n = new URLSearchParams(location.search).get('tw');
-  try { n = n || sessionStorage.getItem('tw'); } catch (e) {}
-  show(/^[1-4]$/.test(n || '') ? n : '1');
-});
-</script>
-<script defer="" src="../../js/main.js?v=183"></script>
+<script defer="" src="../../js/main.js?v=184"></script>
 </body>
 </html>
