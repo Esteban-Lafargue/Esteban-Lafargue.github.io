@@ -224,3 +224,12 @@
   .meet__by { grid-column: 2; }
   .meet__facts, .meet__cta { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Demo Reel inside the intro block: last on desktop, right after the pitch once the page is one column (26 Dec 2026) */
+.hero2 > .watch { grid-column: 1 / -1; order: 9; margin-top: 56px; }
+@media (max-width: 980px) { .hero2 > .watch { order: 0; margin-top: 8px; } }
+/* phones: "Contact me" stays clear of the round sound button at the bottom right of the first screen */
+@media (max-width: 640px) {
+  .home2 .hero__actions { padding-right: 34px; }
+  .home2 .hero__actions .btn--ghost { flex: 0 1 auto; padding-left: 14px; padding-right: 14px; }
+}

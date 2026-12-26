@@ -144,10 +144,10 @@
           <div class="step__text">
             <h3>One table drives every buildable piece</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Every buildable piece lives in <mark class="hl">one Data Table</mark>: <mark class="hl">19 pieces</mark> Designers edit and test themselves, without waiting for me.</p>
-            <div class="why"><b>Designer autonomy</b><mark class="hl">19 buildable pieces</mark>, all defined in the Data Table. My teammates edited it themselves: Roni in particular iterated on the construction pieces and tested them in gameplay straight away, without waiting for me.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Designer autonomy</b><mark class="hl">19 buildable pieces</mark>, all defined in the Data Table. My teammates edited it themselves: Roni in particular iterated on the construction pieces and tested them in gameplay straight away, without waiting for me.</div>
             <p>To spawn the desired structure, I implemented a <mark class="hl">Data Table–driven system</mark> that enables <mark class="hl">Designers</mark> to easily associate meshes and construction <mark class="hl">data</mark>. Based on the enumeration selected in the <mark class="hl">construction inventory</mark>, the system queries the Data Table to retrieve the relevant assets and parameters, which are then assigned to the corresponding <mark class="hl">preview actor</mark> used during the placement phase.</p>
           </div>
         </details>
@@ -183,10 +183,10 @@
           <div class="step__text">
             <h3>Freedom without friction</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>A <mark class="hl">continuous Line Trace</mark> finds where the piece goes, nearby structures offer <mark class="hl">snapping points</mark>, and the preview turns red when placement is invalid.</p>
-            <div class="why"><b>Iteration</b>The first version was too free, so a default grid became necessary. Players then wanted to build in the context of an existing structure, which led to the snapping points. A few pieces still don’t always align the way players expect, but playtesters were satisfied overall, and we learned a lot.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Iteration</b>The first version was too free, so a default grid became necessary. Players then wanted to build in the context of an existing structure, which led to the snapping points. A few pieces still don’t always align the way players expect, but playtesters were satisfied overall, and we learned a lot.</div>
             <p>The placement system was the most <mark class="hl">technically demanding</mark> part of the project, requiring <mark class="hl">extensive iteration</mark> based on playtesting and game feel feedback. The main challenge was to preserve <mark class="hl">player freedom</mark> while enabling fast, <mark class="hl">fluid construction chaining</mark>.</p>
             <p>The system relies on a <mark class="hl">continuous Line Trace</mark> to determine the target placement location in world space. When no valid hit is detected, the preview actor provides <mark class="hl">immediate visual feedback</mark> by switching to an invalid (red) material.</p>
             <p>When a valid hit is found, the system first checks for <mark class="hl">snapping points</mark> based on nearby compatible construction actors using <mark class="hl">BoxCollisions and trace results</mark>. If a snapping point is detected, its transform data is extracted and applied directly to the <mark class="hl">preview actor</mark>.</p>
@@ -267,10 +267,10 @@
           <div class="step__text">
             <h3>Less freedom, more fun</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Free 360° rotation on every axis cost players more than it gave. After playtests: <mark class="hl">90° steps on one axis</mark>, plus preset variants.</p>
-            <div class="why"><b>Design decision</b>Playtests showed that full 3D rotation cost more in usability than it gave in freedom: one axis, 90° steps, plus preset variants.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Design decision</b>Playtests showed that full 3D rotation cost more in usability than it gave in freedom: one axis, 90° steps, plus preset variants.</div>
             <p>The rotation system initially supported <mark class="hl">full 360° rotation on all axes</mark>, providing high freedom but requiring strong <mark class="hl">3D spatial awareness</mark> from players, which negatively affected usability.</p>
             <p>After several playtests, we constrained rotation to <mark class="hl">90-degree increments on a single axis</mark> (yaw) to improve clarity, grid consistency and <mark class="hl">placement fluidity</mark>.</p>
             <p>To preserve <mark class="hl">flexibility</mark>, we created <mark class="hl">preset variations</mark> of similar structures covering alternative orientations on the <mark class="hl">remaining axes</mark>, maintaining visual diversity without reintroducing complexity.</p>
@@ -300,10 +300,10 @@
           <div class="step__text">
             <h3>Two stages, two owners</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Two stages, two owners: the <mark class="hl">PlayerController</mark> picks what to do for the current mode, the <mark class="hl">Player</mark> spawns the final piece from the Data Table.</p>
-            <div class="why"><b>In hindsight</b>The build-mode logic would ideally have been structured as a <mark class="hl">Switch on Enum</mark>–based state system, for better scalability.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>In hindsight</b>The build-mode logic would ideally have been structured as a <mark class="hl">Switch on Enum</mark>–based state system, for better scalability.</div>
             <p>The construction placement pipeline was divided into two stages.</p>
             <p>First, at the <mark class="hl">PlayerController</mark>, the current build mode was evaluated to determine <mark class="hl">which behaviour</mark> to execute and to enforce placement constraints, such as limiting spawned instances per input.</p>
             <p>Second, within the <mark class="hl">Player logic</mark>, the system retrieved the final transform from the <mark class="hl">preview actor</mark> (world-aligned or snap-based), queried the appropriate entry from the <mark class="hl">Data Table</mark>, and spawned the definitive structure actor into the world. The placement animation was triggered, and the <mark class="hl">construction loop</mark> resumed seamlessly.</p>
@@ -349,10 +349,10 @@
           <div class="step__text">
             <h3>Far away, structures become instances</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Only the pieces within <mark class="hl">2,000 Unreal units</mark> stay full actors; the rest become <mark class="hl">HISM instances</mark>. That distance is <mark class="hl">close enough</mark> to avoid keeping actors the player can’t use, and <mark class="hl">far enough</mark> for pieces to load before the player can interact with them.</p>
-            <div class="why"><b>Result</b>The goal: avoid filling the map with <mark class="hl">actors that carry too much data</mark> (snapping info, type…). It works, and <mark class="hl">Unreal Insights</mark> shows no FPS drop during the conversion. But we anticipated a problem that <mark class="hl">never came up</mark> in our project: for the time we had, it took too long for too little use at that stage of development. More in the <a href="#post-mortem">post-mortem</a>.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Result</b>The goal: avoid filling the map with <mark class="hl">actors that carry too much data</mark> (snapping info, type…). It works, and <mark class="hl">Unreal Insights</mark> shows no FPS drop during the conversion. But we anticipated a problem that <mark class="hl">never came up</mark> in our project: for the time we had, it took too long for too little use at that stage of development. More in the <a href="#post-mortem">post-mortem</a>.</div>
             <p>Each placed structure is an actor that carries its own data: snapping info, type and so on. We converted distant ones into Hierarchical Instanced Static Meshes (HISM) <mark class="hl">ahead of time</mark>, so that <mark class="hl">large player-built environments</mark> wouldn’t fill the map with them. Similar pieces are also grouped together, which reduces the cost of each one.</p>
             <p>For this, I implemented a dedicated <mark class="hl">“Storage” Blueprint system</mark> responsible for serializing placed structures into <mark class="hl">lightweight data</mark> representations (HISM instance data containing transform and type).</p>
             <p>Instead of keeping all actors active in the world, the player character uses a <mark class="hl">Sphere Overlap detection</mark> system to monitor nearby constructions. When a structure exits this radius, the original actor is <mark class="hl">destroyed</mark> and immediately replaced by a corresponding <mark class="hl">HISM instance</mark>, dramatically reducing draw calls and actor overhead. At the same time, its data is <mark class="hl">stored</mark> within the Storage system for later <mark class="hl">reconstruction</mark>.</p>
@@ -386,10 +386,10 @@
           <div class="step__text">
             <h3>The player never sees the swap</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Coming back, instances turn back into full actors in <mark class="hl">0.2 s batches</mark>: <mark class="hl">no visible popping</mark>, checked in Unreal Insights.</p>
-            <div class="why"><b>Verified</b>Profiled with <mark class="hl">Unreal Insights</mark>: the reconversion is invisible to the player and takes very little time.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Verified</b>Profiled with <mark class="hl">Unreal Insights</mark>: the reconversion is invisible to the player and takes very little time.</div>
             <p>When the player moves back within range of <mark class="hl">structures previously converted</mark> into HISM instances, the same Sphere Overlap detection processes each overlapping instance individually and triggers a <mark class="hl">reconversion function</mark>.</p>
             <p>This function removes the corresponding HISM instance and respawns its original <mark class="hl">Blueprint-based actor</mark> from the stored <mark class="hl">serialized data</mark> (transform and type). Restoring the Blueprint actor re-enables <mark class="hl">interactive features</mark> such as <mark class="hl">object-based snapping</mark> and the <mark class="hl">destruction system</mark>.</p>
             <p>Overlapping instances are first queued, then a <mark class="hl">0.2 s looping timer</mark> processes the queue in batches. I chose this short delay as a safety margin, so that every structure is fully regenerated before the player can interact with it. As the video shows, the transition stays <mark class="hl">imperceptible</mark>: no visible popping, no functional delay.</p>
@@ -423,10 +423,10 @@
           <div class="step__text">
             <h3>Removing should feel as good as building</h3>
             <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Hold to remove, resources refunded, and each removal in a chain is <mark class="hl">faster than the last</mark>, up to a cap.</p>
-            <div class="why"><b>Tuning</b>Each frame, delta time × <code>Destruct Speed</code> fills the radial gauge on the crosshair; the structure is destroyed once it reaches the threshold. The speed increases with every consecutive destruction, up to a cap, so long removal chains get faster without becoming instant.</div>
             <details class="tdd-more">
           <summary>Full explanation</summary>
             <div class="tdd-more__body">
+            <div class="why"><b>Tuning</b>Each frame, delta time × <code>Destruct Speed</code> fills the radial gauge on the crosshair; the structure is destroyed once it reaches the threshold. The speed increases with every consecutive destruction, up to a cap, so long removal chains get faster without becoming instant.</div>
             <p>The player also has access to a dedicated <mark class="hl">Destruction Mode</mark>, allowing multiple structures to be removed <mark class="hl">consecutively</mark> while refunding their <mark class="hl">resource cost</mark>.</p>
             <p>When the mode is activated, the current <mark class="hl">construction preview data</mark> is cached, and a Tick-based Line Trace continuously detects <mark class="hl">targeted structures</mark>. On a valid hit, the structure’s material switches through a <mark class="hl">Dynamic Material Instance</mark> (MID) for real-time visual feedback.</p>
             <p>Holding the input past a short <mark class="hl">timed hold threshold</mark> destroys the targeted actor, and a <mark class="hl">progressive acceleration system</mark> shortens the hold for each following destruction, enabling fast <mark class="hl">chained removals</mark>.</p>

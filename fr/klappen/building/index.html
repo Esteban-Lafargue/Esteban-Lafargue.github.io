@@ -135,10 +135,10 @@
 <div class="step__text">
 <h3>Une seule table pilote toutes les pièces</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Chaque pièce constructible est dans <mark class="hl">une seule Data Table</mark> : <mark class="hl">19 pièces</mark> que les Designers modifient et testent eux-mêmes, sans m’attendre.</p>
-<div class="why"><b>Autonomie des Designers</b><mark class="hl">19 pièces constructibles</mark>, toutes définies dans la Data Table. Mes coéquipiers la modifiaient eux-mêmes : Roni en particulier itérait sur les pièces de construction et les testait aussitôt en gameplay, sans m’attendre.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Autonomie des Designers</b><mark class="hl">19 pièces constructibles</mark>, toutes définies dans la Data Table. Mes coéquipiers la modifiaient eux-mêmes : Roni en particulier itérait sur les pièces de construction et les testait aussitôt en gameplay, sans m’attendre.</div>
 <p>Pour faire apparaître la structure voulue, j’ai mis en place un <mark class="hl">système piloté par une Data Table</mark> qui permet aux <mark class="hl">Designers</mark> d’associer facilement des meshes et des <mark class="hl">données</mark> de construction. À partir de l’énumération choisie dans l’<mark class="hl">inventaire de construction</mark>, le système interroge la Data Table pour récupérer les assets et paramètres correspondants, puis les attribue à l’<mark class="hl">acteur de prévisualisation</mark> utilisé pendant la phase de placement.</p>
 </div>
 </details>
@@ -173,10 +173,10 @@
 <div class="step__text">
 <h3>La liberté sans friction</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Un <mark class="hl">Line Trace continu</mark> trouve où va la pièce, les structures proches offrent des <mark class="hl">points de snapping</mark>, et l’aperçu passe au rouge quand le placement est invalide.</p>
-<div class="why"><b>Itération</b>La première version était trop libre : une grille par défaut est devenue nécessaire. Les joueurs voulaient ensuite construire en s’appuyant sur une structure existante, d’où les points de snapping. Quelques pièces ne s’alignent toujours pas comme les joueurs l’attendent, mais les testeurs étaient globalement satisfaits, et nous avons énormément appris.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Itération</b>La première version était trop libre : une grille par défaut est devenue nécessaire. Les joueurs voulaient ensuite construire en s’appuyant sur une structure existante, d’où les points de snapping. Quelques pièces ne s’alignent toujours pas comme les joueurs l’attendent, mais les testeurs étaient globalement satisfaits, et nous avons énormément appris.</div>
 <p>Le système de placement a été la partie la plus <mark class="hl">exigeante techniquement</mark> du projet, avec de <mark class="hl">nombreuses itérations</mark> guidées par les playtests et les retours sur le game feel. Le principal défi : préserver la <mark class="hl">liberté du joueur</mark> tout en permettant d’<mark class="hl">enchaîner les constructions</mark> rapidement et avec fluidité.</p>
 <p>Le système s’appuie sur un <mark class="hl">Line Trace continu</mark> pour déterminer l’emplacement visé dans le monde. Quand aucun impact valide n’est détecté, l’acteur de prévisualisation donne un <mark class="hl">feedback visuel immédiat</mark> en passant sur un matériau invalide (rouge).</p>
 <p>Quand un impact valide est trouvé, le système cherche d’abord des <mark class="hl">points de snapping</mark> sur les constructions compatibles à proximité, grâce à des <mark class="hl">BoxCollisions et aux résultats du trace</mark>. Si un point de snapping est détecté, son transform est extrait et appliqué directement à l’<mark class="hl">acteur de prévisualisation</mark>.</p>
@@ -255,10 +255,10 @@
 <div class="step__text">
 <h3>Moins de liberté, plus de plaisir</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>La rotation libre à 360° sur tous les axes coûtait plus aux joueurs qu’elle ne leur apportait. Après les playtests : des <mark class="hl">pas de 90° sur un axe</mark>, plus des variantes prédéfinies.</p>
-<div class="why"><b>Décision de design</b>Les playtests ont montré que la rotation 3D libre coûtait plus en prise en main qu’elle n’apportait en liberté : un seul axe, des pas de 90°, et des variantes prédéfinies.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Décision de design</b>Les playtests ont montré que la rotation 3D libre coûtait plus en prise en main qu’elle n’apportait en liberté : un seul axe, des pas de 90°, et des variantes prédéfinies.</div>
 <p>Le système de rotation permettait d’abord une <mark class="hl">rotation libre à 360° sur tous les axes</mark> : beaucoup de liberté, mais une forte <mark class="hl">vision dans l’espace 3D</mark> exigée des joueurs, ce qui nuisait à la prise en main.</p>
 <p>Après plusieurs playtests, nous avons limité la rotation à des <mark class="hl">pas de 90° sur un seul axe</mark> (yaw) pour gagner en clarté, en cohérence avec la grille et en <mark class="hl">fluidité de placement</mark>.</p>
 <p>Pour garder de la <mark class="hl">flexibilité</mark>, nous avons créé des <mark class="hl">variantes prédéfinies</mark> des structures, qui couvrent les autres orientations sur les <mark class="hl">axes restants</mark> : la variété visuelle est conservée sans réintroduire de complexité.</p>
@@ -287,10 +287,10 @@
 <div class="step__text">
 <h3>Deux étapes, deux responsables</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Deux étapes, deux responsables : le <mark class="hl">PlayerController</mark> choisit quoi faire selon le mode, le <mark class="hl">Player</mark> fait apparaître la pièce finale depuis la Data Table.</p>
-<div class="why"><b>Avec du recul</b>La logique des modes de construction aurait idéalement dû être structurée en système d’états basé sur un <mark class="hl">Switch on Enum</mark>, pour mieux évoluer.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Avec du recul</b>La logique des modes de construction aurait idéalement dû être structurée en système d’états basé sur un <mark class="hl">Switch on Enum</mark>, pour mieux évoluer.</div>
 <p>Le pipeline de placement est découpé en deux étapes.</p>
 <p>D’abord, dans le <mark class="hl">PlayerController</mark>, le mode de construction actuel est évalué pour savoir <mark class="hl">quel comportement</mark> exécuter et appliquer les contraintes de placement, comme limiter le nombre d’instances créées par input.</p>
 <p>Ensuite, dans la <mark class="hl">logique du Player</mark>, le système récupère le transform final de l’<mark class="hl">acteur de prévisualisation</mark> (aligné sur la grille ou sur un snap), lit la bonne ligne de la <mark class="hl">Data Table</mark> et fait apparaître l’acteur définitif dans le monde. L’animation de placement se déclenche et la <mark class="hl">boucle de construction</mark> reprend sans coupure.</p>
@@ -335,10 +335,10 @@
 <div class="step__text">
 <h3>Au loin, les structures deviennent des instances</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Seules les pièces à moins de <mark class="hl">2 000 unités Unreal</mark> restent de vrais acteurs ; les autres deviennent des <mark class="hl">instances HISM</mark>. Cette distance est <mark class="hl">assez proche</mark> pour ne pas garder d’acteurs inutiles au joueur, et <mark class="hl">assez grande</mark> pour que les pièces aient le temps de charger avant qu’il puisse interagir avec elles.</p>
-<div class="why"><b>Résultat</b>Le but : éviter de remplir la map d’<mark class="hl">acteurs qui portent trop d’informations</mark> (snap, type…). Ça marche, et <mark class="hl">Unreal Insights</mark> ne montre aucune chute de FPS pendant la conversion. Mais nous avions anticipé un problème qui <mark class="hl">n’est jamais arrivé</mark> dans notre projet : vu notre temps de production, ça a pris trop de temps pour trop peu d’utilité à ce stade du développement. La suite dans le <a href="#post-mortem">post-mortem</a>.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Résultat</b>Le but : éviter de remplir la map d’<mark class="hl">acteurs qui portent trop d’informations</mark> (snap, type…). Ça marche, et <mark class="hl">Unreal Insights</mark> ne montre aucune chute de FPS pendant la conversion. Mais nous avions anticipé un problème qui <mark class="hl">n’est jamais arrivé</mark> dans notre projet : vu notre temps de production, ça a pris trop de temps pour trop peu d’utilité à ce stade du développement. La suite dans le <a href="#post-mortem">post-mortem</a>.</div>
 <p>Chaque structure posée est un acteur qui porte ses propres données : infos de snap, type, etc. Nous avons converti les plus éloignées en Hierarchical Instanced Static Meshes (HISM) <mark class="hl">par anticipation</mark>, pour que de <mark class="hl">grandes constructions de joueurs</mark> ne remplissent pas la map d’acteurs. Les pièces similaires sont aussi regroupées, ce qui réduit le coût de chacune.</p>
 <p>Pour cela, j’ai créé un <mark class="hl">système Blueprint « Storage »</mark> dédié, chargé de sérialiser les structures posées en <mark class="hl">données légères</mark> (données d’instance HISM : transform et type).</p>
 <p>Au lieu de garder tous les acteurs actifs dans le monde, le personnage utilise une <mark class="hl">détection par Sphere Overlap</mark> pour surveiller les constructions proches. Quand une structure sort de ce rayon, l’acteur d’origine est <mark class="hl">détruit</mark> et aussitôt remplacé par une <mark class="hl">instance HISM</mark> équivalente, ce qui réduit fortement les draw calls et le coût des acteurs. Ses données sont en même temps <mark class="hl">stockées</mark> dans le système Storage pour une <mark class="hl">reconstruction</mark> ultérieure.</p>
@@ -371,10 +371,10 @@
 <div class="step__text">
 <h3>Le joueur ne voit jamais l’échange</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Au retour, les instances redeviennent des acteurs complets par <mark class="hl">lots de 0,2 s</mark> : <mark class="hl">aucun popping visible</mark>, vérifié dans Unreal Insights.</p>
-<div class="why"><b>Vérifié</b>Profilé avec <mark class="hl">Unreal Insights</mark> : la reconversion est invisible pour le joueur et prend très peu de temps.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Vérifié</b>Profilé avec <mark class="hl">Unreal Insights</mark> : la reconversion est invisible pour le joueur et prend très peu de temps.</div>
 <p>Quand le joueur revient à portée de <mark class="hl">structures déjà converties</mark> en instances HISM, la même détection par Sphere Overlap traite chaque instance concernée et déclenche une <mark class="hl">fonction de reconversion</mark>.</p>
 <p>Cette fonction retire l’instance HISM et fait réapparaître l’<mark class="hl">acteur Blueprint</mark> d’origine à partir des <mark class="hl">données sérialisées</mark> (transform et type). Retrouver l’acteur Blueprint réactive les <mark class="hl">fonctionnalités interactives</mark>, comme le <mark class="hl">snapping sur les objets</mark> et le <mark class="hl">système de destruction</mark>.</p>
 <p>Les instances concernées sont d’abord mises en file d’attente, puis un <mark class="hl">timer en boucle de 0,2 s</mark> traite la file par lots. J’ai choisi ce court délai comme marge de sécurité, pour que chaque structure soit entièrement régénérée avant que le joueur puisse interagir avec. Comme le montre la vidéo, la transition reste <mark class="hl">imperceptible</mark> : aucun popping visible, aucun délai fonctionnel.</p>
@@ -407,10 +407,10 @@
 <div class="step__text">
 <h3>Détruire doit être aussi agréable que construire</h3>
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Maintenir pour retirer, ressources remboursées, et chaque destruction enchaînée est <mark class="hl">plus rapide que la précédente</mark>, jusqu’à un plafond.</p>
-<div class="why"><b>Réglage</b>À chaque frame, delta time × <code>Destruct Speed</code> remplit la jauge radiale du viseur ; la structure est détruite quand la jauge atteint le seuil. La vitesse augmente à chaque destruction consécutive, jusqu’à un plafond : les longues chaînes accélèrent sans devenir instantanées.</div>
 <details class="tdd-more">
 <summary>Explication complète</summary>
 <div class="tdd-more__body">
+<div class="why"><b>Réglage</b>À chaque frame, delta time × <code>Destruct Speed</code> remplit la jauge radiale du viseur ; la structure est détruite quand la jauge atteint le seuil. La vitesse augmente à chaque destruction consécutive, jusqu’à un plafond : les longues chaînes accélèrent sans devenir instantanées.</div>
 <p>Le joueur dispose aussi d’un <mark class="hl">mode Destruction</mark> dédié, qui permet de retirer plusieurs structures <mark class="hl">à la suite</mark> en remboursant leur <mark class="hl">coût en ressources</mark>.</p>
 <p>À l’activation du mode, les <mark class="hl">données de prévisualisation</mark> en cours sont mises en cache, et un Line Trace sur le Tick détecte en continu les <mark class="hl">structures visées</mark>. Sur un impact valide, le matériau de la structure change via un <mark class="hl">Dynamic Material Instance</mark> (MID) pour un feedback visuel en temps réel.</p>
 <p>Maintenir l’input au-delà d’un court <mark class="hl">seuil de maintien</mark> détruit l’acteur visé, et un <mark class="hl">système d’accélération progressive</mark> raccourcit le maintien à chaque destruction suivante, pour des <mark class="hl">suppressions en chaîne</mark> rapides.</p>

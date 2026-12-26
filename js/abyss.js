@@ -1,46 +1,18 @@
-/* Project Abyss devlog: renders the roadmap and the entries from data/abyss.json */
+/* Project Abyss devlog: renders the entries from data/abyss.json */
 (() => {
   'use strict';
-  const road = document.querySelector('[data-abyss-roadmap]');
   const log = document.querySelector('[data-abyss-devlog]');
-  if (!road && !log) return;
+  if (!log) return;
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* **key words** in devlog text become highlights (escaped first, so no HTML can slip in) */
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>');
   const FRL = document.documentElement.lang === 'fr';
-  const T = FRL ? { tasks: 'tâches terminées', plan: 'du plan', all: 'tous les jalons', done: 'Terminé', last: 'dernière mise à jour', isDone: ' (terminée)', learned: "Ce que j'ai appris", fresh: 'Nouveau', play: 'Lancer la vidéo', older: (n) => (n > 1 ? `Afficher les ${n} entrées plus anciennes` : "Afficher l'entrée plus ancienne") }
-                : { tasks: 'tasks done', plan: 'of the plan', all: 'all milestones', done: 'Done', last: 'last update', isDone: ' (done)', learned: 'What I learned', fresh: 'New', play: 'Play the video', older: (n) => (n > 1 ? `Show ${n} older entries` : 'Show 1 older entry') };
+  const T = FRL ? { learned: "Ce que j'ai appris", fresh: 'Nouveau', play: 'Lancer la vidéo', older: (n) => (n > 1 ? `Afficher les ${n} entrées plus anciennes` : "Afficher l'entrée plus ancienne") }
+                : { learned: 'What I learned', fresh: 'New', play: 'Play the video', older: (n) => (n > 1 ? `Show ${n} older entries` : 'Show 1 older entry') };
   const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString(FRL ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  const base = (road || log).dataset.base || (road && road.dataset.base) || '../';
+  const base = log.dataset.base || '../';
   fetch(base + 'data/abyss.json').then((r) => r.json()).then((data) => {
-    const MN = (m) => (FRL && data.milestone_names_fr && data.milestone_names_fr[m.id]) || m.name;
-    const ms = data.milestones || [];
-    const all = ms.flatMap((m) => m.tasks);
-    const done = all.filter((t) => t.done).length;
-    if (road) {
-      const pct = all.length ? Math.round((done / all.length) * 100) : 0;
-      const current = ms.find((m) => m.tasks.some((t) => !t.done));
-      road.innerHTML = `
-        <div class="road__sum">
-          <div><b>${done} / ${all.length}</b><span>${T.tasks}</span></div>
-          <div><b>${pct}%</b><span>${T.plan}</span></div>
-          <div><b>${current ? esc(current.id) : T.done}</b><span>${current ? esc(MN(current)) : T.all}</span></div>
-          <div><b>${data.synced ? fmt(data.synced) : '—'}</b><span>${T.last}</span></div>
-        </div>
-        <ol class="road__list">${ms.map((m) => {
-          const d = m.tasks.filter((t) => t.done).length, n = m.tasks.length;
-          const state = d === n ? 'done' : (m === current ? 'now' : 'next');
-          return `<li class="road__m road__m--${state}">
-            <details>
-              <summary><span class="road__id">${esc(m.id)}</span><span class="road__name">${esc(MN(m))}</span>
-                <span class="road__bar" aria-hidden="true"><i style="width:${n ? (d / n) * 100 : 0}%"></i></span>
-                <span class="road__n">${d}/${n}</span></summary>
-              <ul>${m.tasks.map((t) => `<li class="${t.done ? 'is-done' : ''}"><span aria-hidden="true">${t.done ? '☑' : '☐'}</span> ${esc(t.id)} · ${esc(t.title)}<span class="sr-only">${t.done ? T.isDone : ''}</span></li>`).join('')}</ul>
-            </details>
-          </li>`;
-        }).join('')}</ol>`;
-    }
     if (log) {
       // the newest entry wears a small "New" badge for 14 days after its date
       // a link marked "wip" (unfinished page) only shows in WIP mode (?wip), like [data-wip][hidden] elements

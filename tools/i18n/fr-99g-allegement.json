@@ -1,0 +1,16 @@
+{
+ "Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Navigation tests and devlog.": "Project Abyss, en production : une démo technique sous-marine où l’on comprend les créatures. IA de créatures lisible, navigation 3D sans NavMesh et un Creature Tuner pour les Designers. Tests de navigation et devlog.",
+ "<span>02</span>In 30 seconds": "<span>02</span>En 30 secondes",
+ "<span>03</span>Experience": "<span>03</span>Expérience",
+ "<span>01</span>Why": "<span>01</span>Pourquoi",
+ "Status": "Statut",
+ "In production": "En production",
+ "Build a 3D enemy that flies and <strong>dodges obstacles in real time</strong>, in Blueprint only. The tutorial that earned me the Unreal Authorized Instructor certification.": "Créer un ennemi volant en 3D qui <strong>esquive les obstacles en temps réel</strong>, 100 % Blueprint. C’est le tutoriel qui m’a valu la certification Unreal Authorized Instructor.",
+ "Make a spaceship that’s <strong>a pleasure to fly</strong>, from an imported model to smooth controls, in Blueprint only.": "Créer un vaisseau <strong>agréable à piloter</strong>, du modèle importé aux commandes fluides, 100 % Blueprint.",
+ "By the end, students can code a health system <strong>once and plug it into any Actor</strong>, all the way to a chain of exploding barrels.": "À la fin, l’étudiant sait coder un système de vie <strong>une seule fois et le brancher sur n’importe quel Actor</strong>, jusqu’aux barils qui explosent en chaîne.",
+ "By the end, students can turn a plain coin pickup into a mechanic that <strong>feels good</strong>, one layer at a time.": "À la fin, l’étudiant sait transformer une simple pièce à ramasser en une mécanique qui <strong>fait du bien</strong>, couche par couche.",
+ "By the end, students can make an inventory notify the HUD, and <strong>spot the three classic bugs</strong> that break it.": "À la fin, l’étudiant sait relier un inventaire au HUD et <strong>repérer les trois bugs classiques</strong> qui cassent tout.",
+ "What it covers": "Ce qu’on y apprend",
+ "Real slides and handouts from the Unreal Engine courses I teach. Every exercise has three tiers, Bronze, Silver and Gold, so every student moves at their own pace.": "De vraies slides et fiches tirées des cours Unreal Engine que je donne. Chaque exercice a trois paliers, Bronze, Argent et Or, pour que chaque étudiant avance à son rythme.",
+ "Read the full recommendation": "Lire toute la recommandation"
+}

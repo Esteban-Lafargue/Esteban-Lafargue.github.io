@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Abyss — Devlog · Esteban Lafargue</title>
-  <meta name="description" content="Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Devlog and live roadmap.">
+  <meta name="description" content="Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Navigation tests and devlog.">
   <link rel="canonical" href="https://estebanlafargue.com/abyss/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Esteban Lafargue">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://estebanlafargue.com/abyss/">
   <meta property="og:title" content="Project Abyss — Devlog · Esteban Lafargue">
-  <meta property="og:description" content="Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Devlog and live roadmap.">
+  <meta property="og:description" content="Project Abyss, in production: an underwater tech demo about understanding creatures. Readable creature AI, 3D navigation without NavMesh, and a Creature Tuner for Designers. Navigation tests and devlog.">
   <meta property="og:image" content="https://estebanlafargue.com/assets/img/share/abyss.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,20 +33,6 @@
     .ab-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
     .ab-cap { margin: 26px 0 0; font-size: 13px; color: var(--text-muted); }
     .ab-proof { margin-top: 10px; }
-    .ab-now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; }
-    .ab-now__card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; text-decoration: none; color: inherit; }
-    .ab-now__card b { font-size: 20px; line-height: 1.25; }
-    .ab-now__label { font-size: 13px; color: var(--pc); }
-    .ab-now__bar { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--pc) 18%, transparent); overflow: hidden; margin-top: 6px; }
-    .ab-now__bar i { display: block; height: 100%; width: 0; background: var(--pc); border-radius: 3px; transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
-    .ab-now__sub { font-size: 14px; color: var(--text-muted); }
-    .ab-now__card .tdd-keycard__go { margin-top: auto; }
-    .ab-now__card--log { flex-direction: row; align-items: stretch; gap: 18px; padding: 14px; }
-    .ab-now__media { position: relative; flex: 0 0 46%; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; align-self: center; }
-    .ab-now__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
-    .ab-now__card--log:hover .ab-now__media img { transform: scale(1.04); }
-    .ab-now__media .yt__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.8); }
-    .ab-now__txt { display: flex; flex-direction: column; gap: 8px; padding: 6px 6px 6px 0; min-width: 0; }
     .ab-doc { display: flex; gap: 22px; align-items: center; padding: 22px 24px; text-decoration: none; color: inherit; }
     .ab-doc__n { flex: 0 0 auto; display: grid; place-items: center; width: 84px; height: 104px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--pc) 50%, var(--line)); background: color-mix(in srgb, var(--pc) 12%, transparent); color: var(--pc); font: 600 20px/1 "JetBrains Mono", monospace; }
     .ab-doc__body { display: flex; flex-direction: column; gap: 8px; }
@@ -78,11 +64,7 @@
     .ab-dots [aria-current] i { width: 24px; background: var(--pc); }
     @media (max-width: 760px) {
       .ab-test figcaption { padding: 14px 16px 16px; }
-      .ab-now { grid-template-columns: 1fr; }
-      .ab-now__card--log { flex-direction: column; }
-      .ab-now__media { flex: none; width: 100%; }
-      .ab-now__txt { padding: 0 6px 6px; }
-      .ab-doc { flex-direction: column; align-items: flex-start; }
+              .ab-doc { flex-direction: column; align-items: flex-start; }
       .ab-doc__n { width: 64px; height: 78px; font-size: 16px; }
       .ab-cta .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
     }
@@ -117,7 +99,7 @@
     <div class="card__tags skills-row" aria-label="Skills"><span class="chip">EQS</span><span class="chip">State Tree</span><span class="chip">Behavior Trees</span><span class="chip">Steering</span><span class="chip">Editor Utility Widgets</span></div>
     <dl class="facts">
       <div><dt>Started</dt><dd>Oct 2026 · <span data-since="2026-10">3 months</span></dd></div>
-      <div><dt>Progress</dt><dd>By milestones, no set date</dd></div>
+      <div><dt>Status</dt><dd>In production</dd></div>
       <div><dt>Team</dt><dd>Solo</dd></div>
       <div><dt>Engine</dt><dd>UE5 · Blueprint first</dd></div>
     </dl>
@@ -132,47 +114,15 @@
 
   <nav class="tdd-nav" aria-label="Breakdown" data-tdd-nav>
     <div class="tdd-nav__inner">
-      <a href="#now"><span>00</span>Where it’s at</a>
       <a href="#tests"><span aria-hidden="true">▶</span>Navigation tests</a>
-      <a href="#results"><span>01</span>In 30 seconds</a>
-      <a href="#plan"><span>02</span>Experience</a>
-      <a href="#roadmap"><span>03</span>Roadmap</a>
+      <a href="#goal"><span>01</span>Why</a>
+      <a href="#results"><span>02</span>In 30 seconds</a>
+      <a href="#plan"><span>03</span>Experience</a>
       <a href="#devlog"><span>04</span>Devlog</a>
       <a href="#tdd"><span>05</span>Design document</a>
     </div>
     <span class="tdd-nav__bar" aria-hidden="true"></span>
   </nav>
-
-  <section id="goal" class="tdd-sec tdd-sec--first" aria-labelledby="goal-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Why this project</span><span class="stitle__rule"></span></h2>
-    <p class="lead prose" style="margin:0 0 24px">Abyss is my R&amp;D project: I use it to learn, and to show what my other projects don’t show yet. Three priorities, set as goals, not results yet:</p>
-    <div class="lessons">
-      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Attacking fish AI<span class="meta">Online</span></div><div class="node__body">A well-developed fish that attacks, designed to work in online multiplayer.</div></div>
-      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>AI tuning<span class="meta">Editor Utility Widget</span></div><div class="node__body">Tune an AI’s behaviour and iterate on it easily, from the editor.</div></div>
-      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Targeted C++<span class="meta">Boids · State Tree</span></div><div class="node__body">For systems that really need it, like a shoal of fish mixing boids with a State Tree.</div></div>
-    </div>
-  </section>
-
-  <section id="now" class="tdd-sec tdd-sec--first" aria-labelledby="now-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="now-title">Where it’s at</span><span class="stitle__rule"></span></h2>
-    <div class="ab-now" data-ab-now data-base="../">
-      <a class="node ab-now__card reveal" href="#roadmap" style="--c:var(--pc)">
-        <span class="ab-now__label">Current milestone</span>
-        <b data-ab-m>Roadmap</b>
-        <span class="ab-now__bar" aria-hidden="true"><i data-ab-bar></i></span>
-        <span class="ab-now__sub" data-ab-n></span>
-        <span class="tdd-keycard__go">Roadmap ▷</span>
-      </a>
-      <a class="node ab-now__card ab-now__card--log reveal" href="#devlog" style="--c:var(--pc)">
-        <span class="ab-now__media"><img data-ab-img src="../assets/img/abyss/2026-11-28.jpg" alt="" loading="lazy"><span class="yt__play" aria-hidden="true"></span></span>
-        <span class="ab-now__txt">
-          <span class="ab-now__label">Latest devlog · <span data-ab-date></span></span>
-          <b data-ab-t>Devlog</b>
-          <span class="tdd-keycard__go">Read and watch ▷</span>
-        </span>
-      </a>
-    </div>
-  </section>
 
   <section id="tests" class="tdd-sec tdd-sec--first" aria-labelledby="tests-title">
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="tests-title">Navigation tests</span><span class="stitle__rule"></span></h2>
@@ -205,6 +155,16 @@
         <div class="ab-dots" role="group" aria-label="Choose a test"><button type="button" aria-label="U-shaped trap" aria-current="true"><i></i></button><button type="button" aria-label="Slab overhead"><i></i></button><button type="button" aria-label="Wall"><i></i></button><button type="button" aria-label="Two holes"><i></i></button><button type="button" aria-label="Pole forest"><i></i></button></div>
         <button type="button" class="ab-round" data-ab-step="1" aria-label="Next test">▸</button>
       </div>
+    </div>
+  </section>
+
+  <section id="goal" class="tdd-sec tdd-sec--first" aria-labelledby="goal-title">
+    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="goal-title">Why this project</span><span class="stitle__rule"></span></h2>
+    <p class="lead prose" style="margin:0 0 24px">Abyss is my R&amp;D project: I use it to learn, and to show what my other projects don’t show yet. Three priorities, set as goals, not results yet:</p>
+    <div class="lessons">
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Attacking fish AI<span class="meta">Online</span></div><div class="node__body">A well-developed fish that attacks, designed to work in online multiplayer.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>AI tuning<span class="meta">Editor Utility Widget</span></div><div class="node__body">Tune an AI’s behaviour and iterate on it easily, from the editor.</div></div>
+      <div class="node reveal" style="--c:var(--pc)"><div class="node__head"><span class="pin" aria-hidden="true"></span>Targeted C++<span class="meta">Boids · State Tree</span></div><div class="node__body">For systems that really need it, like a shoal of fish mixing boids with a State Tree.</div></div>
     </div>
   </section>
 
@@ -274,12 +234,6 @@
     </div>
           </div>
         </details>
-  </section>
-
-  <section id="roadmap" class="tdd-sec" aria-labelledby="roadmap-title">
-    <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="roadmap-title">Roadmap</span><span class="stitle__rule"></span></h2>
-    <p class="lead prose" style="margin:0 0 24px">What each milestone is expected to deliver, and where development stands today. No dates: every milestone ends playable.</p>
-    <div class="road" data-abyss-roadmap data-base="../"><noscript><p>The roadmap needs JavaScript.</p></noscript></div>
   </section>
 
   <section id="devlog" class="tdd-sec" aria-labelledby="devlog-title">
@@ -371,30 +325,6 @@
   dots.forEach((d, i) => d.addEventListener('click', () => to(i)));
   arrows.forEach((a) => a.addEventListener('click', () => to(cur + Number(a.dataset.abStep))));
   mark(0);
-})();
-/* abyss v2 test: "Where it's at" panel, from data/abyss.json */
-(() => {
-  const box = document.querySelector('[data-ab-now]'); if (!box) return;
-  const FR = document.documentElement.lang === 'fr', B = box.dataset.base || '../';
-  const q = (s) => box.querySelector(s);
-  fetch(B + 'data/abyss.json').then((r) => r.json()).then((d) => {
-    const ms = d.milestones || [], cur = ms.find((m) => m.tasks.some((t) => !t.done));
-    if (cur) {
-      const n = cur.tasks.length, k = cur.tasks.filter((t) => t.done).length;
-      const name = (FR && d.milestone_names_fr && d.milestone_names_fr[cur.id]) || cur.name;
-      q('[data-ab-m]').textContent = cur.id + ' · ' + name;
-      q('[data-ab-n]').textContent = k + ' / ' + n + (FR ? ' tâches terminées' : ' tasks done');
-      const bar = q('[data-ab-bar]');
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { bar.style.width = (k / n * 100) + '%'; io.disconnect(); } }).observe(bar);
-    }
-    const e0 = (d.devlog || [])[0];
-    if (e0) {
-      const e = FR && e0.fr ? { ...e0, ...e0.fr } : e0;
-      q('[data-ab-t]').textContent = e.title;
-      q('[data-ab-date]').textContent = new Date(e.date + 'T12:00:00').toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      if (e.poster) q('[data-ab-img]').src = B + e.poster;
-    }
-  }).catch(() => {});
 })();
 </script>
 </body>

@@ -1064,3 +1064,16 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
   .tw-fx.is-on .tw-row i, .tw-fx .tw-full.is-fill .story__flow li::before, .tw-fx .tw-full.is-fill .story__flow li::after { animation-name: tw-fade; animation-timing-function: ease; }
 }
 @keyframes tw-fade { to { opacity: 1; } }
+
+/* Tutorials and recommendation: one strong sentence first, the rest on request (26 Dec 2026) */
+.tuto__more, .reco__more { border-top: 1px solid var(--line-soft); }
+.tuto__more { margin-top: 14px; }
+:is(.tuto__more, .reco__more) > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; color: var(--k); }
+.tuto__more { --k: color-mix(in srgb, var(--c) 75%, #fff); }
+.reco__more { --k: var(--c-human); }
+:is(.tuto__more, .reco__more) > summary::-webkit-details-marker { display: none; }
+:is(.tuto__more, .reco__more) > summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+:is(.tuto__more, .reco__more)[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+:is(.tuto__more, .reco__more) > summary:hover { color: var(--text-strong); }
+.recos--about .reco .reco__lead p { font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.4; }
+.reco__more blockquote { padding: 6px 0 12px; }
