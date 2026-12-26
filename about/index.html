@@ -109,15 +109,8 @@
   <section id="why" aria-labelledby="why-title" style="margin-top:96px">
     <h2 class="stitle" style="--c:var(--c-ai)"><span class="stitle__tag" id="why-title">What drives me</span><span class="stitle__rule"></span></h2>
     <div class="jump" data-jump>
-      <!-- WIP (26 Dec 2026): two new leads to compare with the live one, see the script at the end of #why -->
-      <div class="jump__feel" data-wip hidden data-why-pick role="group" aria-label="Compare versions" style="max-width:420px;margin-bottom:22px">
-        <button type="button" data-pick="0">Live version</button><button type="button" data-pick="a">Version A</button><button type="button" data-pick="b">Version B</button>
-      </div>
-      <p class="why__lead" data-v="0">I love creating, and knowing that people will use my systems.</p>
-      <p class="why__lead" data-v="a" hidden style="max-width:30ch">The creative process, with talented people, around something we’re all passionate about</p>
-      <p class="why__lead" data-v="b" hidden style="max-width:30ch">Talented people, a shared passion, and a game we bring to life together</p>
-      <p class="jump__sub" data-v="0">For example: the Designer picks a feeling, my system does the maths. Try it:</p>
-      <p class="jump__sub" data-v="a b" hidden>My part in it: the Designer picks a feeling, my system does the maths. Try it:</p>
+      <p class="why__lead" style="max-width:30ch">The creative process, with talented people, around something we’re all passionate about</p>
+      <p class="jump__sub">My part in it: the Designer picks a feeling, my system does the maths. Try it:</p>
       <div class="node jump__node" style="--c:var(--c-ai)">
         <div class="jump__side">
           <b class="jump__t">What the Designer tunes</b>
@@ -154,9 +147,8 @@
       </div>
       <div class="why__side">
         <div class="node why__drive reveal" style="--c:var(--c-ai)">
-          <div class="node__head"><span class="pin" aria-hidden="true"></span><span data-v="0">Creating</span><span data-v="a b" hidden>Programming</span></div>
-          <div class="node__body" data-v="a b" hidden><p>I love programming any part of a game, watching it come alive a little more every day, then knowing that people will use my systems.</p></div>
-          <div class="node__body" data-v="0"><p>Watching a game come alive a little more every day: the process is amazing.</p><p>I love programming any part of a game, then knowing that people will use my systems.</p></div>
+          <div class="node__head"><span class="pin" aria-hidden="true"></span>Programming</div>
+          <div class="node__body"><p>I love programming any part of a game, watching it come alive a little more every day, then knowing that people will use my systems.</p></div>
         </div>
         <div class="node why__drive reveal" style="--c:var(--c-human)">
           <div class="node__head"><span class="pin" aria-hidden="true"></span>One more challenge</div>
@@ -166,16 +158,6 @@
         </div>
       </details>
     </div>
-    <style>#why [data-v][hidden] { display: none !important; }</style>
-    <script>if (document.documentElement.classList.contains('is-wip')) (() => {
-      const sec = document.getElementById('why'), picks = [...sec.querySelectorAll('[data-pick]')];
-      const show = (v) => {
-        sec.querySelectorAll('[data-v]').forEach((el) => { el.hidden = !el.dataset.v.split(' ').includes(v); });
-        picks.forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === v));
-      };
-      picks.forEach((b) => b.addEventListener('click', () => show(b.dataset.pick)));
-      show('a');
-    })();</script>
   </section>
 
   <section id="with-me" aria-labelledby="with-title" style="margin-top:96px">

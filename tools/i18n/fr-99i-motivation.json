@@ -1,12 +1,6 @@
 {
- "Compare versions": "Comparer les versions",
- "Live version": "En ligne",
- "Version A": "Version A",
- "Version B": "Version B",
  "The creative process, with talented people, around something we’re all passionate about": "Le processus de création, avec des gens talentueux, autour de quelque chose qui nous passionne tous",
- "Talented people, a shared passion, and a game we bring to life together": "Des gens talentueux, une passion commune, et un jeu qu’on fait naître ensemble",
  "My part in it: the Designer picks a feeling, my system does the maths. Try it:": "Mon rôle là-dedans : le Designer choisit une sensation, mon système fait les maths. Essayez :",
- "Creating": "Créer",
- "Programming": "Programmer",
- "I love programming any part of a game, watching it come alive a little more every day, then knowing that people will use my systems.": "J’adore programmer n’importe quelle partie d’un jeu, le voir prendre vie un peu plus chaque jour, puis me dire que des gens vont utiliser mes systèmes."
+ "I love programming any part of a game, watching it come alive a little more every day, then knowing that people will use my systems.": "J’adore programmer n’importe quelle partie d’un jeu, le voir prendre vie un peu plus chaque jour, puis me dire que des gens vont utiliser mes systèmes.",
+ "<span aria-hidden=\"true\" class=\"pin\"></span>Programming": "<span aria-hidden=\"true\" class=\"pin\"></span>Programmer"
 }

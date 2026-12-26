@@ -105,15 +105,8 @@
 <section aria-labelledby="why-title" id="why" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--c-ai)"><span class="stitle__tag" id="why-title">Ce qui me motive</span><span class="stitle__rule"></span></h2>
 <div class="jump" data-jump="">
-<!-- WIP (26 Dec 2026): two new leads to compare with the live one, see the script at the end of #why -->
-<div aria-label="Comparer les versions" class="jump__feel" data-why-pick="" data-wip="" hidden="" role="group" style="max-width:420px;margin-bottom:22px">
-<button data-pick="0" type="button">En ligne</button><button data-pick="a" type="button">Version A</button><button data-pick="b" type="button">Version B</button>
-</div>
-<p class="why__lead" data-v="0">J’aime créer, et savoir que des gens vont utiliser mes systèmes.</p>
-<p class="why__lead" data-v="a" hidden="" style="max-width:30ch">Le processus de création, avec des gens talentueux, autour de quelque chose qui nous passionne tous</p>
-<p class="why__lead" data-v="b" hidden="" style="max-width:30ch">Des gens talentueux, une passion commune, et un jeu qu’on fait naître ensemble</p>
-<p class="jump__sub" data-v="0">Par exemple : le Designer choisit une sensation, mon système fait les maths. Essayez :</p>
-<p class="jump__sub" data-v="a b" hidden="">Mon rôle là-dedans : le Designer choisit une sensation, mon système fait les maths. Essayez :</p>
+<p class="why__lead" style="max-width:30ch">Le processus de création, avec des gens talentueux, autour de quelque chose qui nous passionne tous</p>
+<p class="jump__sub">Mon rôle là-dedans : le Designer choisit une sensation, mon système fait les maths. Essayez :</p>
 <div class="node jump__node" style="--c:var(--c-ai)">
 <div class="jump__side">
 <b class="jump__t">Ce que règle le Designer</b>
@@ -150,9 +143,8 @@
 </div>
 <div class="why__side">
 <div class="node why__drive reveal" style="--c:var(--c-ai)">
-<div class="node__head"><span aria-hidden="true" class="pin"></span><span data-v="0">Créer</span><span data-v="a b" hidden="">Programmer</span></div>
-<div class="node__body" data-v="a b" hidden=""><p>J’adore programmer n’importe quelle partie d’un jeu, le voir prendre vie un peu plus chaque jour, puis me dire que des gens vont utiliser mes systèmes.</p></div>
-<div class="node__body" data-v="0"><p>Voir un jeu prendre vie un peu plus chaque jour : le processus est fou.</p><p>J’adore programmer n’importe quelle partie d’un jeu, puis me dire que des gens vont utiliser mes systèmes.</p></div>
+<div class="node__head"><span aria-hidden="true" class="pin"></span>Programmer</div>
+<div class="node__body"><p>J’adore programmer n’importe quelle partie d’un jeu, le voir prendre vie un peu plus chaque jour, puis me dire que des gens vont utiliser mes systèmes.</p></div>
 </div>
 <div class="node why__drive reveal" style="--c:var(--c-human)">
 <div class="node__head"><span aria-hidden="true" class="pin"></span>Un défi de plus</div>
@@ -162,16 +154,6 @@
 </div>
 </details>
 </div>
-<style>#why [data-v][hidden] { display: none !important; }</style>
-<script>if (document.documentElement.classList.contains('is-wip')) (() => {
-      const sec = document.getElementById('why'), picks = [...sec.querySelectorAll('[data-pick]')];
-      const show = (v) => {
-        sec.querySelectorAll('[data-v]').forEach((el) => { el.hidden = !el.dataset.v.split(' ').includes(v); });
-        picks.forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === v));
-      };
-      picks.forEach((b) => b.addEventListener('click', () => show(b.dataset.pick)));
-      show('a');
-    })();</script>
 </section>
 <section aria-labelledby="with-title" id="with-me" style="margin-top:96px">
 <h2 class="stitle" style="--c:var(--c-human)"><span class="stitle__tag" id="with-title">Bosser avec moi</span><span class="stitle__rule"></span></h2>
