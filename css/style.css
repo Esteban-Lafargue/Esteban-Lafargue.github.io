@@ -1077,3 +1077,42 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 :is(.tuto__more, .reco__more) > summary:hover { color: var(--text-strong); }
 .recos--about .reco .reco__lead p { font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.4; }
 .reco__more blockquote { padding: 6px 0 12px; }
+
+/* About, "Between design and code": the jump you can tune (js/jump.js, ?wip test, 26 Dec 2026) */
+.jump .why__lead { margin: 0; font-size: clamp(24px, 3vw, 34px); max-width: 24ch; }
+.jump__sub { margin: 10px 0 22px; font-size: 17px; color: var(--text-muted); }
+.jump__node { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
+.jump__side { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 22px; }
+.jump__side--code { background: color-mix(in srgb, var(--c-ai) 6%, transparent); }
+.jump__t { font-size: 16px; color: var(--text-strong); }
+.jump__feel { display: flex; gap: 6px; }
+.jump__feel button { flex: 1; min-height: 44px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--node-2); color: var(--text); font: 500 14px var(--font); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+.jump__feel button:hover { border-color: var(--c-ai); }
+.jump__feel button:active { transform: scale(.95); }
+.jump__feel button[aria-pressed="true"] { border-color: var(--c-ai); background: color-mix(in srgb, var(--c-ai) 22%, var(--node)); color: var(--text-strong); }
+.jump label { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+.jump output { color: var(--text-strong); font: 500 14px var(--mono); }
+.jump input[type="range"] { flex: 1 0 100%; width: 100%; height: 32px; margin: 0; accent-color: var(--c-ai); cursor: pointer; }
+.jump__view { display: block; width: 100%; height: 100%; min-height: 220px; border: solid var(--line-soft); border-width: 0 1px; background: #070a10; }
+.jump__ground { stroke: var(--text-faint); stroke-width: 2; }
+.jump__arc { fill: none; stroke: var(--c-ai); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.jump__hero { fill: var(--c-ai); }
+.jump__eye { fill: #070a10; }
+.jump__side--code p { margin: 0; display: grid; gap: 2px; }
+.jump__side--code span { font-size: 14px; color: var(--text-muted); }
+.jump__side--code strong { font: 600 28px/1.15 var(--mono); color: var(--text-strong); }
+.jump__side--code small { font: 12px var(--mono); color: var(--text-muted); }
+.jump__keys { list-style: none; margin: 22px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.jump__keys li { font-size: 17px; line-height: 1.45; color: var(--text); }
+.jump__keys mark { background: none; color: var(--text-strong); font-weight: 600; }
+.jump__more { --k: var(--c-ai); }
+.jump__more .why { padding-top: 10px; }
+.jump__more .why__lead { display: none; }
+@media (max-width: 860px) {
+  .jump__node { grid-template-columns: 1fr; }
+  .jump__view { order: -1; min-height: 0; border-width: 0 0 1px; }
+  .jump__side { padding: 18px 16px; }
+  .jump__side--code { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .jump__side--code .jump__t { grid-column: 1 / -1; }
+  .jump__keys { grid-template-columns: 1fr; gap: 14px; }
+}

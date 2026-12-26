@@ -101,5 +101,5 @@
  "Choice": "Choix",
  "A fish shoal with simple states (cruise, flee, regroup) runs on a <mark class=\"hl\">State Tree</mark>; the sea serpent, with priorities and interruptions, runs on a <mark class=\"hl\">Behavior Tree</mark>. Part of the goal is to show I work inside Unreal’s frameworks instead of reinventing them.": "Un banc de poissons aux états simples (croisière, fuite, regroupement) tourne sur un <mark class=\"hl\">State Tree</mark> ; le serpent de mer, avec ses priorités et ses interruptions, sur un <mark class=\"hl\">Behavior Tree</mark>. L’objectif est aussi de montrer que je travaille avec les frameworks d’Unreal au lieu de les réinventer.",
  "Synced from the project’s production plan. Every milestone ends playable.": "Synchronisée avec le plan de production du projet. Chaque jalon se termine par une version jouable.",
- "Building living worlds? Let’s talk<span class=\"dot\">.</span>": "Vous créez des mondes vivants ? Parlons-en<span class=\"dot\">.</span>"
+ "Building living worlds? Let’s talk<span class=\"dot\">.</span>": "Vous créez des mondes vivants ? Parlons-en<span class=\"dot\">.</span>"
 }
