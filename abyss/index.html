@@ -393,6 +393,7 @@
       q('[data-ab-t]').textContent = e.title;
       q('[data-ab-date]').textContent = new Date(e.date + 'T12:00:00').toLocaleDateString(FR ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       if (e.poster) q('[data-ab-img]').src = B + e.poster;
+      if (!e.video) q('.yt__play').remove(); // no play icon when the entry has no video
     }
   }).catch(() => {});
 })();

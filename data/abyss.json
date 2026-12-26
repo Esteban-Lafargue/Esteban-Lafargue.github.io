@@ -18,20 +18,11 @@
         "A score that always rewards getting closer **refuses every detour**.",
         "A score only helps if it **varies** between points."
       ],
-      "video": "assets/video/abyss/2026-12-24.mp4",
       "poster": "assets/img/abyss/2026-12-24.jpg",
-      "images": [
-        {
-          "src": "assets/img/abyss/2026-12-24-forest.jpg",
-          "alt": "The test creature, outlined in yellow, swims between tall blue poles, with its debug panel beside it.",
-          "caption": "Pole forest: the creature finds its way between the poles."
-        },
-        {
-          "src": "assets/img/abyss/2026-12-24-wall.jpg",
-          "alt": "The test creature, outlined in yellow, swims past the edge of a large blue wall, with its debug panel beside it.",
-          "caption": "Wall: the creature goes around the edge instead of swimming into it."
-        }
-      ],
+      "link": {
+        "href": "#tests",
+        "label": "See the tests"
+      },
       "fr": {
         "title": "Sortir d'un cul-de-sac",
         "tags": [
@@ -48,18 +39,10 @@
           "Un score qui récompense toujours le rapprochement **refuse tout détour**.",
           "Un score n'aide que s'il **varie** d'un point à l'autre."
         ],
-        "images": [
-          {
-            "src": "assets/img/abyss/2026-12-24-forest.jpg",
-            "alt": "La créature de test, entourée d'un contour jaune, nage entre de grands poteaux bleus, avec son panneau de debug à côté.",
-            "caption": "Forêt de poteaux : la créature trouve son chemin entre les poteaux."
-          },
-          {
-            "src": "assets/img/abyss/2026-12-24-wall.jpg",
-            "alt": "La créature de test, entourée d'un contour jaune, passe le bord d'un grand mur bleu, avec son panneau de debug à côté.",
-            "caption": "Mur : la créature contourne le bord au lieu de foncer dedans."
-          }
-        ]
+        "link": {
+          "href": "#tests",
+          "label": "Voir les tests"
+        }
       }
     },
     {

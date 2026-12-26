@@ -44,7 +44,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 ## Abyss (routine)
 - But (23 déc. 2026) : projet R&D. Priorités : IA de poisson qui attaque, pensée pour le online ; EUW pour régler l’IA ; C++ là où un système en a besoin (boids + State Tree). Les créatures attaquent, le joueur ne les tue jamais. Aucune estimation de temps ni date : la feuille de route dit ce qui est attendu et où il en est.
 - `python3 tools/sync_abyss.py <chemin vers Plan.md>` régénère les jalons dans `data/abyss.json` (garde le devlog et `milestone_names_fr`).
-- Nouvelle entrée de devlog : l'ajouter dans `data/abyss.json` (EN + bloc `fr`), puis lancer `build_fr.py`.
+- Nouvelle entrée de devlog : l'ajouter dans `data/abyss.json` (EN + bloc `fr`), puis lancer `build_fr.py`. Pas de média déjà montré dans le carrousel « Navigation tests » (26 déc. 2026, accord d'Esteban) : mettre un `link` vers `#tests` à la place ; garder `poster` (vignette de l'entrée une fois repliée).
 
 ## Médias
 - Vidéo web : `ffmpeg -an -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 25 -pix_fmt yuv420p -movflags +faststart` (garder l'audio pour la Demo Reel : `-c:a aac -b:a 128k`).
