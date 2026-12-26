@@ -2148,3 +2148,26 @@
     el.textContent = [Y, M].filter(Boolean).join(' ');
   });
 })();
+
+/* 26. About › teamwork (WIP, 26 Dec 2026, to be validated): when the rows come into view, each arrow draws itself from
+       the problem to the outcome, one row after the other, and the outcome lights up. Opening a story fills its thread
+       point by point, every time. Only with ?wip for now. */
+(() => {
+  const rows = document.querySelector('#teamwork .tw-rows');
+  if (!rows || !document.documentElement.classList.contains('is-wip')) return;
+  rows.querySelectorAll('.tw-row').forEach((r, i) => {
+    r.style.setProperty('--i', i);
+    r.querySelectorAll('.story__flow li').forEach((li, j) => li.style.setProperty('--j', j));
+    r.addEventListener('toggle', () => {
+      const f = r.querySelector('.tw-full'); if (!f) return;
+      f.classList.remove('is-fill');
+      if (r.open) { void f.offsetWidth; f.classList.add('is-fill'); }
+    });
+  });
+  rows.classList.add('tw-fx');
+  if (!('IntersectionObserver' in window)) { rows.classList.add('is-on'); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { rows.classList.add('is-on'); io.disconnect(); }
+  }), { rootMargin: '0px 0px -30% 0px' });
+  io.observe(rows);
+})();
