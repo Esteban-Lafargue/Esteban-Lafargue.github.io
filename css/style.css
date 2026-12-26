@@ -1029,3 +1029,21 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
   .story__flow li::after { top: 5px; }
   .story__also a { display: inline-block; padding: 10px 0; }
 }
+
+/* About › teamwork stories (WIP, 26 Dec 2026): the thread fills point by point when the story comes into view (js/main.js §26) */
+.story.fx-flow .story__flow li::before { transform: scaleX(0); transform-origin: left center; }
+.story.fx-flow .story__flow li::after { transform: scale(.45); opacity: .35; }
+.story.fx-flow .story__flow b { opacity: .45; transition: opacity .3s ease calc(var(--i, 0) * .45s); }
+.story.fx-flow.is-flow .story__flow li::after { animation: story-dot .4s cubic-bezier(.34, 1.8, .64, 1) forwards; animation-delay: calc(var(--i, 0) * .45s); }
+.story.fx-flow.is-flow .story__flow li::before { animation: story-fill .45s cubic-bezier(.4, 0, .3, 1) forwards; animation-delay: calc(var(--i, 0) * .45s + .12s); }
+.story.fx-flow.is-flow .story__flow b { opacity: 1; }
+@keyframes story-dot { 0% { transform: scale(.45); opacity: .35; } 60% { transform: scale(1.35); opacity: 1; box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-human) 25%, transparent), 0 0 14px var(--c-human); } 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 transparent; } }
+@keyframes story-fill { to { transform: none; } }
+@media (max-width: 760px) {
+  .story.fx-flow .story__flow li::before { transform: scaleY(0); transform-origin: center top; }
+}
+@media (prefers-reduced-motion: reduce) { /* soft mode: the thread and points fade in one after the other, nothing moves */
+  .story.fx-flow .story__flow li::before, .story.fx-flow .story__flow li::after { transform: none; opacity: 0; }
+  .story.fx-flow.is-flow .story__flow li::before, .story.fx-flow.is-flow .story__flow li::after { animation-name: story-fade; animation-timing-function: ease; }
+}
+@keyframes story-fade { to { opacity: 1; } }

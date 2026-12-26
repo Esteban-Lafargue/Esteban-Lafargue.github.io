@@ -2148,3 +2148,19 @@
     el.textContent = [Y, M].filter(Boolean).join(' ');
   });
 })();
+
+/* 26. About › teamwork stories (WIP, 26 Dec 2026, to be validated): when a story comes into view, its pink thread fills
+       from the first point to the last, and each point pops as the thread reaches it. Only with ?wip for now. */
+(() => {
+  if (!document.documentElement.classList.contains('is-wip') || !('IntersectionObserver' in window)) return;
+  const stories = document.querySelectorAll('#teamwork .story');
+  if (!stories.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-flow'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -35% 0px' }); // fills once its top is well inside the screen (a story can be taller than a phone)
+  stories.forEach((s) => {
+    s.querySelectorAll('.story__flow li').forEach((li, i) => li.style.setProperty('--i', i));
+    s.classList.add('fx-flow'); io.observe(s);
+  });
+})();
