@@ -1,8 +1,8 @@
-/* About, "Between design and code" (?wip test): a jump you can tune. The Designer sets a height and a time to the top;
+/* About, "What drives me": a jump you can tune. The Designer sets a height and a time to the top;
    the system works out Unreal's Jump Z Velocity (2h / t) and Gravity Scale (2h / t² / 980). */
 (() => {
   const box = document.querySelector('[data-jump]');
-  if (!box || !document.documentElement.classList.contains('is-wip')) return;
+  if (!box) return;
   const FR = document.documentElement.lang === 'fr';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = (s) => box.querySelector(s);

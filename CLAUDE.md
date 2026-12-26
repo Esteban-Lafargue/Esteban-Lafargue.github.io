@@ -34,7 +34,7 @@ Esteban vise maintenant trois rôles : Gameplay Programmer, AI Programmer, Techn
 
 ## Workflow obligatoire à chaque modification
 1. Modifier les pages **anglaises** (et `data/*.json` si besoin).
-2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=186' --include=*.html . | xargs sed -i 's/v=186/v=187/g'`). Version actuelle : **v=186**.
+2. Si un CSS/JS change : incrémenter `?v=N` dans **toutes** les pages (`grep -rl 'v=187' --include=*.html . | xargs sed -i 's/v=187/v=188/g'`). Version actuelle : **v=187**.
 3. Traductions : `python3 tools/build_fr.py` (nécessite `beautifulsoup4`). Il doit afficher **0 missing**. Sinon, ajouter les clés listées dans `tools/i18n/missing.json` dans un fichier `tools/i18n/fr-NN-sujet.json` (clé = HTML interne anglais, espaces normalisés ; valeur = HTML français), puis relancer.
    - Nouvelle page → l'ajouter à `PAGES` dans `tools/build_fr.py`.
 4. Vérifier visuellement (bureau 1440 px + mobile 390 px, pas de défilement horizontal) : `python3 -m http.server` puis capture Playwright ou navigateur.
@@ -65,7 +65,7 @@ Home · Projects · Tutorials · About · Contact · FR · CV.
 
 ## Relecture « recruteur » (26 déc. 2026)
 Règle : comprendre en un coup d'œil, la preuve avant le texte, le détail au clic. Publié avec l'accord d'Esteban : Demo Reel juste sous l'intro sur téléphone (dans `.hero2`, ordre CSS) ; Abyss sans feuille de route ni panneau « Where it's at », tests de navigation en premier ; Building System : encadrés rangés dans « Full explanation » ; Tutorials : une phrase par cours, le reste sous « What it covers » (`.tuto__more`) ; recommandation d'About à déplier (`.reco__more`) ; WolfPeak se décrit « data-driven », jamais « data-oriented ».
-**WIP, à valider par Esteban :** WolfPeak, sections 01 à 04 en lignes « problème → résultat » (`data-wp-cases`, contenu déplacé par `js/wolfpeak.js`, styles en fin de `css/wolfpeak.css`) ; About, « Between design and code » renommée « What drives me / Ce qui me motive » (la partie parle de sa motivation, pas seulement des maths) avec un saut réglable (`js/jump.js`, styles `.jump` dans `css/style.css`). Publier = retirer `data-wip hidden`, le bloc `data-wip-alt` et le test `is-wip` du script.
+Publiés le 26 déc. 2026 (validés par Esteban) : WolfPeak, sections 01 à 04 en lignes « problème → résultat » (`details.tw-row` dans `.wp-cases`, contenu directement dans la ligne, styles en fin de `css/wolfpeak.css`) ; About, « Between design and code » renommée « What drives me / Ce qui me motive » (la partie parle de sa motivation, pas seulement des maths) avec un saut réglable (`js/jump.js`, styles `.jump` dans `css/style.css`).
 
 ## Éléments masqués (gel du portfolio, 23 nov. 2026)
 Portfolio gelé jusqu'à la candidature Unknown Worlds (15 mars 2027) : pas de nouvelles pages ni améliorations. Rien n'est supprimé, tout est réversible.
