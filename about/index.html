@@ -23,9 +23,78 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/icon-180.png">
-  <link rel="stylesheet" href="../css/style.css?v=182">
-  <link rel="stylesheet" href="../css/case.css?v=182">
+  <link rel="stylesheet" href="../css/style.css?v=183">
+  <link rel="stylesheet" href="../css/case.css?v=183">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
+  <style>
+    /* teamwork displays under test (WIP, 26 Dec 2026): 1 = published, 2-4 = [data-twv] */
+    .teamwork { scroll-margin-top: 110px; }
+    .teamwork > .with__intro { margin: 40px 0 16px; }
+    .teamwork .stories { margin-top: 0; }
+    .tw-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 10px; border-radius: 10px; }
+    .tw-pick button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--node); color: var(--text); font: 500 14px/1.3 var(--font); cursor: pointer; }
+    .tw-pick button:hover { border-color: var(--c-human); }
+    .tw-pick [aria-pressed="true"] { border-color: var(--c-human); background: color-mix(in srgb, var(--c-human) 16%, var(--node)); color: var(--text-strong); }
+    .tw-v mark { background: none; color: var(--text-strong); font-weight: 600; }
+    .tw-v summary { cursor: pointer; list-style: none; }
+    .tw-v summary::-webkit-details-marker { display: none; }
+    .tw-v .story__flow { padding-top: 6px; }
+    /* 2 problem -> outcome */
+    .tw-rows { border: 1px solid var(--line); border-radius: 12px; background: var(--node); overflow: hidden; }
+    .tw-row + .tw-row { border-top: 1px solid var(--line-soft); }
+    .tw-row summary { display: grid; grid-template-columns: 1.05fr 1fr 26px 1.1fr 18px; gap: 18px; align-items: center; padding: 20px 24px; transition: background .2s; }
+    .tw-row summary:hover { background: color-mix(in srgb, var(--c-human) 6%, transparent); }
+    .tw-row__t { font-size: 18px; line-height: 1.35; color: var(--text-strong); }
+    .tw-row__a { font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+    .tw-row__b { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--c-human); }
+    .tw-row i { height: 2px; background: var(--c-human); position: relative; }
+    .tw-row i::after { content: ''; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--c-human); border-right: 0; }
+    .tw-row summary::after, .tw-card summary::after { content: ''; width: 8px; height: 8px; border: solid var(--text-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; justify-self: end; }
+    .tw-row[open] summary::after, .tw-card [open] summary::after { transform: rotate(-135deg); }
+    .tw-full { padding: 8px 24px 24px; }
+    .tw-full__where { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
+    /* 3 illustrated cards */
+    .tw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .tw-card { padding: 20px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--node); }
+    .tw-card svg { display: block; width: 100%; height: 130px; margin-bottom: 14px; border-radius: 8px; background: color-mix(in srgb, var(--c-human) 6%, #070a14); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .tw-card .m { stroke: #8a8a8a; }
+    .tw-card .k { stroke: var(--c-human); }
+    .tw-card .f { stroke: var(--c-human); fill: color-mix(in srgb, var(--c-human) 20%, transparent); }
+    .tw-card h3 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; color: var(--text-strong); }
+    .tw-card > p { margin: 0; font-size: 16px; line-height: 1.55; }
+    .tw-card summary { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--text-strong); }
+    .tw-card summary:hover { color: var(--c-human); }
+    .tw-card .tw-full { padding: 8px 0 4px; }
+    .tw-card .story__flow { grid-template-columns: 1fr; gap: 16px; }
+    .tw-card .story__flow li { padding: 0 0 0 26px; }
+    .tw-card .story__flow li::before, .tw-card .story__flow li:last-child::before { top: 6px; bottom: -22px; left: 5px; right: auto; width: 2px; height: auto; }
+    .tw-card .story__flow li:last-child::before { display: none; }
+    .tw-card .story__flow li::after { top: 5px; }
+    /* 4 four verbs */
+    .tw-verbs ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--node); }
+    .tw-verbs li { padding: 24px 22px; }
+    .tw-verbs li + li { border-left: 1px solid var(--line-soft); }
+    .tw-verbs b { display: block; margin-bottom: 10px; font-size: 27px; line-height: 1.15; letter-spacing: -.02em; color: var(--c-human); }
+    .tw-verbs button { background: transparent; cursor: pointer; }
+    .tw-verbs p { margin: 0; font-size: 15px; line-height: 1.55; }
+    .tw-verbs + .stories, .stories.is-below { margin-top: 16px; }
+    @media (max-width: 960px) { .tw-verbs ol { grid-template-columns: 1fr 1fr; } .tw-verbs li:nth-child(3) { border-left: 0; } .tw-verbs li:nth-child(n+3) { border-top: 1px solid var(--line-soft); } }
+    @media (max-width: 760px) {
+      .tw-pick button { flex: 1 1 40%; }
+      .tw-row summary { grid-template-columns: 22px 1fr 14px; gap: 4px 10px; padding: 16px; }
+      .tw-row__t { grid-column: 1 / 3; }
+      .tw-row summary::after { grid-column: 3; grid-row: 1; }
+      .tw-row__a { grid-column: 1 / -1; }
+      .tw-row i { grid-column: 1; }
+      .tw-row__b { grid-column: 2 / -1; }
+      .tw-full { padding: 8px 16px 20px; }
+      .tw-cards { grid-template-columns: 1fr; }
+      .tw-card { padding: 16px; }
+      .tw-card svg { height: 96px; margin-bottom: 12px; }
+      .tw-card h3 { font-size: 19px; }
+    }
+    @media (max-width: 560px) { .tw-verbs ol { grid-template-columns: 1fr; } .tw-verbs li { padding: 16px 18px; } .tw-verbs li + li { border-left: 0; border-top: 1px solid var(--line-soft); } .tw-verbs b { font-size: 22px; margin-bottom: 4px; } }
+  </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -156,8 +225,10 @@
       <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>Curious about every job</div><div class="node__body">I learn how each discipline works, so I can talk with anyone on the team, in their language.</div></div>
       <div class="node reveal" style="--c:var(--c-human)"><div class="node__head"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>I pass on what I know</div><div class="node__body">I’ve trained 80+ students, and my <a href="../tutorials/">tutorials</a> have 5,000+ views. Explaining a system is how I truly master it.</div></div>
     </div>
-    <div class="stories" id="teamwork">
+    <div class="teamwork" id="teamwork">
       <p class="with__intro">And in real situations, with real teammates:</p>
+      <div class="tw-pick" data-wip hidden role="group" aria-label="Choose a display"><button type="button" data-tw="1"><b>1</b><span>Published version</span></button><button type="button" data-tw="2"><b>2</b><span>Problem → outcome</span></button><button type="button" data-tw="3"><b>3</b><span>Illustrated cards</span></button><button type="button" data-tw="4"><b>4</b><span>Four verbs</span></button></div>
+    <div class="stories">
       <article class="story reveal">
         <header class="story__head"><h3>Two opinions, two versions, players decide</h3><p>Kläppen · team of 3</p></header>
         <ol class="story__flow">
@@ -192,6 +263,28 @@
         </ol>
       </article>
     </div>
+      <div class="tw-v tw-rows" data-twv="2" data-wip hidden>
+        <details class="tw-row" data-story="0"><summary><b class="tw-row__t">I test instead of arguing</b><span class="tw-row__a">Team split: free 360° rotation, or 90° steps?</span><i aria-hidden="true"></i><span class="tw-row__b">Both versions tested, players chose 90°</span></summary></details>
+        <details class="tw-row" data-story="1"><summary><b class="tw-row__t">I explain without jargon</b><span class="tw-row__a">Teammates who didn’t share my jargon</span><i aria-hidden="true"></i><span class="tw-row__b">Today, I teach Unreal Engine</span></summary></details>
+        <details class="tw-row" data-story="2"><summary><b class="tw-row__t">I make my teammates autonomous</b><span class="tw-row__a">A teammate who depends on me</span><i aria-hidden="true"></i><span class="tw-row__b">Roni tunes pieces and biomes with full autonomy</span></summary></details>
+        <details class="tw-row" data-story="3"><summary><b class="tw-row__t">I put the game before my systems</b><span class="tw-row__a">Student games that felt like tech demos</span><i aria-hidden="true"></i><span class="tw-row__b">Make it exist first, polish it later</span></summary></details>
+      </div>
+      <div class="tw-v tw-cards" data-twv="3" data-wip hidden>
+        <article class="tw-card"><svg viewBox="0 0 314 120" aria-hidden="true"><g class="m"><rect x="48" y="38" width="44" height="44" rx="4" transform="rotate(24 70 60)"/><path d="M34 60a36 36 0 1 1 10 25m-1-12 1 12 12-2"/></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"/><rect class="f" x="222" y="38" width="44" height="44" rx="4"/><path class="k" d="M210 60a34 34 0 0 1 34-34m-10-7 10 7-8 9"/><path class="k" d="m234 60 8 8 14-16"/></svg><h3>I test instead of arguing</h3><p>We disagreed on rotation, so we tested both versions. <mark>Players decided.</mark></p><details data-story="0"><summary>Read the story</summary></details></article>
+        <article class="tw-card"><svg viewBox="0 0 314 120" aria-hidden="true"><g class="m"><path d="M26 28h88v50H62L46 92V78H26z"/><path d="m48 44-8 9 8 9m44-18 8 9-8 9M74 42l-8 22"/></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"/><path class="f" d="M200 28h88v50h-52l-16 14V78h-20z"/><path class="k" d="M216 46h56M216 60h36"/></svg><h3>I explain without jargon</h3><p>Explaining tech was hard for me. I practised at school open days for three years. <mark>Today, I teach it.</mark></p><details data-story="1"><summary>Read the story</summary></details></article>
+        <article class="tw-card"><svg viewBox="0 0 314 120" aria-hidden="true"><g class="m"><rect x="30" y="30" width="80" height="60" rx="5"/><path d="M30 46h80M30 61h80M30 76h80M58 30v60"/></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"/><circle class="f" cx="244" cy="50" r="13"/><path class="f" d="M220 90a24 22 0 0 1 48 0z"/><path class="k" d="M206 76a40 40 0 1 1 76 0m6-12-6 12-11-7"/></svg><h3>I make my teammates autonomous</h3><p>One Data Table, one tool explained: Roni tuned the pieces and made the biomes <mark>without waiting for me.</mark></p><details data-story="2"><summary>Read the story</summary></details></article>
+        <article class="tw-card"><svg viewBox="0 0 314 120" aria-hidden="true"><g class="m"><rect x="42" y="32" width="56" height="56" rx="5" stroke-dasharray="7 6"/><path d="m63 48 18 12-18 12z"/></g><path class="k" d="M140 60h34m-9-8 9 8-9 8"/><rect class="f" x="214" y="32" width="56" height="56" rx="9"/><path class="k" d="m235 48 18 12-18 12z"/><path class="k" d="M284 20v14m-7-7h14M200 82v10m-5-5h10"/></svg><h3>I put the game before my systems</h3><p>I kept reworking my systems. My producer changed that: <mark>find the fun first.</mark></p><details data-story="3"><summary>Read the story</summary></details></article>
+      </div>
+      <div class="tw-v tw-verbs" data-twv="4" data-wip hidden>
+        <ol>
+          <li><b>Test</b><p>We disagreed on rotation, so we tested both versions. <mark>Players decided.</mark></p></li>
+          <li><b>Explain</b><p>Explaining tech was hard for me. I practised at school open days for three years. <mark>Today, I teach it.</mark></p></li>
+          <li><b>Hand over</b><p>One Data Table, one tool explained: Roni tuned the pieces and made the biomes <mark>without waiting for me.</mark></p></li>
+          <li><b>Move forward</b><p>I kept reworking my systems. My producer changed that: <mark>find the fun first.</mark></p></li>
+        </ol>
+        <button type="button" class="btn btn--ghost" data-tw-all aria-expanded="false">Read the 4 stories</button>
+      </div>
+    </div>
   </section>
 
   <section id="outside" aria-labelledby="out-title" style="margin-top:96px">
@@ -225,6 +318,33 @@
   </footer>
 </main>
 
-<script src="../js/main.js?v=182" defer></script>
+<script>
+/* teamwork displays under test (WIP only): pick one with the buttons or ?wip&tw=3. Full stories are copied from the published cards. */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.documentElement.classList.contains('is-wip')) return;
+  const box = document.getElementById('teamwork'), pub = box.querySelector('.stories'), all = box.querySelector('[data-tw-all]');
+  const btns = [...box.querySelectorAll('[data-tw]')], vs = [...box.querySelectorAll('[data-twv]')], src = [...pub.querySelectorAll('.story')];
+  box.querySelectorAll('details[data-story]').forEach((d) => {
+    const st = src[+d.dataset.story], full = document.createElement('div'), where = document.createElement('p');
+    full.className = 'tw-full'; where.className = 'tw-full__where'; where.textContent = st.querySelector('.story__head p').textContent;
+    full.append(where, st.querySelector('.story__flow').cloneNode(true));
+    const also = st.querySelector('.story__also'); if (also) full.append(also.cloneNode(true));
+    d.append(full);
+  });
+  const show = (n) => {
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tw === n)));
+    vs.forEach((v) => { v.hidden = v.dataset.twv !== n; });
+    pub.hidden = n !== '1'; pub.classList.remove('is-below'); box.append(pub); if (n === '1') box.insertBefore(pub, vs[0]);
+    all.setAttribute('aria-expanded', 'false');
+    try { sessionStorage.setItem('tw', n); } catch (e) {}
+  };
+  btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.tw)));
+  all.addEventListener('click', () => { pub.hidden = !pub.hidden; pub.classList.toggle('is-below', !pub.hidden); all.setAttribute('aria-expanded', String(!pub.hidden)); });
+  let n = new URLSearchParams(location.search).get('tw');
+  try { n = n || sessionStorage.getItem('tw'); } catch (e) {}
+  show(/^[1-4]$/.test(n || '') ? n : '1');
+});
+</script>
+<script src="../js/main.js?v=183" defer></script>
 </body>
 </html>
