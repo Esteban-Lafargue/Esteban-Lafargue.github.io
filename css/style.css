@@ -985,7 +985,7 @@ a.story__logo:hover img { transform: translateY(-3px) scale(1.05); border-color:
 .reco mark { background: none; color: var(--c-human); font-weight: 600; }
 .recos--home .reco blockquote p { font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.35; }
 .recos--about .reco blockquote p { font-size: 16px; max-width: 72ch; }
-.reco__foot { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 13px; color: var(--text-muted); }
+.reco__foot { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 13px; color: var(--text-muted); }
 .reco__foot a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--c-human) 45%, var(--line)); border-radius: var(--radius); color: var(--c-human); text-decoration: none; transition: background .2s, border-color .2s; }
 .reco__foot a i { font-style: normal; transition: transform .2s; }
 .reco__foot a:hover, .reco__foot a:focus-visible { background: color-mix(in srgb, var(--c-human) 12%, var(--node)); border-color: var(--c-human); }
