@@ -362,6 +362,12 @@
   document.body.prepend(cv);
   const ctx = cv.getContext('2d');
   if (!ctx) return;
+  // combo and multi-fix texts are drawn on a second, transparent canvas above the page, so they stay readable over
+  // text and blocks (Esteban, 28 Dec 2026); everything else of the bug hunt stays behind the content
+  const cvTop = document.createElement('canvas');
+  cvTop.className = 'bg-live-top'; cvTop.setAttribute('aria-hidden', 'true');
+  document.body.append(cvTop);
+  const tctx = cvTop.getContext('2d') || ctx;
   const G = 32;
   const COLORS = ['#4da3ff', '#4fd8ff', '#b18cff', '#3ddc97', '#f2c14e'];
   const fine = matchMedia('(pointer: fine)').matches;
@@ -394,6 +400,8 @@
     w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cvTop.width = w * dpr; cvTop.height = h * dpr;
+    tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   // little bugs crawl along the empty grid. They never walk over content: at each grid crossing they look
   // ahead and turn (or go back) when the next crossing is covered by text, a card, an image... Now and then
@@ -599,11 +607,11 @@
     if (calm || !Element.prototype.animate) return;
     const kf = [0, 1, 2, 3, 4, 5].map((i) => ({ transform: `translate(${((i % 2 ? -1 : 1) * px * (1 - i / 6)).toFixed(1)}px, ${((i % 3 - 1) * px * 0.6 * (1 - i / 6)).toFixed(1)}px)` }));
     kf.push({ transform: 'none' });
-    [document.querySelector('main'), cv, document.querySelector('.footer')].forEach((el) => el && el.animate(kf, { duration: ms, easing: 'ease-out' }));
+    [document.querySelector('main'), cv, cvTop, document.querySelector('.footer')].forEach((el) => el && el.animate(kf, { duration: ms, easing: 'ease-out' }));
   };
   const frame = (now) => {
     const dt = Math.min(0.05, (now - prev) / 1000 || 0); prev = now;
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h); tctx.clearRect(0, 0, w, h);
     const sy = scrollY;
 
     // grid waves: every few seconds a soft wave travels across the grid lines,
@@ -718,22 +726,24 @@
         const lv = Math.min(d.combo - 2, 6), pop0 = WIPX ? 0.7 + lv * 0.12 : 0.35;
         const s = (1 + pop0 * Math.max(0, 1 - d.t * 7)) * (1 + lv * (WIPX ? 0.14 : 0.09)) * (d.max ? 1.35 : 1), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
         const k = WIPX ? Math.min(1, lv / 3) : lv / 6, rgb = d.max ? '255,64,64' : `${Math.round(61 + 194 * k)},${Math.round(220 - 11 * k)},${Math.round(151 - 49 * k)}`;
-        ctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
-        const txt = d.max ? 'COMBO ×5 · MAX' : `COMBO ×${d.combo}`, half = ctx.measureText(txt).width * s / 2 + 12;
-        ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)), y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); ctx.scale(s, s);
-        ctx.shadowColor = `rgba(${rgb},${0.8 * al})`; ctx.shadowBlur = 8 + lv * 2;
-        ctx.fillStyle = `rgba(${rgb},${al})`; ctx.fillText(txt, 0, 0);
-        ctx.restore();
+        tctx.font = '700 12px "JetBrains Mono", ui-monospace, monospace'; tctx.textAlign = 'center';
+        const txt = d.max ? 'COMBO ×5 · MAX' : `COMBO ×${d.combo}`, half = tctx.measureText(txt).width * s / 2 + 12;
+        tctx.save(); tctx.translate(Math.max(half, Math.min(w - half, d.x)), y - 38 - 14 * (1 - Math.pow(1 - d.t, 3))); tctx.scale(s, s);
+        tctx.shadowColor = `rgba(${rgb},${0.8 * al})`; tctx.shadowBlur = 8 + lv * 2;
+        tctx.lineJoin = 'round'; tctx.lineWidth = 4; tctx.strokeStyle = `rgba(5,5,5,${0.85 * al})`; tctx.strokeText(txt, 0, 0); // dark outline: readable over the page text
+        tctx.fillStyle = `rgba(${rgb},${al})`; tctx.fillText(txt, 0, 0);
+        tctx.restore();
       } else if (d.multi) { // "DOUBLE FIX" → "PENTA FIX": bigger, brighter and longer for each extra bug
         const n = d.multi, s = (1 + (0.6 + n * 0.15) * Math.max(0, 1 - d.t * 6)) * (0.95 + n * 0.12), al = d.t < 0.75 ? 1 : (1 - d.t) / 0.25;
-        ctx.font = '800 13px "JetBrains Mono", ui-monospace, monospace'; ctx.textAlign = 'center';
-        const txt = `${d.label2} ×${n}`, half = ctx.measureText(txt).width * s / 2 + 12;
+        tctx.font = '800 13px "JetBrains Mono", ui-monospace, monospace'; tctx.textAlign = 'center';
+        const txt = `${d.label2} ×${n}`, half = tctx.measureText(txt).width * s / 2 + 12;
         const jx = n >= 4 && d.t < 0.25 ? (Math.random() - 0.5) * n * 1.2 : 0;
-        ctx.save(); ctx.translate(Math.max(half, Math.min(w - half, d.x)) + jx, Math.max(90, y - 64 - 18 * (1 - Math.pow(1 - d.t, 3)))); ctx.scale(s, s);
-        ctx.shadowColor = `rgba(${d.rgb},${al})`; ctx.shadowBlur = 10 + n * 4;
-        ctx.fillStyle = `rgba(${n === 5 ? '255,235,250' : '235,250,255'},${al})`; ctx.fillText(txt, 0, 0);
-        if (n >= 3) { ctx.shadowBlur = 0; ctx.lineWidth = 0.6; ctx.strokeStyle = `rgba(${d.rgb},${al})`; ctx.strokeText(txt, 0, 0); }
-        ctx.restore(); ctx.textAlign = 'start';
+        tctx.save(); tctx.translate(Math.max(half, Math.min(w - half, d.x)) + jx, Math.max(90, y - 64 - 18 * (1 - Math.pow(1 - d.t, 3)))); tctx.scale(s, s);
+        tctx.shadowColor = `rgba(${d.rgb},${al})`; tctx.shadowBlur = 10 + n * 4;
+        tctx.lineJoin = 'round'; tctx.lineWidth = 5; tctx.strokeStyle = `rgba(5,5,5,${0.85 * al})`; tctx.strokeText(txt, 0, 0); // dark outline: readable over the page text
+        tctx.fillStyle = `rgba(${n === 5 ? '255,235,250' : '235,250,255'},${al})`; tctx.fillText(txt, 0, 0);
+        if (n >= 3) { tctx.shadowBlur = 0; tctx.lineWidth = 0.6; tctx.strokeStyle = `rgba(${d.rgb},${al})`; tctx.strokeText(txt, 0, 0); }
+        tctx.restore(); tctx.textAlign = 'start';
       } else if (d.poly) { // the shape drawn between the fixed bugs (triangle, square, pentagram), glowing then fading
         const P = d.poly, n = P.length, e = Math.min(1, d.t * 5), order = d.star ? [0, 2, 4, 1, 3] : P.map((_, k) => k);
         ctx.save(); ctx.shadowColor = `rgba(${d.rgb},${a})`; ctx.shadowBlur = 12;
