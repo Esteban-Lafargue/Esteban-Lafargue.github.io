@@ -69,3 +69,20 @@
 }
 @media (max-width: 600px) { .wp-rec { padding: 18px 16px 18px; } }
 .wp-rec .wp-code .code { flex-basis: 100%; }
+
+/* Effect -> Function Library -> stats (28 Dec 2026) */
+.wp-link { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: #111b2cb3; }
+.wp-link__flow { display: flex; align-items: center; gap: 8px; }
+.wp-link__flow > i { flex: 1; min-width: 14px; height: 2px; background: var(--pc); position: relative; }
+.wp-link__flow > i::after { content: ''; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left: 8px solid var(--pc); border-right: 0; }
+.wp-link__n { padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: #1a1f2b; font-size: 14px; line-height: 1.3; text-align: center; color: var(--text-strong); }
+.wp-link__n--lib { border-color: var(--pc); font-weight: 600; }
+.wp-link__n--hp { border-color: #ff5f6d; }
+.wp-link__n--st { border-color: #3ddc97; }
+.wp-link__out { display: grid; gap: 8px; }
+.wp-link figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+@media (max-width: 480px) {
+  .wp-link { padding: 14px 12px; }
+  .wp-link__flow { gap: 6px; }
+  .wp-link__n { padding: 8px; font-size: 13px; }
+}

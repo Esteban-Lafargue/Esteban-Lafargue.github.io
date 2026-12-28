@@ -27,7 +27,7 @@
 <link href="../../css/style.css?v=189" rel="stylesheet"/>
 <link href="../../css/case.css?v=189" rel="stylesheet"/>
 <link href="../../css/da.css?v=189" rel="stylesheet"/>
-<link href="../../css/wolfpeak.css?v=4" rel="stylesheet"/>
+<link href="../../css/wolfpeak.css?v=5" rel="stylesheet"/>
 <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -92,7 +92,7 @@
 <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">En 30 secondes · ce que j’ai livré</span><span class="stitle__rule"></span></h2>
 <div class="tw-rows wp-cases" data-wp-cases="">
 <details class="tw-row" id="refactor">
-<summary><b class="tw-row__t">Quatre systèmes refactorisés</b><span class="tw-row__a">Chaque modification cassait les autres : plus personne n’y touchait</span><i aria-hidden="true"></i><span class="tw-row__b">Un nouvel item en moins d’une minute, 50+ dans le jeu</span></summary>
+<summary><b class="tw-row__t">Quatre systèmes refactorisés</b><span class="tw-row__a">Pas scalable : chaque modification cassait les autres</span><i aria-hidden="true"></i><span class="tw-row__b">Un nouvel item en moins d’une minute, 50+ dans le jeu</span></summary>
 <div class="tw-full wp-case">
 <p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Quatre systèmes construits tôt, <mark class="hl">sans architecture ni docs</mark> : chaque modification cassait les autres, donc l’équipe n’y touchait plus. J’ai gardé le jeu fonctionnel, marqué l’ancien code <mark class="hl">DEPRECATED</mark>, et reconstruit les quatre autour d’<mark class="hl">un Data Asset par item</mark> (<mark class="hl">50+ items</mark> dans le jeu aujourd’hui), en pensant d’abord aux Designers : <mark class="hl">fonctionnalité et simplicité</mark>.</p>
 <div class="wp-ba reveal">
@@ -114,7 +114,7 @@
 <rect fill="#1a1f2b" height="32" rx="7" stroke="#ff5f6d88" width="100" x="190" y="134"></rect><text x="240" y="154">Équipement</text>
 </g>
 </svg>
-<figcaption>Très couplés : une modification dans un système créait des bugs partout ailleurs.</figcaption>
+<figcaption>Très couplés, donc pas scalable : plus on ajoutait d’items, plus on créait de bugs.</figcaption>
 </figure>
 <span aria-hidden="true" class="wp-ba__mid">▷</span>
 <figure aria-label="Après : les quatre systèmes lisent le Data Asset propre à chaque item, seulement quand les tags de l’item le demandent" class="wp-ba__side wp-ba__side--after">
@@ -168,9 +168,10 @@
 </div>
 </details>
 <details class="tw-row" id="action-objects">
-<summary><b class="tw-row__t">Des effets sans code</b><span class="tw-row__a">Chaque effet d’objet demandait un programmeur</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effets créés par les Designers, en autonomie</span></summary>
+<summary><b class="tw-row__t">Des effets sans code</b><span class="tw-row__a">Aucun effet de gameplay sur les items</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effets créés par les Designers, en autonomie</span></summary>
 <div class="tw-full wp-case">
-<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Chaque effet d’objet demandait un programmeur. J’ai créé les <mark class="hl">Action Objects</mark> : une base C++ minimale, des effets créés en Blueprint, et un panneau Details qui n’affiche <mark class="hl">que les réglages de l’effet choisi</mark>. <mark class="hl">10+ effets</mark> créés par les Designers à ce jour, sans toucher au C++.</p>
+<p class="tdd-key"><span class="tdd-key__tag">L’essentiel</span>Chaque item est maintenant relié à ses systèmes par ses tags. <mark class="hl">À la demande des Designers</mark>, j’ai poussé le système plus loin pour les items qui ont une utilité de gameplay, comme les consommables : ils choisissent l’effet et l’itèrent <mark class="hl">directement dans le Data Asset de l’item</mark>.</p>
+<p>Les <mark class="hl">Action Objects</mark> s’inspirent des Gameplay Effects du GAS, en plus simple. J’ai créé les 4 premiers effets, chacun en quelques minutes, et leurs réglages suffisent pour la plupart des itérations. Pour tester une idée à eux, les Designers créent un enfant d’Action Object et prototypent dans un Blueprint vierge. <mark class="hl">Ils en ont créé 10+</mark>.</p>
 <div class="wp-ao reveal">
 <figure aria-label="Illustration du panneau Details : un objet avec deux effets, chacun n’affichant que ses propres variables" class="details" data-wp-effect="">
 <div class="details__bar">Details</div>
@@ -194,10 +195,20 @@
 <div class="tdd-homes wp-classes">
 <div class="tdd-home"><span class="tdd-home__q">C++ · 1</span><b>Action abstraite</b><small>Instanciée en ligne dans les Data Assets. Sa fonction d’exécution a une base C++ et peut être entièrement redéfinie en Blueprint, avec accès au World.</small></div>
 <div class="tdd-home"><span class="tdd-home__q">C++ · 2</span><b>Function Library</b><small>Crée une instance vivante d’une action à partir du modèle du Designer.</small></div>
-<div class="tdd-home"><span class="tdd-home__q">C++ · 3</span><b>Primary Data Asset d’objet</b><small>Contient la liste des actions lancées quand l’objet est utilisé ou consommé.</small></div>
+<div class="tdd-home"><span class="tdd-home__q">C++ · 3</span><b>Primary Data Asset d’item</b><small>Contient la liste des actions lancées quand l’item est utilisé ou consommé.</small></div>
 <div class="tdd-home tdd-home--bp"><span class="tdd-home__q">Blueprint</span><b>Tout le reste</b><small>Le studio travaille presque entièrement en Blueprint, alors j’ai gardé le C++ minimal.</small></div>
 </div>
 <p class="tdd-callout"><b>Exemple : Modify Stat.</b> Un Designer choisit n’importe quelle statistique via un <mark class="hl">Gameplay Tag</mark>, puis la restaure ou la retire, instantanément ou sur une durée choisie. Le même Action Object couvre une <mark class="hl">potion de soin, une perte d’endurance ou un poison</mark>.</p>
+<figure class="wp-link">
+<div aria-label="Un effet appelle une Function Library, qui modifie la vie ou l’endurance dans son propre composant" class="wp-link__flow" role="img">
+<span class="wp-link__n">Effet</span>
+<i aria-hidden="true"></i>
+<span class="wp-link__n wp-link__n--lib">Function Library</span>
+<i aria-hidden="true"></i>
+<span class="wp-link__out"><span class="wp-link__n wp-link__n--hp">Vie</span><span class="wp-link__n wp-link__n--st">Endurance</span></span>
+</div>
+<figcaption>Mes <b>Blueprint Function Libraries</b> font le lien avec les stats : l’effet dit quoi changer, et la bonne stat est modifiée dans son propre composant.</figcaption>
+</figure>
 </div>
 </div>
 <section class="wp-rec reveal" data-wip="" hidden="" id="effects-rebuilt">
@@ -205,7 +216,7 @@
 <ol class="wp-why">
 <li>
 <h3>Problème</h3>
-<p><b>Chaque nouvel effet d’item demandait un programmeur.</b>Les Designers ne pouvaient pas créer ni régler un effet seuls.</p>
+<p><b>Aucun effet de gameplay sur les items.</b>Les Designers en ont demandé, et voulaient les créer et les régler eux-mêmes.</p>
 </li>
 <li>
 <h3>Pistes écartées</h3>

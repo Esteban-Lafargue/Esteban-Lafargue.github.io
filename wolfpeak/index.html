@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../css/style.css?v=189">
   <link rel="stylesheet" href="../css/case.css?v=189">
   <link rel="stylesheet" href="../css/da.css?v=189">
-  <link rel="stylesheet" href="../css/wolfpeak.css?v=4">
+  <link rel="stylesheet" href="../css/wolfpeak.css?v=5">
   <script>document.documentElement.classList.replace('no-js', 'js');try{if(sessionStorage.getItem('wipe')){sessionStorage.removeItem('wipe');document.documentElement.classList.add('is-arriving')}}catch(e){}try{var q=location.search,s=sessionStorage,h=document.documentElement;if(/[?&]wip(?!=0)/.test(q)||(s.getItem('wip')==='1'&&!/[?&]wip=0/.test(q)))h.classList.add('is-wip');h.classList.add('fx-pre');if('CSSViewTransitionRule' in window){var st=document.createElement('style');st.textContent='@view-transition{navigation:auto}';document.head.appendChild(st);h.classList.add('fx-vt')}}catch(e){}</script>
 </head>
 <body>
@@ -98,7 +98,7 @@
     <h2 class="stitle" style="--c:var(--pc)"><span class="stitle__tag" id="results-title">In 30 seconds · what I delivered</span><span class="stitle__rule"></span></h2>
     <div class="tw-rows wp-cases" data-wp-cases>
       <details class="tw-row" id="refactor">
-        <summary><b class="tw-row__t">Four systems rebuilt</b><span class="tw-row__a">Any change broke the others, so nobody touched them</span><i aria-hidden="true"></i><span class="tw-row__b">A new item in under a minute, 50+ in the game</span></summary>
+        <summary><b class="tw-row__t">Four systems rebuilt</b><span class="tw-row__a">Not scalable: every change broke something else</span><i aria-hidden="true"></i><span class="tw-row__b">A new item in under a minute, 50+ in the game</span></summary>
         <div class="tw-full wp-case">
     <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Four systems built early, <mark class="hl">without architecture or docs</mark>: any change broke the others, so the team had stopped touching them. I kept the game running, marked the old code <mark class="hl">DEPRECATED</mark>, and rebuilt all four around <mark class="hl">one Data Asset per item</mark> (<mark class="hl">50+ items</mark> in the game today), with Designers in mind first: <mark class="hl">functionality and simplicity</mark>.</p>
 
@@ -121,7 +121,7 @@
             <rect x="190" y="134" width="100" height="32" rx="7" fill="#1a1f2b" stroke="#ff5f6d88"/><text x="240" y="154">Equipment</text>
           </g>
         </svg>
-        <figcaption>Tightly coupled: a change in one system created bugs everywhere else.</figcaption>
+        <figcaption>Tightly coupled, so not scalable: the more items we added, the more bugs we created.</figcaption>
       </figure>
       <span class="wp-ba__mid" aria-hidden="true">▷</span>
       <figure class="wp-ba__side wp-ba__side--after" aria-label="After: the four systems read each item's own Data Asset, only when the item's tags ask for it">
@@ -178,9 +178,10 @@
         </div>
       </details>
       <details class="tw-row" id="action-objects">
-        <summary><b class="tw-row__t">Effects without code</b><span class="tw-row__a">Every item effect needed a programmer</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effects created by Designers on their own</span></summary>
+        <summary><b class="tw-row__t">Effects without code</b><span class="tw-row__a">No gameplay effects on items</span><i aria-hidden="true"></i><span class="tw-row__b">10+ effects created by Designers on their own</span></summary>
         <div class="tw-full wp-case">
-    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Item effects needed a programmer every time. I built <mark class="hl">Action Objects</mark>: a minimal C++ base, effects built in Blueprint, and a Details panel that shows <mark class="hl">only the settings of the chosen effect</mark>. <mark class="hl">10+ effects</mark> created by Designers so far, without touching the C++.</p>
+    <p class="tdd-key"><span class="tdd-key__tag">Key point</span>Every item is now linked to its systems by its tags. <mark class="hl">At the Designers’ request</mark>, I pushed the system further for items with a gameplay use, like consumables: they pick the effect and iterate on it <mark class="hl">directly in the item’s Data Asset</mark>.</p>
+    <p><mark class="hl">Action Objects</mark> are inspired by GAS Gameplay Effects, only simpler. I made the first 4 effects, each in a few minutes, and their settings are enough for most iterations. To test an idea of their own, Designers create a child of Action Object and prototype in a blank Blueprint. <mark class="hl">They have created 10+</mark>.</p>
 
     <div class="wp-ao reveal">
       <figure class="details" aria-label="Illustration of the Details panel: an item with two effects, each showing only its own variables" data-wp-effect>
@@ -210,6 +211,16 @@
           <div class="tdd-home tdd-home--bp"><span class="tdd-home__q">Blueprint</span><b>Everything else</b><small>The studio works almost entirely in Blueprint, so I kept the C++ minimal.</small></div>
         </div>
         <p class="tdd-callout"><b>Example: Modify Stat.</b> A Designer picks any stat through a <mark class="hl">Gameplay Tag</mark>, then restores or removes it, instantly or over a chosen duration. The same Action Object covers a <mark class="hl">health potion, a stamina drain or a poison</mark>.</p>
+        <figure class="wp-link">
+          <div class="wp-link__flow" role="img" aria-label="An effect calls a Function Library, which changes health or stamina in its own component">
+            <span class="wp-link__n">Effect</span>
+            <i aria-hidden="true"></i>
+            <span class="wp-link__n wp-link__n--lib">Function Library</span>
+            <i aria-hidden="true"></i>
+            <span class="wp-link__out"><span class="wp-link__n wp-link__n--hp">Health</span><span class="wp-link__n wp-link__n--st">Stamina</span></span>
+          </div>
+          <figcaption>My <b>Blueprint Function Libraries</b> link effects to stats: the effect says what to change, and the right stat is changed in its own component.</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -218,7 +229,7 @@
       <ol class="wp-why">
         <li>
           <h3>Problem</h3>
-          <p><b>Every new item effect needed a programmer.</b>Designers couldn’t create or tune an effect on their own.</p>
+          <p><b>Items had no gameplay effects.</b>Designers asked for them, and wanted to create and tune them on their own.</p>
         </li>
         <li>
           <h3>Ruled out</h3>

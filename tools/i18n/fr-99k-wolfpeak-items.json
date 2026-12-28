@@ -1,0 +1,14 @@
+{
+ "Not scalable: every change broke something else": "Pas scalable : chaque modification cassait les autres",
+ "Tightly coupled, so not scalable: the more items we added, the more bugs we created.": "Très couplés, donc pas scalable : plus on ajoutait d’items, plus on créait de bugs.",
+ "No gameplay effects on items": "Aucun effet de gameplay sur les items",
+ "<span class=\"tdd-key__tag\">Key point</span>Every item is now linked to its systems by its tags. <mark class=\"hl\">At the Designers’ request</mark>, I pushed the system further for items with a gameplay use, like consumables: they pick the effect and iterate on it <mark class=\"hl\">directly in the item’s Data Asset</mark>.": "<span class=\"tdd-key__tag\">L’essentiel</span>Chaque item est maintenant relié à ses systèmes par ses tags. <mark class=\"hl\">À la demande des Designers</mark>, j’ai poussé le système plus loin pour les items qui ont une utilité de gameplay, comme les consommables : ils choisissent l’effet et l’itèrent <mark class=\"hl\">directement dans le Data Asset de l’item</mark>.",
+ "<mark class=\"hl\">Action Objects</mark> are inspired by GAS Gameplay Effects, only simpler. I made the first 4 effects, each in a few minutes, and their settings are enough for most iterations. To test an idea of their own, Designers create a child of Action Object and prototype in a blank Blueprint. <mark class=\"hl\">They have created 10+</mark>.": "Les <mark class=\"hl\">Action Objects</mark> s’inspirent des Gameplay Effects du GAS, en plus simple. J’ai créé les 4 premiers effets, chacun en quelques minutes, et leurs réglages suffisent pour la plupart des itérations. Pour tester une idée à eux, les Designers créent un enfant d’Action Object et prototypent dans un Blueprint vierge. <mark class=\"hl\">Ils en ont créé 10+</mark>.",
+ "An effect calls a Function Library, which changes health or stamina in its own component": "Un effet appelle une Function Library, qui modifie la vie ou l’endurance dans son propre composant",
+ "Effect": "Effet",
+ "Health": "Vie",
+ "Stamina": "Endurance",
+ "Function Library": "Function Library",
+ "My <b>Blueprint Function Libraries</b> link effects to stats: the effect says what to change, and the right stat is changed in its own component.": "Mes <b>Blueprint Function Libraries</b> font le lien avec les stats : l’effet dit quoi changer, et la bonne stat est modifiée dans son propre composant.",
+ "<b>Items had no gameplay effects.</b>Designers asked for them, and wanted to create and tune them on their own.": "<b>Aucun effet de gameplay sur les items.</b>Les Designers en ont demandé, et voulaient les créer et les régler eux-mêmes."
+}
