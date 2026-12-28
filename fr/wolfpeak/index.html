@@ -66,7 +66,7 @@
 <div><dt><span>50+</span></dt><dd>items, chacun ajouté en moins d’une minute, sans programmeur</dd></div>
 <div><dt><span>10+</span></dt><dd>Gameplay Effects créés par les Designers grâce à mes systèmes custom</dd></div>
 <div><dt><span>4</span></dt><dd>IA ennemies sur des arbres partagés et modulaires</dd></div>
-<div><dt><span>30+</span></dt><dd>nœuds custom de Behavior Tree et d’EQS</dd></div>
+<div><dt><span>30+</span></dt><dd>nodes custom de Behavior Tree et d’EQS</dd></div>
 <div><dt><span>5</span></dt><dd>outils de debug IA utilisés chaque jour par les Designers pour itérer rapidement</dd></div>
 </dl>
 <div class="nda">
@@ -242,7 +242,7 @@
 <div class="tdd-more__body">
 <ul class="wp-rec__list">
 <li><b>La copie en cours est tenue par un UPROPERTY.</b> Un Outer seul ne protège pas un objet du garbage collector : un effet long pourrait disparaître avant sa fin.</li>
-<li><b>GetWorld() est surchargé,</b> pour que les effets Blueprint puissent utiliser des timers et des nœuds Delay. Terminer un effet efface ses timers et ses actions latentes : plus rien ne se déclenche une fois qu’il est fini.</li>
+<li><b>GetWorld() est surchargé,</b> pour que les effets Blueprint puissent utiliser des timers et des nodes Delay. Terminer un effet efface ses timers et ses actions latentes : plus rien ne se déclenche une fois qu’il est fini.</li>
 <li><b>Réutiliser un item encore actif relance ses effets</b> au lieu de les empiler.</li>
 <li><b>La validation des données</b> signale un item sans effet ou avec un emplacement vide.</li>
 </ul>
@@ -367,7 +367,7 @@ TArray&lt;TObjectPtr&lt;UItemEffect&gt;&gt; Actions;</code></pre>
 <div aria-hidden="true" class="tdd-map__link"><span>exécute</span></div>
 <div class="tdd-map__col">
 <div class="tdd-map__box"><span class="tdd-map__t">Behavior Trees</span><b class="wp-n">3 + 5</b><small>arbres principaux + sous-arbres réutilisables, sur un Blackboard commun</small></div>
-<div class="tdd-map__box"><span class="tdd-map__t">Nœuds custom</span><b class="wp-n">30+</b><small>Tasks, Services, Decorators, contextes EQS</small><b class="wp-n">6</b><small>requêtes EQS pour le placement tactique et la recherche de cibles ou de points</small></div>
+<div class="tdd-map__box"><span class="tdd-map__t">Nodes custom</span><b class="wp-n">30+</b><small>Tasks, Services, Decorators, contextes EQS</small><b class="wp-n">6</b><small>requêtes EQS pour le placement tactique et la recherche de cibles ou de points</small></div>
 </div>
 </div>
 </figure>
