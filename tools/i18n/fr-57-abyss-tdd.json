@@ -1,6 +1,6 @@
 {
  "Project Abyss — Technical Design Document · Esteban Lafargue": "Project Abyss — Technical Design Document · Esteban Lafargue",
- "The Technical Design Document of Project Abyss: architecture, data, creature AI, observation system, Creature Tuner, debug tools and risks of an underwater tech demo in Unreal Engine 5.": "Le Technical Design Document de Project Abyss : architecture, données, IA des créatures, système d’observation, Creature Tuner, outils de debug et risques d’une démo technique sous-marine sous Unreal Engine 5.",
+ "The Technical Design Document of Project Abyss: architecture, data, creature AI, observation system, Creature Tuner, debug tools and risks of an underwater tech demo in Unreal Engine 5.": "Le Technical Design Document de Project Abyss : architecture, données, IA des créatures, système d’observation, Creature Tuner, Debug Tools et risques d’une démo technique sous-marine sous Unreal Engine 5.",
  "◂ Project Abyss devlog": "◂ Devlog de Project Abyss",
  "<span aria-hidden=\"true\" class=\"exec\"></span>Project Abyss · Technical design": "<span aria-hidden=\"true\" class=\"exec\"></span>Project Abyss · Technical design",
  "Technical Design Document<span class=\"dot\">.</span>": "Technical Design Document<span class=\"dot\">.</span>",
@@ -42,7 +42,7 @@
  "01 · Overview": "01 · Vue d’ensemble",
  "<span class=\"tdd-key__tag\">Key point</span>A 10–15 min demo with <mark class=\"hl\">no weapons</mark>: you progress by <mark class=\"hl\">understanding creatures</mark>, scanning them and observing their behaviours. The scope is tiered so a playable demo always ships.": "<span class=\"tdd-key__tag\">Point clé</span>Une démo de 10 à 15 min <mark class=\"hl\">sans arme</mark> : on progresse en <mark class=\"hl\">comprenant les créatures</mark>, en les scannant et en observant leurs comportements. Le périmètre est découpé en niveaux pour qu’une démo jouable sorte toujours.",
  "Progressive vigilance with explicit stages and telegraphed charge timings, all in data.": "Une vigilance progressive, avec des paliers explicites et des charges annoncées, le tout dans les données.",
- "Every observable behaviour emits a signal (posture, light, sound) driven by data, plus debug tools to check it.": "Chaque comportement observable émet un signal (posture, lumière, son) piloté par les données, avec des outils de debug pour le vérifier.",
+ "Every observable behaviour emits a signal (posture, light, sound) driven by data, plus debug tools to check it.": "Chaque comportement observable émet un signal (posture, lumière, son) piloté par les données, avec des Debug Tools pour le vérifier.",
  "Scope tiers": "Niveaux de périmètre",
  "Minimum viable": "Minimum viable",
  "Must ship": "Indispensable",
@@ -254,7 +254,7 @@
  "State Tree learning curve": "Prise en main du State Tree",
  "Its API still changes between versions.": "Son API change encore d’une version à l’autre.",
  "<span>Plan B</span>Shoal kept to 3 states, timeboxed. Fallback: <mark class=\"hl\">an Enum state machine</mark>, same logic.": "<span>Plan B</span>Banc limité à 3 états, temps borné. Repli : <mark class=\"hl\">une machine à états par Enum</mark>, même logique.",
- "All risks, and the debug tools": "Tous les risques, et les outils de debug",
+ "All risks, and the debug tools": "Tous les risques, et les Debug Tools",
  "Main risks": "Principaux risques",
  "Risk": "Risque",
  "Mitigation": "Parade",
@@ -276,7 +276,7 @@
  "Unreadable predator": "Prédateur illisible",
  "Unfair charges": "Charges injustes",
  "Telegraph timings in data, signals per stage, a Warning always before a Charge.": "Délais d’annonce dans les données, signaux par palier, un Warning toujours avant une Charge.",
- "<b>Debug tools:</b> on demand, each creature draws its perception cone (species values), vigilance bar and stage, trajectory, EQS waypoints, safety trace (green if free, red if hit), goal and active observables. The Gameplay Debugger covers Behavior Trees, perception and EQS; the Visual Logger replays a charge after the fact. Debug drawing is off in shipping builds.": "<b>Outils de debug :</b> à la demande, chaque créature dessine son cône de perception (valeurs de l’espèce), sa barre et son palier de vigilance, sa trajectoire, ses points EQS, sa trace de sécurité (verte si libre, rouge si touchée), son objectif et ses observables actifs. Le Gameplay Debugger couvre les Behavior Trees, la perception et l’EQS ; le Visual Logger permet de revoir une charge après coup. Le dessin de debug est coupé dans les builds finaux.",
+ "<b>Debug tools:</b> on demand, each creature draws its perception cone (species values), vigilance bar and stage, trajectory, EQS waypoints, safety trace (green if free, red if hit), goal and active observables. The Gameplay Debugger covers Behavior Trees, perception and EQS; the Visual Logger replays a charge after the fact. Debug drawing is off in shipping builds.": "<b>Debug Tools :</b> à la demande, chaque créature dessine son cône de perception (valeurs de l’espèce), sa barre et son palier de vigilance, sa trajectoire, ses points EQS, sa trace de sécurité (verte si libre, rouge si touchée), son objectif et ses observables actifs. Le Gameplay Debugger couvre les Behavior Trees, la perception et l’EQS ; le Visual Logger permet de revoir une charge après coup. Le dessin de debug est coupé dans les builds finaux.",
  "Want to see it grow? Follow the devlog<span class=\"dot\">.</span>": "Envie de le voir grandir ? Suivez le devlog<span class=\"dot\">.</span>",
  "Project Abyss devlog <span>↗</span>": "Devlog de Project Abyss <span>↗</span>"
 }
